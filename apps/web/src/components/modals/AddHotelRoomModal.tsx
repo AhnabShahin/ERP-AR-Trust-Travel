@@ -119,7 +119,7 @@ export const AddHotelRoomModal: React.FC = () => {
               <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
                 Add Hotel Room & Inventory Option
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[12px] text-slate-500 dark:text-slate-400">
                 Configure room categories, nightly rates, and Qatar luxury amenities
               </p>
             </div>
@@ -220,7 +220,7 @@ export const AddHotelRoomModal: React.FC = () => {
               <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1.5">
                 Commission Structure
               </label>
-              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[12px] text-slate-600 dark:text-slate-300 flex items-center justify-between">
                 <span>Standard Hotel Partner Tier</span>
                 <span className="font-mono font-bold text-amber-600 dark:text-amber-400">15% Commission</span>
               </div>
@@ -255,7 +255,7 @@ export const AddHotelRoomModal: React.FC = () => {
                     >
                       {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                     </div>
-                    <span className="text-[11px] truncate">{amenity}</span>
+                    <span className="text-[12px] truncate">{amenity}</span>
                   </button>
                 );
               })}

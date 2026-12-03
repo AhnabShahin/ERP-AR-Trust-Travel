@@ -275,7 +275,7 @@ export default function HomePage() {
             </form>
 
             {/* Quick Search Tags */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[11px] text-slate-300 font-medium">
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[12px] text-slate-300 font-medium">
               <span className="text-slate-400">{tWeb.popularLabel}</span>
               {[
                 { tag: tWeb.tagDesertSafari, query: 'Desert Safari' },
@@ -351,7 +351,7 @@ export default function HomePage() {
 
           {/* Trust Highlights - Mobile Infinite Auto-Scrolling Marquee */}
           <div className="md:hidden w-full overflow-hidden pt-2 relative [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="animate-marquee flex items-center gap-5 text-[11px] text-slate-300 font-medium whitespace-nowrap">
+            <div className="animate-marquee flex items-center gap-5 text-[12px] text-slate-300 font-medium whitespace-nowrap">
               {/* Group 1 */}
               <div className="flex items-center gap-4 shrink-0">
                 <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#05161D]/80 border border-[#C0AB6F]/30 backdrop-blur-md text-[#E7CF8A]">
@@ -460,7 +460,7 @@ export default function HomePage() {
 
                 {/* Badge */}
                 {tour.badge && (
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/50 shadow-md">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[12px] font-black uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/50 shadow-md">
                     {tour.badge}
                   </span>
                 )}
@@ -514,17 +514,17 @@ export default function HomePage() {
                 {/* Price and CTA (Triggers Right Slide Drawer) */}
                 <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                    <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                       {tWeb.common.startingFrom}
                     </span>
                     <div className="flex items-baseline gap-1">
                       <span className="text-xl font-black text-slate-900 dark:text-white">
                         {formatPrice(tour.priceQAR)}
                       </span>
-                      <span className="text-[11px] text-slate-500 font-medium">/ {tWeb.common.perPerson}</span>
+                      <span className="text-[12px] text-slate-500 font-medium">/ {tWeb.common.perPerson}</span>
                     </div>
                     {selectedCurrency.code !== 'QAR' && (
-                      <span className="text-[9px] text-slate-400 font-mono block">
+                      <span className="text-[10px] text-slate-400 font-mono block">
                         ≈ QAR {tour.priceQAR}
                       </span>
                     )}
@@ -604,7 +604,7 @@ export default function HomePage() {
                 <div>
                   {/* Category Pill & Capacity */}
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/30">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/30">
                       {vehicle.category}
                     </span>
                     <span className="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold bg-slate-100 dark:bg-white/5 px-2.5 py-1 rounded-lg">
@@ -648,17 +648,17 @@ export default function HomePage() {
                 {/* Price & Book Transfer Drawer */}
                 <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                    <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                       {tWeb.common.startingFrom}
                     </span>
                     <span className="text-lg font-black text-slate-900 dark:text-white">
                       {formatPrice(vehicle.priceQAR)}
                     </span>
-                    <span className="text-[10px] text-slate-400 block font-normal">
+                    <span className="text-[11px] text-slate-400 block font-normal">
                       {vehicle.rateType}
                     </span>
                     {selectedCurrency.code !== 'QAR' && (
-                      <span className="text-[9px] text-slate-400 font-mono block">
+                      <span className="text-[10px] text-slate-400 font-mono block">
                         ≈ QAR {vehicle.priceQAR}
                       </span>
                     )}
@@ -717,7 +717,7 @@ export default function HomePage() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#05161D] via-[#05161D]/40 to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#D4AF37] text-[#05161D] shadow-md">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#D4AF37] text-[#05161D] shadow-md">
                     {pkg.badge}
                   </span>
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white font-bold text-xs">
@@ -736,7 +736,7 @@ export default function HomePage() {
 
                   {/* Daily Highlights */}
                   <div className="space-y-2 bg-[#0D3A48]/40 p-3.5 rounded-2xl border border-[#C0AB6F]/25">
-                    <span className="text-[11px] font-bold text-[#E7CF8A] uppercase tracking-wider block">
+                    <span className="text-[12px] font-bold text-[#E7CF8A] uppercase tracking-wider block">
                       Itinerary Highlights:
                     </span>
                     {pkg.highlights.map((h, i) => (
@@ -749,7 +749,7 @@ export default function HomePage() {
 
                   {/* Included list */}
                   <div className="pt-2 space-y-1.5">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-[12px] font-bold text-slate-400 uppercase tracking-wider block">
                       Included in Package:
                     </span>
                     {pkg.included.map((inc, i) => (
@@ -872,7 +872,7 @@ export default function HomePage() {
                     <CheckCircle2 className="w-4 h-4 text-[#C0AB6F]" />
                     <h4 className="font-bold text-xs text-slate-900 dark:text-white">{item.title}</h4>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">{item.desc}</p>
+                  <p className="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -968,7 +968,7 @@ export default function HomePage() {
                         <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                           {rev.author}
                         </h4>
-                        <span className="text-[11px] text-slate-400 block">{rev.country}</span>
+                        <span className="text-[12px] text-slate-400 block">{rev.country}</span>
                       </div>
                     </div>
                   </div>
@@ -1008,7 +1008,7 @@ export default function HomePage() {
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {rev.author}
                       </h4>
-                      <span className="text-[10px] text-slate-400 block truncate">{rev.country}</span>
+                      <span className="text-[11px] text-slate-400 block truncate">{rev.country}</span>
                     </div>
                   </div>
                 </div>
@@ -1043,7 +1043,7 @@ export default function HomePage() {
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {rev.author}
                       </h4>
-                      <span className="text-[10px] text-slate-400 block truncate">{rev.country}</span>
+                      <span className="text-[11px] text-slate-400 block truncate">{rev.country}</span>
                     </div>
                   </div>
                 </div>

@@ -415,7 +415,7 @@ export const EmployeesView: React.FC = () => {
             <div>
               <h1 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
                 {language === 'ar' ? 'الكوادر وموظفو الكاونترات ونظام العمولات' : 'Employees, Desk Staff & Target Commissions'}
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                   {totalEmployees} STAFF
                 </span>
               </h1>
@@ -458,9 +458,9 @@ export const EmployeesView: React.FC = () => {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">{totalEmployees}</span>
-            <span className="text-[10px] text-emerald-600 font-bold">100% active</span>
+            <span className="text-[11px] text-emerald-600 font-bold">100% active</span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">Across 4 departments</p>
+          <p className="text-[11px] text-slate-400 mt-1">Across 4 departments</p>
         </div>
 
         {/* Airport Desk Staff */}
@@ -471,9 +471,9 @@ export const EmployeesView: React.FC = () => {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">{deskEmployeesCount}</span>
-            <span className="text-[10px] text-slate-400 font-bold">of {airportDesks.length} Desks</span>
+            <span className="text-[11px] text-slate-400 font-bold">of {airportDesks.length} Desks</span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">Assigned to airport counters</p>
+          <p className="text-[11px] text-slate-400 mt-1">Assigned to airport counters</p>
         </div>
 
         {/* Base Monthly Payroll */}
@@ -487,7 +487,7 @@ export const EmployeesView: React.FC = () => {
               {convertAmount(totalBasePayroll).formatted}
             </span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">Fixed monthly contractual base</p>
+          <p className="text-[11px] text-slate-400 mt-1">Fixed monthly contractual base</p>
         </div>
 
         {/* Accrued Commission (Current Month) */}
@@ -501,7 +501,7 @@ export const EmployeesView: React.FC = () => {
               +{convertAmount(totalAccruedCommissionCurrentMonth).formatted}
             </span>
           </div>
-          <p className="text-[10px] text-indigo-500 dark:text-indigo-400 font-medium mt-1">Earned on excess services</p>
+          <p className="text-[11px] text-indigo-500 dark:text-indigo-400 font-medium mt-1">Earned on excess services</p>
         </div>
 
         {/* Target Attainment */}
@@ -512,9 +512,9 @@ export const EmployeesView: React.FC = () => {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-black text-purple-600 dark:text-purple-400 tabular-nums">{targetAttainmentRate}%</span>
-            <span className="text-[10px] text-emerald-600 font-bold">{targetsAchievedCount} met quota</span>
+            <span className="text-[11px] text-emerald-600 font-bold">{targetsAchievedCount} met quota</span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">October 2026 performance</p>
+          <p className="text-[11px] text-slate-400 mt-1">October 2026 performance</p>
         </div>
       </div>
 
@@ -539,7 +539,7 @@ export const EmployeesView: React.FC = () => {
           >
             <Users className="w-4 h-4" />
             <span>{language === 'ar' ? 'سجل الموظفين والكوادر' : 'Staff & Desk Roster'}</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+            <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
               {employees.length}
             </span>
           </button>
@@ -554,7 +554,7 @@ export const EmployeesView: React.FC = () => {
           >
             <Store className="w-4 h-4 text-amber-500" />
             <span>{language === 'ar' ? 'مكاتب الوكلاء والفنادق' : 'Agent Desks & Counter Allocation'}</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300">
+            <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300">
               {airportDesks.length}
             </span>
           </button>
@@ -612,7 +612,7 @@ export const EmployeesView: React.FC = () => {
               title="Card Grid View"
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[11px]">Cards</span>
+              <span className="hidden sm:inline text-[12px]">Cards</span>
             </button>
             <button
               type="button"
@@ -625,7 +625,7 @@ export const EmployeesView: React.FC = () => {
               title="List Table View"
             >
               <List className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[11px]">List</span>
+              <span className="hidden sm:inline text-[12px]">List</span>
             </button>
           </div>
         </div>
@@ -660,15 +660,15 @@ export const EmployeesView: React.FC = () => {
                             {emp.name}
                           </h3>
                         </div>
-                        <p className="text-[11px] text-slate-400 font-arabic truncate">{emp.nameAr}</p>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold inline-block mt-1">
+                        <p className="text-[12px] text-slate-400 font-arabic truncate">{emp.nameAr}</p>
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold inline-block mt-1">
                           {emp.role}
                         </span>
                       </div>
                     </div>
 
                     <span
-                      className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 ${
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 ${
                         emp.status === 'On Duty'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300/40'
                           : 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
@@ -683,13 +683,13 @@ export const EmployeesView: React.FC = () => {
                     <div className="flex items-center gap-2 truncate">
                       <Store className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                       <div className="truncate">
-                        <span className="text-[10px] text-slate-400 uppercase font-mono block">Assigned Agent Desk</span>
-                        <span className="font-bold text-[11px] text-slate-800 dark:text-slate-200 truncate block">
+                        <span className="text-[11px] text-slate-400 uppercase font-mono block">Assigned Agent Desk</span>
+                        <span className="font-bold text-[12px] text-slate-800 dark:text-slate-200 truncate block">
                           {emp.assignedDeskName || 'No Desk Assigned'}
                         </span>
                       </div>
                     </div>
-                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 shrink-0">
+                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 shrink-0">
                       SITS AT DESK
                     </span>
                   </div>
@@ -697,8 +697,8 @@ export const EmployeesView: React.FC = () => {
                   {/* Monthly Performance & Target Quota Progress */}
                   <div className="mt-4 space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-semibold">
-                      <span className="text-[11px] text-slate-500">October Target Progress</span>
-                      <span className="text-[11px] font-mono font-bold text-slate-900 dark:text-white">
+                      <span className="text-[12px] text-slate-500">October Target Progress</span>
+                      <span className="text-[12px] font-mono font-bold text-slate-900 dark:text-white">
                         {completedCount} / {targetCount} Services ({progressPercent}%)
                       </span>
                     </div>
@@ -714,7 +714,7 @@ export const EmployeesView: React.FC = () => {
                     </div>
 
                     {/* Commission Rule Highlight */}
-                    <div className="flex items-center justify-between pt-1 text-[10px]">
+                    <div className="flex items-center justify-between pt-1 text-[11px]">
                       {targetMet ? (
                         <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
                           <Sparkles className="w-3 h-3" /> Target Exceeded (+{currentRec?.excessServices} services)
@@ -733,28 +733,28 @@ export const EmployeesView: React.FC = () => {
                   {/* Financial Snapshot (Salary + Commission + Paid vs Due) */}
                   <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-2 gap-2 text-xs">
                     <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/40">
-                      <span className="text-[10px] text-slate-400 block font-medium">Base Salary</span>
+                      <span className="text-[11px] text-slate-400 block font-medium">Base Salary</span>
                       <span className="font-extrabold text-slate-900 dark:text-white tabular-nums text-xs">
                         {convertAmount(emp.baseSalaryMonthlyQAR).formatted}
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/40">
-                      <span className="text-[10px] text-indigo-600 dark:text-indigo-400 block font-medium">Accrued Commission</span>
+                      <span className="text-[11px] text-indigo-600 dark:text-indigo-400 block font-medium">Accrued Commission</span>
                       <span className="font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums text-xs">
                         +{convertAmount(currentRec?.commissionEarnedQAR || 0).formatted}
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/40">
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block font-medium">Amount Paid (Paice)</span>
+                      <span className="text-[11px] text-emerald-600 dark:text-emerald-400 block font-medium">Amount Paid (Paice)</span>
                       <span className="font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums text-xs">
                         {convertAmount(currentRec?.amountPaidQAR || 0).formatted}
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-amber-50/60 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/40">
-                      <span className="text-[10px] text-amber-600 dark:text-amber-400 block font-medium">Balance Due (Baki)</span>
+                      <span className="text-[11px] text-amber-600 dark:text-amber-400 block font-medium">Balance Due (Baki)</span>
                       <span className="font-extrabold text-amber-700 dark:text-amber-300 tabular-nums text-xs">
                         {convertAmount(currentRec?.amountDueQAR || 0).formatted}
                       </span>
@@ -825,7 +825,7 @@ export const EmployeesView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[12px] font-bold text-slate-500 uppercase tracking-wider font-mono">
                     <th className="py-3.5 px-4">Staff Member & Role</th>
                     <th className="py-3.5 px-4">Assigned Airport & Desk</th>
                     <th className="py-3.5 px-4">Status</th>
@@ -859,7 +859,7 @@ export const EmployeesView: React.FC = () => {
                               <span className="font-bold text-slate-900 dark:text-white block">
                                 {emp.name}
                               </span>
-                              <span className="text-[11px] text-slate-400 font-mono">
+                              <span className="text-[12px] text-slate-400 font-mono">
                                 {emp.role} · {emp.department}
                               </span>
                             </div>
@@ -873,14 +873,14 @@ export const EmployeesView: React.FC = () => {
                               {emp.assignedDeskName || 'No Desk'}
                             </span>
                           </div>
-                          <span className="text-[10px] text-slate-400 block font-mono">
+                          <span className="text-[11px] text-slate-400 block font-mono">
                             {emp.assignedAirport}
                           </span>
                         </td>
 
                         <td className="py-3.5 px-4">
                           <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                            className={`text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                               emp.status === 'On Duty'
                                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
                                 : 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
@@ -892,11 +892,11 @@ export const EmployeesView: React.FC = () => {
 
                         <td className="py-3.5 px-4">
                           <div className="w-32">
-                            <div className="flex items-center justify-between text-[11px] mb-1">
+                            <div className="flex items-center justify-between text-[12px] mb-1">
                               <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                                 {completedCount}/{targetCount}
                               </span>
-                              <span className="text-[10px] text-slate-400">
+                              <span className="text-[11px] text-slate-400">
                                 {progressPercent}%
                               </span>
                             </div>
@@ -932,7 +932,7 @@ export const EmployeesView: React.FC = () => {
                                 setSelectedEmployee(emp);
                                 setDetailSelectedMonth(emp.monthlyRecords[0]?.month || 'October 2026');
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px] shadow-xs"
+                              className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-[12px] shadow-xs"
                               title="View Dossier & Ledger"
                             >
                               Ledger
@@ -1019,7 +1019,7 @@ export const EmployeesView: React.FC = () => {
                 <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
                   <Building2 className="w-4 h-4 text-blue-600" />
                   <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">{airportName}</h3>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">
                     {desksForAirport.length} {desksForAirport.length === 1 ? 'Desk' : 'Desks'}
                   </span>
                 </div>
@@ -1036,7 +1036,7 @@ export const EmployeesView: React.FC = () => {
                         <div>
                           <div className="flex items-start justify-between gap-3">
                             <div>
-                              <span className="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                              <span className="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                                 {desk.deskCode}
                               </span>
                               <h4 className="font-extrabold text-sm text-slate-900 dark:text-white mt-1.5">
@@ -1046,7 +1046,7 @@ export const EmployeesView: React.FC = () => {
                             </div>
 
                             <span
-                              className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                 desk.status === 'Active'
                                   ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                                   : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -1059,21 +1059,21 @@ export const EmployeesView: React.FC = () => {
                           <div className="mt-3.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                             <div className="flex items-center gap-2">
                               <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span className="font-medium text-[11px] truncate">{desk.terminal} · {desk.zone}</span>
+                              <span className="font-medium text-[12px] truncate">{desk.terminal} · {desk.zone}</span>
                             </div>
                             <div className="flex items-center gap-2">
                               <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span className="text-[11px]">{desk.shiftTiming}</span>
+                              <span className="text-[12px]">{desk.shiftTiming}</span>
                             </div>
                             <div className="flex items-center gap-2">
                               <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span className="font-mono text-[11px]">{desk.phoneExt}</span>
+                              <span className="font-mono text-[12px]">{desk.phoneExt}</span>
                             </div>
                           </div>
 
                           {/* Assigned Employee Box */}
                           <div className="mt-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block font-mono">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block font-mono">
                               Employee Sitting at Counter
                             </span>
                             {assignedEmp ? (
@@ -1086,19 +1086,19 @@ export const EmployeesView: React.FC = () => {
                                     <span className="font-extrabold text-xs text-slate-900 dark:text-white block">
                                       {assignedEmp.name}
                                     </span>
-                                    <span className="text-[10px] text-slate-500 font-mono block">
+                                    <span className="text-[11px] text-slate-500 font-mono block">
                                       {assignedEmp.role}
                                     </span>
                                   </div>
                                 </div>
-                                <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
+                                <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
                                   ON SHIFT
                                 </span>
                               </div>
                             ) : (
                               <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
                                 <span>No staff assigned</span>
-                                <span className="text-[10px] text-amber-500 font-bold">UNALLOCATED</span>
+                                <span className="text-[11px] text-amber-500 font-bold">UNALLOCATED</span>
                               </div>
                             )}
                           </div>
@@ -1156,7 +1156,7 @@ export const EmployeesView: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase font-mono text-[10px] border-b border-slate-200/70 dark:border-slate-800">
+              <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase font-mono text-[11px] border-b border-slate-200/70 dark:border-slate-800">
                 <tr>
                   <th className="px-4 py-3">Employee</th>
                   <th className="px-3 py-3">Role & Desk</th>
@@ -1188,12 +1188,12 @@ export const EmployeesView: React.FC = () => {
                       <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
                         <div>
                           <span>{emp.name}</span>
-                          <span className="text-[10px] text-slate-400 block font-mono">{emp.id}</span>
+                          <span className="text-[11px] text-slate-400 block font-mono">{emp.id}</span>
                         </div>
                       </td>
                       <td className="px-3 py-3 text-slate-600 dark:text-slate-300">
                         <span className="block font-medium">{emp.role}</span>
-                        <span className="text-[10px] text-slate-400 font-mono block">{emp.assignedDeskName || 'Unallocated'}</span>
+                        <span className="text-[11px] text-slate-400 font-mono block">{emp.assignedDeskName || 'Unallocated'}</span>
                       </td>
                       <td className="px-3 py-3 text-right font-mono tabular-nums font-medium">
                         {convertAmount(emp.baseSalaryMonthlyQAR).formatted}
@@ -1222,7 +1222,7 @@ export const EmployeesView: React.FC = () => {
                         {convertAmount(due).formatted}
                       </td>
                       <td className="px-3 py-3 text-center">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                           rec?.status === 'Fully Paid'
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                             : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
@@ -1236,7 +1236,7 @@ export const EmployeesView: React.FC = () => {
                             setSelectedEmployee(emp);
                             setDetailSelectedMonth('October 2026');
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 font-bold transition text-[11px]"
+                          className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 font-bold transition text-[12px]"
                         >
                           View Ledger
                         </button>
@@ -1299,19 +1299,19 @@ export const EmployeesView: React.FC = () => {
                     <Store className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-400 font-mono block">
+                    <span className="text-[11px] uppercase font-bold text-amber-700 dark:text-amber-400 font-mono block">
                       Airport & Desk Station
                     </span>
                     <span className="font-extrabold text-sm text-slate-900 dark:text-white">
                       {selectedEmployee.assignedAirport} — {selectedEmployee.assignedDeskName}
                     </span>
-                    <span className="text-[11px] text-slate-500 block">
+                    <span className="text-[12px] text-slate-500 block">
                       Contact: {selectedEmployee.phone} | Emergency: {selectedEmployee.emergencyContact}
                     </span>
                   </div>
                 </div>
                 <div className="text-right sm:shrink-0">
-                  <span className="text-[10px] text-slate-400 block">Hire Date</span>
+                  <span className="text-[11px] text-slate-400 block">Hire Date</span>
                   <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">{selectedEmployee.hireDate}</span>
                 </div>
               </div>
@@ -1326,25 +1326,25 @@ export const EmployeesView: React.FC = () => {
                 </div>
                 <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-blue-100 dark:border-blue-900/40">
-                    <span className="text-[10px] text-slate-400 block">Contract Base Salary</span>
+                    <span className="text-[11px] text-slate-400 block">Contract Base Salary</span>
                     <span className="font-extrabold text-sm text-slate-900 dark:text-white font-mono">
                       {convertAmount(selectedEmployee.baseSalaryMonthlyQAR).formatted}
                     </span>
                   </div>
                   <div className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-blue-100 dark:border-blue-900/40">
-                    <span className="text-[10px] text-slate-400 block">Monthly Target Quota</span>
+                    <span className="text-[11px] text-slate-400 block">Monthly Target Quota</span>
                     <span className="font-extrabold text-sm text-slate-900 dark:text-white font-mono">
                       {selectedEmployee.monthlyServiceTarget} Services
                     </span>
                   </div>
                   <div className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-blue-100 dark:border-blue-900/40">
-                    <span className="text-[10px] text-slate-400 block">Commission After Target</span>
+                    <span className="text-[11px] text-slate-400 block">Commission After Target</span>
                     <span className="font-extrabold text-sm text-emerald-600 dark:text-emerald-400 font-mono">
                       +{convertAmount(selectedEmployee.commissionPerServiceQAR).formatted} / Service
                     </span>
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-2">
+                <p className="text-[12px] text-slate-500 mt-2">
                   * Note: For every booking/service completed exceeding the target of {selectedEmployee.monthlyServiceTarget}, the system awards an automated bonus of {convertAmount(selectedEmployee.commissionPerServiceQAR).formatted} per service directly added to the monthly payroll ledger.
                 </p>
               </div>
@@ -1386,41 +1386,41 @@ export const EmployeesView: React.FC = () => {
                       {/* Metric Row */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                         <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-                          <span className="text-[10px] text-slate-400 block">Services Completed</span>
+                          <span className="text-[11px] text-slate-400 block">Services Completed</span>
                           <span className="text-lg font-black font-mono text-slate-900 dark:text-white">
                             {currentMonthRec.completedServices} / {currentMonthRec.targetServices}
                           </span>
-                          <span className="text-[10px] text-slate-500 block mt-0.5">
+                          <span className="text-[11px] text-slate-500 block mt-0.5">
                             {currentMonthRec.targetMet ? `🏆 Exceeded by ${currentMonthRec.excessServices}` : 'Target pending'}
                           </span>
                         </div>
 
                         <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-                          <span className="text-[10px] text-slate-400 block">Commission Earned</span>
+                          <span className="text-[11px] text-slate-400 block">Commission Earned</span>
                           <span className="text-lg font-black font-mono text-indigo-600 dark:text-indigo-400">
                             +{convertAmount(currentMonthRec.commissionEarnedQAR).formatted}
                           </span>
-                          <span className="text-[10px] text-slate-500 block mt-0.5 font-mono">
+                          <span className="text-[11px] text-slate-500 block mt-0.5 font-mono">
                             {currentMonthRec.excessServices} × {convertAmount(currentMonthRec.commissionRatePerService).formatted}
                           </span>
                         </div>
 
                         <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block font-bold">Amount Paid (Koto paice)</span>
+                          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 block font-bold">Amount Paid (Koto paice)</span>
                           <span className="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">
                             {convertAmount(currentMonthRec.amountPaidQAR).formatted}
                           </span>
-                          <span className="text-[10px] text-slate-400 block mt-0.5 truncate">
+                          <span className="text-[11px] text-slate-400 block mt-0.5 truncate">
                             {currentMonthRec.paidDate || 'No payment recorded'}
                           </span>
                         </div>
 
                         <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-                          <span className="text-[10px] text-amber-600 dark:text-amber-400 block font-bold">Balance Due (Koto baki ache)</span>
+                          <span className="text-[11px] text-amber-600 dark:text-amber-400 block font-bold">Balance Due (Koto baki ache)</span>
                           <span className="text-lg font-black font-mono text-amber-600 dark:text-amber-400">
                             {convertAmount(currentMonthRec.amountDueQAR).formatted}
                           </span>
-                          <span className="text-[10px] text-slate-400 block mt-0.5">
+                          <span className="text-[11px] text-slate-400 block mt-0.5">
                             Status: {currentMonthRec.status}
                           </span>
                         </div>
@@ -1486,7 +1486,7 @@ export const EmployeesView: React.FC = () => {
                 </h4>
                 <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-slate-50 dark:bg-slate-800/60 font-mono text-[10px] text-slate-400 uppercase">
+                    <thead className="bg-slate-50 dark:bg-slate-800/60 font-mono text-[11px] text-slate-400 uppercase">
                       <tr>
                         <th className="px-3 py-2.5">Month</th>
                         <th className="px-3 py-2.5 text-right">Base Salary</th>
@@ -1515,7 +1515,7 @@ export const EmployeesView: React.FC = () => {
                           <td className="px-3 py-2.5 text-right font-mono font-bold text-emerald-600">{convertAmount(m.amountPaidQAR).formatted}</td>
                           <td className="px-3 py-2.5 text-right font-mono font-bold text-amber-600">{convertAmount(m.amountDueQAR).formatted}</td>
                           <td className="px-3 py-2.5 text-center font-bold">
-                            <span className={`px-2 py-0.5 rounded text-[10px] ${m.status === 'Fully Paid' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}`}>
+                            <span className={`px-2 py-0.5 rounded text-[11px] ${m.status === 'Fully Paid' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}`}>
                               {m.status}
                             </span>
                           </td>
@@ -1562,7 +1562,7 @@ export const EmployeesView: React.FC = () => {
             <form onSubmit={handleCreateEmployee} className="mt-5 space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Full Name (English) *
                   </label>
                   <input
@@ -1575,7 +1575,7 @@ export const EmployeesView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 font-arabic">
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1 font-arabic">
                     الاسم بالكامل (عربي)
                   </label>
                   <input
@@ -1590,7 +1590,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Role / Designation *</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Role / Designation *</label>
                   <input
                     type="text"
                     required
@@ -1601,7 +1601,7 @@ export const EmployeesView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Department</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Department</label>
                   <select
                     value={empDept}
                     onChange={(e) => setEmpDept(e.target.value as any)}
@@ -1618,7 +1618,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Assigned Station / Location</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Assigned Station / Location</label>
                   <input
                     type="text"
                     value={empAirport}
@@ -1628,7 +1628,7 @@ export const EmployeesView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Assign to Agent Desk (Sitting Station)
                   </label>
                   <select
@@ -1648,13 +1648,13 @@ export const EmployeesView: React.FC = () => {
 
               {/* Salary & Target Configuration */}
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-3">
-                <span className="font-extrabold text-[11px] text-slate-900 dark:text-white block uppercase tracking-wider font-mono">
+                <span className="font-extrabold text-[12px] text-slate-900 dark:text-white block uppercase tracking-wider font-mono">
                   Salary Input & Target Commission Engine
                 </span>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-500 mb-1">Base Monthly Salary ({currency}) *</label>
+                    <label className="block text-[11px] font-bold text-slate-500 mb-1">Base Monthly Salary ({currency}) *</label>
                     <MoneyInput
                       valueQAR={empBaseSalary}
                       onChangeQAR={setEmpBaseSalary}
@@ -1665,7 +1665,7 @@ export const EmployeesView: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-500 mb-1">Monthly Service Target *</label>
+                    <label className="block text-[11px] font-bold text-slate-500 mb-1">Monthly Service Target *</label>
                     <input
                       type="number"
                       required
@@ -1677,7 +1677,7 @@ export const EmployeesView: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-emerald-600 mb-1">Commission Per Service ({currency})</label>
+                    <label className="block text-[11px] font-bold text-emerald-600 mb-1">Commission Per Service ({currency})</label>
                     <MoneyInput
                       valueQAR={empCommissionPerService}
                       onChangeQAR={setEmpCommissionPerService}
@@ -1687,14 +1687,14 @@ export const EmployeesView: React.FC = () => {
                     />
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[11px] text-slate-400">
                   After completing {empTarget} services in a month, every excess service adds {empCommissionPerService} QAR commission.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Phone Number</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Phone Number</label>
                   <input
                     type="text"
                     value={empPhone}
@@ -1703,7 +1703,7 @@ export const EmployeesView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Email</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Email</label>
                   <input
                     type="email"
                     value={empEmail}
@@ -1761,7 +1761,7 @@ export const EmployeesView: React.FC = () => {
             >
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Airport Name *</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Airport Name *</label>
                   <input
                     type="text"
                     required
@@ -1772,7 +1772,7 @@ export const EmployeesView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Code</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Code</label>
                   <input
                     type="text"
                     value={deskAirportCode}
@@ -1785,7 +1785,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Desk Name (English) *</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Desk Name (English) *</label>
                   <input
                     type="text"
                     required
@@ -1797,7 +1797,7 @@ export const EmployeesView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 font-arabic">اسم الكاونتر (عربي)</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1 font-arabic">اسم الكاونتر (عربي)</label>
                   <input
                     type="text"
                     value={deskNameAr}
@@ -1810,7 +1810,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Desk / Counter Code</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Desk / Counter Code</label>
                   <input
                     type="text"
                     value={deskCode}
@@ -1821,7 +1821,7 @@ export const EmployeesView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Which Employee Sits Here? (Assign Staff) *
                   </label>
                   <select
@@ -1841,7 +1841,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Terminal</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Terminal</label>
                   <input
                     type="text"
                     value={deskTerminal}
@@ -1851,7 +1851,7 @@ export const EmployeesView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Zone / Bay Location</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Zone / Bay Location</label>
                   <input
                     type="text"
                     value={deskZone}
@@ -1863,7 +1863,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Shift Timing</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Shift Timing</label>
                   <input
                     type="text"
                     value={deskShiftTiming}
@@ -1873,7 +1873,7 @@ export const EmployeesView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Desk Extension Phone</label>
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">Desk Extension Phone</label>
                   <input
                     type="text"
                     value={deskPhoneExt}
@@ -1924,7 +1924,7 @@ export const EmployeesView: React.FC = () => {
 
             <form onSubmit={handleExecutePayout} className="mt-4 space-y-4 text-xs">
               <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-                <span className="text-[10px] text-emerald-700 dark:text-emerald-400 block font-semibold">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block font-semibold">
                   Month Cycle: {showPayoutModal.month}
                 </span>
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block mt-0.5">
@@ -1933,7 +1933,7 @@ export const EmployeesView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Payment Amount to Disburse (QAR) *
                 </label>
                 <input
@@ -1948,7 +1948,7 @@ export const EmployeesView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Disbursement Notes / Method
                 </label>
                 <input
@@ -1998,7 +1998,7 @@ export const EmployeesView: React.FC = () => {
 
             <form onSubmit={handleExecuteExpense} className="mt-4 space-y-4 text-xs">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Expense Description *
                 </label>
                 <input
@@ -2012,7 +2012,7 @@ export const EmployeesView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Reimbursement Amount (QAR) *
                 </label>
                 <input
@@ -2061,7 +2061,7 @@ export const EmployeesView: React.FC = () => {
             <form onSubmit={handleUpdateEmployeeSubmit} className="mt-4 space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Name</label>
+                  <label className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">Name</label>
                   <input
                     type="text"
                     required
@@ -2071,7 +2071,7 @@ export const EmployeesView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Role</label>
+                  <label className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">Role</label>
                   <input
                     type="text"
                     required
@@ -2084,7 +2084,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                     Assigned Agent Desk
                   </label>
                   <select
@@ -2101,7 +2101,7 @@ export const EmployeesView: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Status</label>
+                  <label className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">Status</label>
                   <select
                     value={editingEmployee.status}
                     onChange={(e) => setEditingEmployee({ ...editingEmployee, status: e.target.value as any })}
@@ -2117,7 +2117,7 @@ export const EmployeesView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Base Salary ({currency})</label>
+                  <label className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">Base Salary ({currency})</label>
                   <MoneyInput
                     valueQAR={editingEmployee.baseSalaryMonthlyQAR}
                     onChangeQAR={(qar) => setEditingEmployee({ ...editingEmployee, baseSalaryMonthlyQAR: qar })}
@@ -2125,7 +2125,7 @@ export const EmployeesView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Target Services</label>
+                  <label className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">Target Services</label>
                   <input
                     type="number"
                     value={editingEmployee.monthlyServiceTarget}
@@ -2134,7 +2134,7 @@ export const EmployeesView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-600 mb-1">Commission/Service ({currency})</label>
+                  <label className="block text-[12px] font-bold text-emerald-600 mb-1">Commission/Service ({currency})</label>
                   <MoneyInput
                     valueQAR={editingEmployee.commissionPerServiceQAR}
                     onChangeQAR={(qar) => setEditingEmployee({ ...editingEmployee, commissionPerServiceQAR: qar })}

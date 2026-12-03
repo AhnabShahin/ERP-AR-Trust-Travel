@@ -252,7 +252,7 @@ export const ExpensesView: React.FC = () => {
               <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">
                 {language === 'ar' ? 'مصروفات الشركة واعتمادات الإنفاق' : 'Company Total Expenses & Approvals'}
               </h1>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">
+              <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">
                 {pendingExpenses.length} Pending Approval
               </span>
             </div>
@@ -312,7 +312,7 @@ export const ExpensesView: React.FC = () => {
               {convertAmount(totalAmountQAR).formatted}
             </span>
           </div>
-          <div className="mt-2 text-[11px] text-slate-500 flex items-center justify-between font-mono">
+          <div className="mt-2 text-[12px] text-slate-500 flex items-center justify-between font-mono">
             <span>{expenses.length} total vouchers</span>
             {currency !== 'QAR' && <span>Base: {totalAmountQAR.toLocaleString('en-US', { maximumFractionDigits: 0 })} QAR</span>}
           </div>
@@ -330,9 +330,9 @@ export const ExpensesView: React.FC = () => {
             </span>
             <span className="text-xs font-bold text-amber-600 dark:text-amber-400 font-mono">QAR</span>
           </div>
-          <div className="mt-2 text-[11px] text-amber-700 dark:text-amber-300 font-semibold flex items-center justify-between">
+          <div className="mt-2 text-[12px] text-amber-700 dark:text-amber-300 font-semibold flex items-center justify-between">
             <span>{pendingExpenses.length} vouchers pending</span>
-            <span className="px-1.5 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900 text-[10px] font-bold">Action Required</span>
+            <span className="px-1.5 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900 text-[11px] font-bold">Action Required</span>
           </div>
         </div>
 
@@ -348,7 +348,7 @@ export const ExpensesView: React.FC = () => {
             </span>
             <span className="text-xs font-bold text-slate-400 font-mono">QAR</span>
           </div>
-          <div className="mt-2 text-[11px] text-slate-500 flex items-center justify-between font-mono">
+          <div className="mt-2 text-[12px] text-slate-500 flex items-center justify-between font-mono">
             <span>{approvedExpenses.length} vouchers cleared</span>
             <span className="text-emerald-600 font-semibold">Ready for Disbursement</span>
           </div>
@@ -366,7 +366,7 @@ export const ExpensesView: React.FC = () => {
             </span>
             <span className="text-xs font-bold text-slate-400 font-mono">QAR</span>
           </div>
-          <div className="mt-2 text-[11px] text-slate-500 flex items-center justify-between font-mono">
+          <div className="mt-2 text-[12px] text-slate-500 flex items-center justify-between font-mono">
             <span>{paidExpenses.length} vouchers paid</span>
             <span className="text-indigo-500 font-semibold">Treasury Reconciled</span>
           </div>
@@ -407,7 +407,7 @@ export const ExpensesView: React.FC = () => {
                   <button
                     key={status}
                     onClick={() => setStatusFilter(status)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[12px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                       statusFilter === status
                         ? 'bg-slate-900 text-white dark:bg-blue-600'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -415,7 +415,7 @@ export const ExpensesView: React.FC = () => {
                   >
                     {status}
                     {status === 'Pending Review' && pendingExpenses.length > 0 && (
-                      <span className="ml-1.5 px-1 rounded-full bg-amber-500 text-slate-900 text-[10px]">
+                      <span className="ml-1.5 px-1 rounded-full bg-amber-500 text-slate-900 text-[11px]">
                         {pendingExpenses.length}
                       </span>
                     )}
@@ -426,7 +426,7 @@ export const ExpensesView: React.FC = () => {
 
             {/* Sub-Filters: Category & Department */}
             <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-xs">
-              <span className="text-slate-400 text-[11px] font-semibold">Category:</span>
+              <span className="text-slate-400 text-[12px] font-semibold">Category:</span>
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
@@ -440,7 +440,7 @@ export const ExpensesView: React.FC = () => {
                 ))}
               </select>
 
-              <span className="text-slate-400 text-[11px] font-semibold ml-2">Department:</span>
+              <span className="text-slate-400 text-[12px] font-semibold ml-2">Department:</span>
               <select
                 value={departmentFilter}
                 onChange={(e) => setDepartmentFilter(e.target.value)}
@@ -462,7 +462,7 @@ export const ExpensesView: React.FC = () => {
                     setDepartmentFilter('ALL');
                     setSearchQuery('');
                   }}
-                  className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-semibold ml-auto"
+                  className="text-[12px] text-blue-600 dark:text-blue-400 hover:underline font-semibold ml-auto"
                 >
                   Clear Filters
                 </button>
@@ -536,11 +536,11 @@ export const ExpensesView: React.FC = () => {
                             <span className="text-xs font-mono font-bold text-slate-900 dark:text-white">
                               {expense.id}
                             </span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                               {expense.category}
                             </span>
                             {expense.department && (
-                              <span className="text-[10px] text-slate-500 font-mono">
+                              <span className="text-[11px] text-slate-500 font-mono">
                                 • {expense.department}
                               </span>
                             )}
@@ -550,7 +550,7 @@ export const ExpensesView: React.FC = () => {
                             {expense.description}
                           </h3>
 
-                          <div className="flex items-center gap-3 mt-1.5 text-[11px] text-slate-500 font-mono">
+                          <div className="flex items-center gap-3 mt-1.5 text-[12px] text-slate-500 font-mono">
                             <span>{expense.date}</span>
                             {expense.merchant && <span>• {expense.merchant}</span>}
                             {expense.submittedBy && <span>• by {expense.submittedBy}</span>}
@@ -565,7 +565,7 @@ export const ExpensesView: React.FC = () => {
                         </div>
                         <div className="mt-1">
                           <span
-                            className={`inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                            className={`inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                               isPending
                                 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300/60'
                                 : isApproved
@@ -599,7 +599,7 @@ export const ExpensesView: React.FC = () => {
                       {selectedExpense.id}
                     </span>
                     <span
-                      className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                      className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                         selectedExpense.status === 'Pending Review'
                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                           : selectedExpense.status === 'Approved'
@@ -645,7 +645,7 @@ export const ExpensesView: React.FC = () => {
               {/* Amount Highlight Banner */}
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block font-mono">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block font-mono">
                     Total Expense Amount
                   </span>
                   <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-0.5">
@@ -712,7 +712,7 @@ export const ExpensesView: React.FC = () => {
 
                 {selectedExpense.notes && (
                   <div className="py-2">
-                    <span className="text-slate-500 font-medium block text-[11px] uppercase tracking-wider mb-1">
+                    <span className="text-slate-500 font-medium block text-[12px] uppercase tracking-wider mb-1">
                       Business Justification & Notes:
                     </span>
                     <p className="text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800 text-xs">
@@ -723,7 +723,7 @@ export const ExpensesView: React.FC = () => {
 
                 {/* Audit & Approval Trail */}
                 <div className="pt-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono mb-1.5">
+                  <div className="text-[12px] font-bold uppercase tracking-wider text-slate-400 font-mono mb-1.5">
                     Approval Audit Trail:
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 text-xs space-y-1">

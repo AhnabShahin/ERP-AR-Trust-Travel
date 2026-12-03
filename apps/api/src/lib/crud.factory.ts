@@ -42,6 +42,16 @@ export interface CrudOptions {
    * authenticated user. Set false for models that don't have those columns.
    */
   audit?: boolean;
+  /**
+   * Optional business-rule guard run before create/update. Receives the
+   * EFFECTIVE record (for updates, the existing row merged with the incoming
+   * patch) so partial updates can still be validated against the full state.
+   * Throw an HttpError to reject the write.
+   */
+  validate?: (
+    record: Record<string, unknown>,
+    ctx: { kind: 'create' | 'update'; existing?: Record<string, unknown> }
+  ) => void | Promise<void>;
 }
 
 /**
@@ -65,6 +75,7 @@ export function createCrudRouter(opts: CrudOptions): Router {
     publicRead = false,
     publicCreate = false,
     audit = true,
+    validate,
   } = opts;
 
   // Stamp audit columns from the authenticated user. `created` also sets the
@@ -134,6 +145,7 @@ export function createCrudRouter(opts: CrudOptions): Router {
       // Honour a client-supplied id so the frontend and DB stay in sync.
       const bodyId = (req.body as { id?: unknown })?.id;
       if (typeof bodyId === 'string' && bodyId) data.id = bodyId;
+      if (validate) await validate(data, { kind: 'create' });
       stampAudit(data, req.user, 'create');
       const created = await delegate.create({ data });
       res.status(201).json({ ok: true, data: created });
@@ -147,6 +159,10 @@ export function createCrudRouter(opts: CrudOptions): Router {
       const data = updateSchema.parse(req.body) as Record<string, unknown>;
       const existing = await delegate.findUnique({ where: { id: req.params.id } });
       if (!existing) throw new HttpError(404, `${name} not found`);
+      if (validate) {
+        const merged = { ...(existing as Record<string, unknown>), ...data };
+        await validate(merged, { kind: 'update', existing: existing as Record<string, unknown> });
+      }
       stampAudit(data, req.user, 'update');
       const updated = await delegate.update({ where: { id: req.params.id }, data });
       res.json({ ok: true, data: updated });

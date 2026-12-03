@@ -8,10 +8,8 @@ import {
   Sun,
   Moon,
   Check,
-  TrendingUp,
   X,
   ExternalLink,
-  DollarSign,
   ShieldCheck,
   ChevronDown,
   PanelLeftOpen,
@@ -30,7 +28,6 @@ import {
   QrCode,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { Currency, UserRole } from '../types';
 import { imgSrc } from '../../lib/uploads';
 
 export interface HeaderProps {
@@ -44,13 +41,10 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
     logout,
     roleConfig,
     language,
-    currency,
-    setCurrency,
     theme,
     toggleTheme,
     searchQuery,
     setSearchQuery,
-    currencies,
     notifications,
     markNotificationRead,
     markAllNotificationsRead,
@@ -74,21 +68,9 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
 
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifFilter, setNotifFilter] = useState<'ALL' | 'BOOKINGS' | 'FLIGHTS' | 'FINANCE'>('ALL');
-  const [showCurrencyDropdown, setShowCurrencyDropdown] = useState(false);
   const [showRoleDropdown, setShowRoleDropdown] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
-
-  // Currency options are driven by the live Currency CRUD list (QAR always
-  // first as the base). Falls back to QAR before the list hydrates.
-  const sortedCurrencies = [...currencies].sort((a, b) =>
-    a.code === 'QAR' ? -1 : b.code === 'QAR' ? 1 : a.code.localeCompare(b.code)
-  );
-  const currencyOptions: Currency[] = sortedCurrencies.length
-    ? sortedCurrencies.map((c) => c.code)
-    : ['QAR'];
-  // Non-base currencies with a positive QAR rate, for the FX peg ticker.
-  const tickerCurrencies = sortedCurrencies.filter((c) => c.code !== 'QAR' && c.rateToQAR > 0);
 
   return (
     <header className="h-16 px-3 @sm:px-5 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between gap-2 @sm:gap-3 sticky top-0 z-30 transition-colors select-none">
@@ -137,33 +119,11 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
         </form>
       </div>
 
-      {/* Zone 2: Live FX Ticker (QAR, USD, EUR, GBP) — container-query driven so it
-          only appears when the content column (not the viewport) is wide enough,
-          regardless of whether the sidebar is expanded or collapsed. */}
-      <div className="hidden @6xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-xs shrink min-w-0">
-        <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">
-          <TrendingUp className="w-3.5 h-3.5" />
-          <span className="text-[11px] uppercase tracking-wide font-mono">QCB Peg:</span>
-        </div>
+      {/* Spacer keeps the search column on the left and the action cluster on
+          the right now that the FX peg ticker has been removed. */}
+      <div className="flex-1 min-w-0" />
 
-        <div className="flex items-center gap-3 font-mono text-[11px] text-slate-600 dark:text-slate-300">
-          {tickerCurrencies.length === 0 ? (
-            <span className="text-slate-400">QAR base · no FX pairs</span>
-          ) : (
-            tickerCurrencies.slice(0, 4).map((c, i) => (
-              <React.Fragment key={c.code}>
-                {i > 0 && <span className="text-slate-300 dark:text-slate-700">|</span>}
-                <div className="flex items-center gap-1">
-                  <span className="text-slate-400">1 {c.code} =</span>
-                  <span className="font-semibold text-slate-900 dark:text-white tabular-nums">{c.rateToQAR} QAR</span>
-                </div>
-              </React.Fragment>
-            ))
-          )}
-        </div>
-      </div>
-
-      {/* Zone 3: Role Switcher, Currency, Language, Theme, Notifications & New Booking CTA */}
+      {/* Zone 3: Role Switcher, Language, Theme, Notifications & New Booking CTA */}
       <div className="flex items-center gap-2.5 shrink-0">
         {/* User Profile & Role Switcher */}
         <div className="relative">
@@ -178,10 +138,10 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
               className="w-6 h-6 rounded-lg object-cover border border-blue-300 dark:border-blue-700 shrink-0"
             />
             <div className="hidden @sm:flex flex-col text-left rtl:text-right max-w-[120px] @md:max-w-[140px]">
-              <span className="font-extrabold text-[11px] text-slate-900 dark:text-white truncate leading-tight">
+              <span className="font-extrabold text-[12px] text-slate-900 dark:text-white truncate leading-tight">
                 {currentUser?.name || roleConfig.title}
               </span>
-              <span className="text-[9px] text-blue-600 dark:text-blue-400 font-mono truncate">
+              <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono truncate">
                 @{currentUser?.username || 'user'}
               </span>
             </div>
@@ -202,10 +162,10 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                     <span className="font-bold text-xs text-slate-900 dark:text-white block truncate">
                       {currentUser?.name}
                     </span>
-                    <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono block truncate">
+                    <span className="text-[11px] text-blue-600 dark:text-blue-400 font-mono block truncate">
                       ID: @{currentUser?.username} ({currentUser?.email})
                     </span>
-                    <span className="inline-block mt-0.5 text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
+                    <span className="inline-block mt-0.5 text-[10px] font-mono px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
                       {currentUser?.role}
                     </span>
                   </div>
@@ -225,11 +185,11 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                     <span>{language === 'ar' ? 'حسابي وبياناتي وتأكيد البريد' : 'My Account & Profile'}</span>
                   </div>
                   {currentUser?.isEmailVerified ? (
-                    <span className="text-[10px] bg-emerald-500/30 text-emerald-200 px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[11px] bg-emerald-500/30 text-emerald-200 px-1.5 py-0.5 rounded font-bold">
                       ✓ Verified
                     </span>
                   ) : (
-                    <span className="text-[10px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black animate-pulse">
+                    <span className="text-[11px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black animate-pulse">
                       Verify
                     </span>
                   )}
@@ -243,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                       setActiveTab('accounts');
                       setShowRoleDropdown(false);
                     }}
-                    className="mt-1.5 w-full py-1.5 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700/60 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer"
+                    className="mt-1.5 w-full py-1.5 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700/60 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[12px] flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
                     <KeyRound className="w-3.5 h-3.5" />
                     <span>{language === 'ar' ? 'إدارة حسابات الدخول وكلمات المرور' : 'Manage Account IDs & Passwords'}</span>
@@ -253,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
 
               {/* Current Role — fixed per user, assigned on the account. No
                   runtime switching: one user has exactly one role. */}
-              <div className="px-2 py-1 text-[10px] uppercase font-bold text-slate-400 flex items-center justify-between">
+              <div className="px-2 py-1 text-[11px] uppercase font-bold text-slate-400 flex items-center justify-between">
                 <span>{language === 'ar' ? 'دورك الحالي:' : 'Your Role:'}</span>
               </div>
 
@@ -265,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                     </span>
                     <Check className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
                     {language === 'ar' ? roleConfig.scopeSummaryAr : roleConfig.scopeSummary}
                   </p>
                 </div>
@@ -306,43 +266,6 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
           )}
         </div>
 
-        {/* Currency Switcher */}
-        <div className="relative hidden @3xl:block">
-          <button
-            onClick={() => setShowCurrencyDropdown(!showCurrencyDropdown)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors"
-            title="Display Currency"
-          >
-            <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
-            <span className="font-mono">{currency}</span>
-          </button>
-
-          {showCurrencyDropdown && (
-            <div className="absolute right-0 rtl:right-auto rtl:left-0 mt-1.5 w-32 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl py-1 z-40">
-              <div className="px-3 py-1 text-[10px] uppercase font-semibold text-slate-400 border-b border-slate-100 dark:border-slate-700">
-                Display Base
-              </div>
-              {currencyOptions.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => {
-                    setCurrency(c);
-                    setShowCurrencyDropdown(false);
-                  }}
-                  className={`w-full flex items-center justify-between px-3 py-1.5 text-xs text-left rtl:text-right hover:bg-slate-100 dark:hover:bg-slate-700 ${
-                    currency === c
-                      ? 'font-bold text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20'
-                      : 'text-slate-700 dark:text-slate-300'
-                  }`}
-                >
-                  <span className="font-mono">{c}</span>
-                  {currency === c && <Check className="w-3 h-3 text-blue-600 dark:text-blue-400" />}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
         {/* Theme Switcher */}
         <button
           onClick={toggleTheme}
@@ -361,7 +284,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-slate-900 animate-pulse">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-slate-900 animate-pulse">
                 {unreadCount}
               </span>
             )}
@@ -381,7 +304,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                         {language === 'ar' ? 'تنبيهات العمليات المباشرة' : 'Live Real-Time Alerts'}
                       </span>
                       {unreadCount > 0 && (
-                        <span className="text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-md">
+                        <span className="text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-md">
                           {unreadCount} new
                         </span>
                       )}
@@ -390,7 +313,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                       <span className={`w-1.5 h-1.5 rounded-full ${liveFeedEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
                       <button
                         onClick={toggleLiveFeed}
-                        className="text-[10px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-medium cursor-pointer"
+                        className="text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-medium cursor-pointer"
                         title="Toggle automatic operational radar simulation"
                       >
                         {liveFeedEnabled ? 'Live Feed: ON' : 'Live Feed: PAUSED'}
@@ -404,14 +327,14 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                     <>
                       <button
                         onClick={markAllNotificationsRead}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-bold flex items-center gap-0.5 cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-bold flex items-center gap-0.5 cursor-pointer"
                         title="Mark all as read"
                       >
                         <CheckCheck className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={clearNotifications}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-bold cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-bold cursor-pointer"
                         title="Clear all alerts"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -428,7 +351,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
               </div>
 
               {/* Filter Tabs */}
-              <div className="p-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 flex items-center gap-1 text-[11px] overflow-x-auto">
+              <div className="p-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 flex items-center gap-1 text-[12px] overflow-x-auto">
                 <button
                   onClick={() => setNotifFilter('ALL')}
                   className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer shrink-0 ${
@@ -531,15 +454,15 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToHome }) => {
                               <h4 className="font-bold text-slate-900 dark:text-white text-xs truncate">
                                 {language === 'ar' ? notif.titleAr : notif.title}
                               </h4>
-                              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                              <span className="text-[11px] text-slate-400 shrink-0 font-mono">
                                 {notif.time}
                               </span>
                             </div>
-                            <p className="mt-0.5 text-slate-600 dark:text-slate-300 text-[11px] leading-relaxed line-clamp-2">
+                            <p className="mt-0.5 text-slate-600 dark:text-slate-300 text-[12px] leading-relaxed line-clamp-2">
                               {language === 'ar' ? notif.messageAr : notif.message}
                             </p>
                             {notif.actionLabel && (
-                              <div className="mt-1.5 flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                              <div className="mt-1.5 flex items-center gap-1 text-[12px] font-bold text-blue-600 dark:text-blue-400 hover:underline">
                                 <span>{notif.actionLabel}</span>
                                 <ExternalLink className="w-2.5 h-2.5" />
                               </div>

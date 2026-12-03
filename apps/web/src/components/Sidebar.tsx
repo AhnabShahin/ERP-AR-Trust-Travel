@@ -33,6 +33,8 @@ import {
   Share2,
   Crown,
   Inbox,
+  MapPin,
+  Car,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { imgSrc } from '../../lib/uploads';
@@ -182,6 +184,16 @@ export const Sidebar: React.FC = () => {
           label: language === 'ar' ? 'حجوزات المنظومة الموحدة' : 'Unified Bookings Engine',
           icon: CalendarCheck2,
           count: bookings.length,
+        },
+        {
+          id: 'tour-bookings',
+          label: language === 'ar' ? 'حجوزات الجولات' : 'Tour Booking',
+          icon: MapPin,
+        },
+        {
+          id: 'transfer-bookings',
+          label: language === 'ar' ? 'خدمة النقل (استقبال وتوصيل)' : 'Transfer (Pickup & Dropoff)',
+          icon: Car,
         },
         {
           id: 'hotel-bookings',
@@ -458,15 +470,15 @@ export const Sidebar: React.FC = () => {
                   <div className="flex items-center gap-2 truncate">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                     <div className="truncate">
-                      <span className="font-extrabold text-[11px] block text-slate-900 dark:text-white truncate">
+                      <span className="font-extrabold text-[12px] block text-slate-900 dark:text-white truncate">
                         {roleConfig.title}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono block truncate">
+                      <span className="text-[11px] text-slate-400 font-mono block truncate">
                         {roleConfig.userDisplayName}
                       </span>
                     </div>
                   </div>
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold shrink-0">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold shrink-0">
                     ACTIVE
                   </span>
                 </div>
@@ -492,13 +504,13 @@ export const Sidebar: React.FC = () => {
                               hasActiveItem ? 'bg-blue-500' : 'bg-slate-300 dark:bg-slate-700 group-hover:bg-slate-400'
                             }`}
                           />
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider truncate">
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider truncate">
                             {isRtl ? category.titleAr : category.title}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-[9px] font-mono text-slate-400 dark:text-slate-600 bg-slate-100 dark:bg-slate-800/80 px-1.5 py-0.2 rounded-md">
+                          <span className="text-[10px] font-mono text-slate-400 dark:text-slate-600 bg-slate-100 dark:bg-slate-800/80 px-1.5 py-0.2 rounded-md">
                             {category.items.length}
                           </span>
                           <ChevronDown
@@ -541,7 +553,7 @@ export const Sidebar: React.FC = () => {
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   {item.badge && (
                                     <span
-                                      className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                                      className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${
                                         isActive
                                           ? 'bg-blue-500/80 text-white'
                                           : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40'
@@ -552,7 +564,7 @@ export const Sidebar: React.FC = () => {
                                   )}
                                   {item.count && (
                                     <span
-                                      className={`text-[10px] font-mono tabular-nums px-1.5 py-0.2 rounded-full ${
+                                      className={`text-[11px] font-mono tabular-nums px-1.5 py-0.2 rounded-full ${
                                         isActive
                                           ? 'bg-blue-700 text-white'
                                           : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
@@ -609,10 +621,10 @@ export const Sidebar: React.FC = () => {
                       {currentUser?.name || roleConfig.userDisplayName}
                     </span>
                     <div className="flex items-center gap-1">
-                      <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono font-bold block truncate">
+                      <span className="text-[11px] text-blue-600 dark:text-blue-400 font-mono font-bold block truncate">
                         @{currentUser?.username || 'user'}
                       </span>
-                      <span className="text-[9px] text-slate-400 font-mono truncate">
+                      <span className="text-[10px] text-slate-400 font-mono truncate">
                         ({currentRole})
                       </span>
                     </div>
@@ -632,7 +644,7 @@ export const Sidebar: React.FC = () => {
               </div>
 
               <div className="text-center">
-                <p className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
+                <p className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
                   AR Trust Travel · QTA DMC Lic. #QA-7819
                 </p>
               </div>
@@ -698,7 +710,7 @@ export const Sidebar: React.FC = () => {
 
                             {/* Item count badge indicator */}
                             {item.count && !item.alert && (
-                              <span className="absolute -top-1 -right-1 px-1 py-0.2 min-w-3.5 text-[8px] font-mono font-bold rounded-full bg-blue-600 text-white ring-2 ring-white dark:ring-slate-900 shadow-xs flex items-center justify-center">
+                              <span className="absolute -top-1 -right-1 px-1 py-0.2 min-w-3.5 text-[9px] font-mono font-bold rounded-full bg-blue-600 text-white ring-2 ring-white dark:ring-slate-900 shadow-xs flex items-center justify-center">
                                 {item.count}
                               </span>
                             )}
@@ -720,17 +732,17 @@ export const Sidebar: React.FC = () => {
                             <div className="flex items-center gap-2">
                               <span className="font-bold text-white">{item.label}</span>
                               {item.badge && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-blue-500/30 text-blue-300 border border-blue-400/30">
+                                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-blue-500/30 text-blue-300 border border-blue-400/30">
                                   {item.badge}
                                 </span>
                               )}
                               {item.count && (
-                                <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-slate-700 text-slate-200">
+                                <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-slate-700 text-slate-200">
                                   {item.count}
                                 </span>
                               )}
                             </div>
-                            <span className="text-[9px] font-mono text-slate-400">
+                            <span className="text-[10px] font-mono text-slate-400">
                               {isRtl ? category.titleAr : category.title}
                             </span>
 
@@ -775,8 +787,8 @@ export const Sidebar: React.FC = () => {
                   }`}
                 >
                   <div className="font-bold">{roleConfig.title}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">{roleConfig.userDisplayName}</div>
-                  <div className="text-[9px] text-blue-400 mt-1">
+                  <div className="text-[11px] text-slate-400 font-mono">{roleConfig.userDisplayName}</div>
+                  <div className="text-[10px] text-blue-400 mt-1">
                     {isRtl ? 'انقر لتوسيع الشريط الجانبي' : 'Click to expand sidebar'}
                   </div>
                 </div>

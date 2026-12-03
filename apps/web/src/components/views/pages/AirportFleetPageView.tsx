@@ -101,7 +101,7 @@ export const AirportFleetPageView: React.FC<AirportFleetPageViewProps> = ({
                 <CheckCircle2 className="w-4 h-4 text-[#C0AB6F]" />
                 <span>{pill.title}</span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-[12px] text-slate-500 dark:text-slate-400 leading-snug">
                 {pill.desc}
               </p>
             </div>
@@ -139,7 +139,7 @@ export const AirportFleetPageView: React.FC<AirportFleetPageViewProps> = ({
               <div>
                 {/* Category Pill & Capacity */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/30">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/30">
                     {vehicle.category}
                   </span>
                   <span className="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold bg-slate-100 dark:bg-white/5 px-2.5 py-1 rounded-lg">
@@ -183,17 +183,17 @@ export const AirportFleetPageView: React.FC<AirportFleetPageViewProps> = ({
               {/* Price & Book Transfer Drawer */}
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                  <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                     {t.common.startingFrom}
                   </span>
                   <span className="text-lg font-black text-slate-900 dark:text-white">
                     {formatPrice(vehicle.priceQAR)}
                   </span>
-                  <span className="text-[10px] text-slate-400 block font-normal">
+                  <span className="text-[11px] text-slate-400 block font-normal">
                     {vehicle.rateType}
                   </span>
                   {selectedCurrency.code !== 'QAR' && (
-                    <span className="text-[9px] text-slate-400 font-mono block">
+                    <span className="text-[10px] text-slate-400 font-mono block">
                       ≈ QAR {vehicle.priceQAR}
                     </span>
                   )}
@@ -216,7 +216,7 @@ export const AirportFleetPageView: React.FC<AirportFleetPageViewProps> = ({
       <section className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-[#05161D] via-[#0D3A48] to-[#09232C] border border-[#C0AB6F]/40 shadow-2xl text-white flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
-            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 inline-block">
+            <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 inline-block">
               Corporate & Government Delegations
             </span>
             <h3 className="text-2xl sm:text-3xl font-black">

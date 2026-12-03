@@ -383,7 +383,7 @@ export const MyAccountView: React.FC = () => {
                 <span>{email || currentUser.email}</span>
               </span>
               <span className="text-slate-600">|</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
                 {roleConfig.title}
               </span>
             </div>
@@ -397,7 +397,7 @@ export const MyAccountView: React.FC = () => {
                     {isRtl ? 'البريد الإلكتروني موثق رسميًا ✓' : 'Email Address Verified ✓'}
                   </span>
                   {currentUser.emailVerifiedAt && (
-                    <span className="text-[10px] text-emerald-400/80 font-mono font-normal">
+                    <span className="text-[11px] text-emerald-400/80 font-mono font-normal">
                       ({currentUser.emailVerifiedAt})
                     </span>
                   )}
@@ -410,7 +410,7 @@ export const MyAccountView: React.FC = () => {
                   </span>
                   <button
                     onClick={() => setActiveSubTab('email-verify')}
-                    className="ml-1 px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#C0AB6F] text-[#05161D] text-[11px] font-extrabold hover:brightness-110 active:scale-95 transition cursor-pointer"
+                    className="ml-1 px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#C0AB6F] text-[#05161D] text-[12px] font-extrabold hover:brightness-110 active:scale-95 transition cursor-pointer"
                   >
                     {isRtl ? 'تأكيد الآن' : 'Verify Now'}
                   </button>
@@ -582,14 +582,14 @@ export const MyAccountView: React.FC = () => {
                     {isRtl ? 'البريد الإلكتروني' : 'Email Address'} *
                   </label>
                   {currentUser.isEmailVerified ? (
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                    <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
                       <Check className="w-3 h-3" /> Verified
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setActiveSubTab('email-verify')}
-                      className="text-[10px] text-amber-500 hover:underline font-bold"
+                      className="text-[11px] text-amber-500 hover:underline font-bold"
                     >
                       Verify Email
                     </button>
@@ -602,7 +602,7 @@ export const MyAccountView: React.FC = () => {
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 font-medium font-mono"
                   required
                 />
-                <p className="text-[10px] text-slate-400 mt-1">
+                <p className="text-[11px] text-slate-400 mt-1">
                   {isRtl
                     ? 'ملاحظة: تعديل البريد سيتطلب تأكيد الرمز مجدداً.'
                     : 'Note: Changing your email address will require re-verification via OTP.'}
@@ -861,7 +861,7 @@ export const MyAccountView: React.FC = () => {
                     <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
                       {isRtl ? 'لا توجد حجوزات مسجلة حالياً' : 'No upcoming bookings found under your profile.'}
                     </p>
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[12px] text-slate-400 mt-1">
                       {isRtl ? 'احجز جولة صحراوية أو توصيلة مطار من الصفحة الرئيسية' : 'Explore Desert Safaris or Airport Transfers to start your journey.'}
                     </p>
                   </div>
@@ -877,7 +877,7 @@ export const MyAccountView: React.FC = () => {
                             <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
                               {b.pnr}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                               {b.qrStatus}
                             </span>
                           </div>
@@ -995,7 +995,7 @@ export const MyAccountView: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
                 <div className="p-4 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
-                  <span className="text-[10px] uppercase font-bold text-purple-600 dark:text-purple-400 block mb-1">
+                  <span className="text-[11px] uppercase font-bold text-purple-600 dark:text-purple-400 block mb-1">
                     Hotel Property
                   </span>
                   <span className="font-bold text-sm text-slate-900 dark:text-white block">
@@ -1005,7 +1005,7 @@ export const MyAccountView: React.FC = () => {
                 </div>
 
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                  <span className="text-[11px] uppercase font-bold text-slate-400 block mb-1">
                     Direct Contact Phone
                   </span>
                   <span className="font-bold text-sm text-slate-900 dark:text-white font-mono block">
@@ -1025,7 +1025,7 @@ export const MyAccountView: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                  <span className="text-[11px] uppercase font-bold text-slate-400 block mb-1">
                     Assigned Department
                   </span>
                   <span className="font-bold text-slate-900 dark:text-white text-xs">
@@ -1034,7 +1034,7 @@ export const MyAccountView: React.FC = () => {
                 </div>
 
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                  <span className="text-[11px] uppercase font-bold text-slate-400 block mb-1">
                     Security Scope
                   </span>
                   <span className="font-bold text-blue-600 dark:text-blue-400 text-xs">
@@ -1043,7 +1043,7 @@ export const MyAccountView: React.FC = () => {
                 </div>
 
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                  <span className="text-[11px] uppercase font-bold text-slate-400 block mb-1">
                     Allowed Navigation Tabs
                   </span>
                   <span className="font-bold text-slate-900 dark:text-white text-xs font-mono">
@@ -1099,7 +1099,7 @@ export const MyAccountView: React.FC = () => {
                     {currentUser.email} has been verified and authorized for instant voucher dispatches, QR boarding passes, and security resets.
                   </p>
                   {currentUser.emailVerifiedAt && (
-                    <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">
+                    <span className="text-[12px] text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">
                       Verified on: {currentUser.emailVerifiedAt}
                     </span>
                   )}
@@ -1160,7 +1160,7 @@ export const MyAccountView: React.FC = () => {
                         <div className="flex items-center gap-3">
                           <Sparkles className="w-5 h-5 text-[#D4AF37] shrink-0" />
                           <div className="text-left rtl:text-right">
-                            <span className="text-[11px] uppercase tracking-wider font-bold block text-slate-300">
+                            <span className="text-[12px] uppercase tracking-wider font-bold block text-slate-300">
                               📧 [Simulated Email Sent to {currentUser.email}]
                             </span>
                             <span className="text-xs font-medium">

@@ -142,12 +142,12 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
             )}
           </div>
 
-          <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
+          <p className="mt-1.5 text-[12px] text-slate-400 leading-snug">
             {hint || 'Drag & drop or click. Auto-optimized and stored securely.'}
           </p>
 
           {error && (
-            <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400 flex items-center gap-1">
+            <p className="mt-1 text-[12px] text-rose-600 dark:text-rose-400 flex items-center gap-1">
               <AlertTriangle className="w-3 h-3" />
               <span>{error}</span>
             </p>

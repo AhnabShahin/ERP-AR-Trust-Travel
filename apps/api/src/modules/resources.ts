@@ -9,6 +9,7 @@ import type { Express } from 'express';
 import { z, type ZodRawShape } from 'zod';
 import { prisma } from '../config/prisma.js';
 import { createCrudRouter, type CrudDelegate } from '../lib/crud.factory.js';
+import { HttpError } from '../middleware/error.js';
 
 const str = z.string();
 const num = z.number();
@@ -28,6 +29,51 @@ interface ResourceDef {
   publicCreate?: boolean;
   /** Set false for models without the createdBy/updatedBy audit columns. */
   audit?: boolean;
+  /** Optional business-rule guard (see CrudOptions.validate). */
+  validate?: (
+    record: Record<string, unknown>,
+    ctx: { kind: 'create' | 'update'; existing?: Record<string, unknown> }
+  ) => void | Promise<void>;
+}
+
+/**
+ * Tour-booking time guard: start, end and duration are ALL required and must be
+ * mutually consistent (end − start, in hours, must match the decimal duration).
+ * The UI auto-fills whichever of end/duration is missing, so by submit all three
+ * agree; this enforces it server-side on create and update.
+ */
+function tourTimeGuard(rec: Record<string, unknown>) {
+  const start = rec.startAt ? new Date(rec.startAt as string).getTime() : NaN;
+  const end = rec.endAt ? new Date(rec.endAt as string).getTime() : NaN;
+  const dur = Number(rec.duration);
+  if (Number.isNaN(start)) throw new HttpError(400, 'Start date & time is required.');
+  if (Number.isNaN(end)) throw new HttpError(400, 'End date & time is required.');
+  if (!(dur > 0)) throw new HttpError(400, 'Duration is required and must be greater than 0.');
+  if (end <= start) throw new HttpError(400, 'End date & time must be after the start.');
+  const calc = (end - start) / 3_600_000; // hours
+  if (Math.abs(calc - dur) > 0.03) {
+    throw new HttpError(400, `Duration (${dur} h) must match the start→end range (${calc.toFixed(2)} h).`);
+  }
+}
+
+/**
+ * Completion gate shared by tour & transfer bookings: a booking can only be
+ * marked "Completed" once the money reconciles — the per-method payment split
+ * PLUS any discount must equal the amount. Enforced on create and update so the
+ * status can never be set to Completed with an unbalanced ledger.
+ */
+function completionGate(rec: Record<string, unknown>) {
+  if (rec.status !== 'Completed') return;
+  const lines = Array.isArray(rec.payments) ? (rec.payments as Array<{ amount?: unknown }>) : [];
+  const paid = lines.reduce((sum, l) => sum + (Number(l?.amount) || 0), 0);
+  const discount = Number(rec.discount) || 0;
+  const amount = Number(rec.amount) || 0;
+  if (Math.abs(paid + discount - amount) > 0.009) {
+    throw new HttpError(
+      400,
+      `Cannot mark Completed: payments (${paid}) + discount (${discount}) must equal amount (${amount}).`
+    );
+  }
 }
 
 // One definition per entity. `shape` is the create schema; update is derived
@@ -269,6 +315,7 @@ const resources: ResourceDef[] = [
       category: str,
       duration: str,
       priceQAR: num,
+      priceCurrency: str.optional(),
       description: str,
       descriptionAr: str.optional(),
       pickupLocation: str.optional(),
@@ -287,6 +334,84 @@ const resources: ResourceDef[] = [
       excluded: json.optional(),
       isFeatured: bool.optional(),
       showOnWebsite: bool.optional(),
+    },
+  },
+  {
+    // Tour bookings — dedicated, self-contained table (NOT the unified
+    // `bookings`). Currency is stored as a plain code string; payments is a
+    // PaymentLine[] JSON split. "Completed" is gated by tourBookingGuard.
+    path: 'tour-bookings',
+    name: 'Tour booking',
+    delegate: prisma.tourBooking,
+    searchFields: ['refName', 'hotelName', 'tourType', 'driverName', 'srcName'],
+    filterFields: ['status', 'currency', 'tourType', 'bookingSource', 'srcName'],
+    defaultOrderBy: { createdAt: 'desc' },
+    validate: (rec) => { tourTimeGuard(rec); completionGate(rec); },
+    shape: {
+      customerId: str.optional(),
+      customerName: str.optional(),
+      refName: str,
+      startAt: str, // ISO datetime string; Prisma coerces to DateTime
+      endAt: str,
+      hotelId: str.optional(),
+      hotelName: str,
+      totalPax: num.int(),
+      tourTypeId: str.optional(),
+      tourType: str,
+      duration: num,
+      amount: num,
+      currency: str,
+      payments: json.optional(),
+      discount: num.optional(),
+      driverId: str.optional(),
+      driverName: str.optional(),
+      bookingSource: str.optional(),
+      srcId: str.optional(),
+      srcName: str.optional(),
+      status: str.optional(),
+      notes: str.optional(),
+    },
+  },
+  {
+    // Transfer bookings — dedicated table (pick-up & drop-off). Most fields are
+    // nullable so the partner-wise quick entry can insert just source + date +
+    // amount + currency. "Completed" is gated by completionGate; the UI
+    // auto-stamps endAt on completion. Currency is stored as a plain code.
+    path: 'transfer-bookings',
+    name: 'Transfer booking',
+    delegate: prisma.transferBooking,
+    searchFields: ['refNo', 'hotelName', 'transferType', 'driverName', 'srcName', 'flightNo', 'passportNo', 'customerName'],
+    filterFields: ['status', 'currency', 'transferType', 'bookingSource', 'srcName'],
+    defaultOrderBy: { createdAt: 'desc' },
+    validate: (rec) => completionGate(rec),
+    shape: {
+      refNo: str.optional(),
+      startAt: str, // ISO datetime string; Prisma coerces to DateTime
+      endAt: str.optional(),
+      status: str.optional(),
+      transferTypeId: str.optional(),
+      transferType: str.optional(),
+      flightNo: str.optional(),
+      passportNo: str.optional(),
+      hotelId: str.optional(),
+      hotelName: str.optional(),
+      customerId: str.optional(),
+      customerName: str.optional(),
+      phone: str.optional(),
+      pax: num.int().optional(),
+      luggage: num.int().optional(),
+      vehicleId: str.optional(),
+      vehicleName: str.optional(),
+      driverId: str.optional(),
+      driverName: str.optional(),
+      bookingSource: str.optional(),
+      srcId: str.optional(),
+      srcName: str.optional(),
+      amount: num.optional(),
+      currency: str.optional(),
+      payments: json.optional(),
+      discount: num.optional(),
+      notes: str.optional(),
     },
   },
   {
@@ -559,6 +684,7 @@ export function registerResourceRoutes(app: Express) {
         publicRead: def.publicRead,
         publicCreate: def.publicCreate,
         audit: def.audit,
+        validate: def.validate,
       })
     );
   }

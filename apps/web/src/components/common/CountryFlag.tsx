@@ -252,7 +252,7 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
     // Default Currency / Global Badge
     default:
       return (
-        <span className={`${baseClass} bg-[#0D3A48] text-[#E7CF8A] flex items-center justify-center text-[9px] font-black tracking-wider uppercase font-mono`}>
+        <span className={`${baseClass} bg-[#0D3A48] text-[#E7CF8A] flex items-center justify-center text-[10px] font-black tracking-wider uppercase font-mono`}>
           {code.slice(0, 2).toUpperCase()}
         </span>
       );

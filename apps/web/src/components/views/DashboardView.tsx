@@ -52,7 +52,7 @@ export const DashboardView: React.FC = () => {
             <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
               {language === 'ar' ? 'عرض مؤشرات القنوات:' : 'Channel Trends View:'}
             </span>
-            <span className="text-[11px] text-slate-500 font-mono">
+            <span className="text-[12px] text-slate-500 font-mono">
               Online vs. Agent Desk Analytics
             </span>
           </div>
@@ -96,9 +96,10 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
-        {/* Analytics Widgets Layout */}
+        {/* Analytics Widgets Layout — each trend panel is full-width and stacked
+            so the channel breakdown cards and chart have room to breathe. */}
         {trendsMode === 'both' ? (
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <div className="space-y-5">
             <BookingTrendsWidget />
             <HotelBookingTrendsWidget />
           </div>

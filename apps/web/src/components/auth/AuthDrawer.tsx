@@ -337,7 +337,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
               <BrandLogo size="sm" variant="full" />
             </div>
             <div className="h-6 w-px bg-white/10 hidden sm:block" />
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E7CF8A] text-[10px] font-bold">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E7CF8A] text-[11px] font-bold">
               <ShieldCheck className="w-3 h-3 text-[#D4AF37]" />
               Official Portal
             </span>
@@ -383,7 +383,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                       <h3 className="font-bold text-white text-base truncate">
                         {currentUser.name}
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#E7CF8A] text-[10px] font-mono font-bold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#E7CF8A] text-[11px] font-mono font-bold uppercase tracking-wider">
                         {currentUser.role}
                       </span>
                     </div>
@@ -393,7 +393,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                     </p>
 
                     {currentUser.department && (
-                      <p className="text-[11px] text-[#C0AB6F] mt-1 font-medium">
+                      <p className="text-[12px] text-[#C0AB6F] mt-1 font-medium">
                         {currentUser.department}
                       </p>
                     )}
@@ -406,7 +406,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span>Traveler Perks Active</span>
                   </span>
-                  <span className="text-[11px] text-[#E7CF8A] font-bold">10% Off All Tours</span>
+                  <span className="text-[12px] text-[#E7CF8A] font-bold">10% Off All Tours</span>
                 </div>
               </div>
 
@@ -460,7 +460,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
               </div>
 
               {/* Security info */}
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 text-[11px] text-slate-400 space-y-1">
+              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 text-[12px] text-slate-400 space-y-1">
                 <div className="flex items-center gap-1.5 text-slate-300 font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
                   <span>Security & Account Status</span>
@@ -517,11 +517,11 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                 <div>
                   <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
                     <span>VIP Traveler Membership</span>
-                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
                       10% OFF
                     </span>
                   </h4>
-                  <p className="text-[11px] text-slate-300 mt-0.5 leading-snug">
+                  <p className="text-[12px] text-slate-300 mt-0.5 leading-snug">
                     {mode === 'login'
                       ? 'Sign in to access your booked safaris, instant vouchers, and member pricing.'
                       : 'Register for free and get an instant 10% discount on all Doha desert tours.'}
@@ -558,7 +558,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                       <span>Username or Email</span>
-                      <span className="text-[10px] text-slate-400">Required</span>
+                      <span className="text-[11px] text-slate-400">Required</span>
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -586,7 +586,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                             'Demo passwords are: customer123 (Traveler) or admin123 (Admin). For live accounts, contact support@artrust.qa.'
                           )
                         }
-                        className="text-[11px] text-[#C0AB6F] hover:text-[#D4AF37] hover:underline cursor-pointer"
+                        className="text-[12px] text-[#C0AB6F] hover:text-[#D4AF37] hover:underline cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -735,7 +735,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-semibold text-slate-300">Password</label>
                         {pwdStrength.label && (
-                          <span className="text-[10px] text-slate-400">{pwdStrength.label}</span>
+                          <span className="text-[11px] text-slate-400">{pwdStrength.label}</span>
                         )}
                       </div>
                       <div className="relative">
@@ -778,7 +778,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowSignupPassword(!showSignupPassword)}
-                      className="text-[11px] text-slate-400 hover:text-slate-200 flex items-center gap-1 cursor-pointer"
+                      className="text-[12px] text-slate-400 hover:text-slate-200 flex items-center gap-1 cursor-pointer"
                     >
                       {showSignupPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       <span>{showSignupPassword ? 'Hide passwords' : 'Show passwords'}</span>
@@ -794,7 +794,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                       onChange={(e) => setAgreeTerms(e.target.checked)}
                       className="w-4 h-4 mt-0.5 rounded border-slate-600 bg-[#05161D] text-[#D4AF37] focus:ring-[#D4AF37] cursor-pointer shrink-0"
                     />
-                    <label htmlFor="signup-agree-checkbox" className="text-[11px] text-slate-300 leading-snug cursor-pointer select-none">
+                    <label htmlFor="signup-agree-checkbox" className="text-[12px] text-slate-300 leading-snug cursor-pointer select-none">
                       I agree to the AR Trust Travel Terms of Service, Privacy Policy, and travel advisory updates.
                     </label>
                   </div>
@@ -838,7 +838,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                       <KeyRound className="w-6 h-6 text-[#D4AF37]" />
                     </div>
                     <h3 className="text-sm font-black text-white">Verify Your Email</h3>
-                    <p className="text-[11px] text-slate-300 leading-snug max-w-xs">
+                    <p className="text-[12px] text-slate-300 leading-snug max-w-xs">
                       Enter the 6-digit code we sent to{' '}
                       <span className="font-bold text-[#E7CF8A] break-all">{verifyEmailAddr}</span>.
                       It expires in a few minutes.
@@ -918,7 +918,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                     <Building2 className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>Staff & Operations ERP</span>
                   </div>
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[11px] text-slate-400">
                     Airport Desks, Drivers, Dispatch & Admin Console
                   </div>
                 </div>
@@ -929,7 +929,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
                     onClose();
                     onNavigateToERP();
                   }}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#0D3A48] hover:bg-[#14495A] border border-[#C0AB6F]/40 text-[#E7CF8A] text-[11px] font-bold flex items-center gap-1 transition cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0D3A48] hover:bg-[#14495A] border border-[#C0AB6F]/40 text-[#E7CF8A] text-[12px] font-bold flex items-center gap-1 transition cursor-pointer"
                 >
                   <span>ERP Login</span>
                   <ExternalLink className="w-3 h-3" />
@@ -937,7 +937,7 @@ export const AuthDrawer: React.FC<AuthDrawerProps> = ({
               </div>
             )}
 
-            <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
               <span>Licensed by Qatar Tourism #QTA-8819</span>
               <span>256-bit SSL Encrypted</span>
             </div>

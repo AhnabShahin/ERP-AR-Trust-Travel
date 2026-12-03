@@ -50,7 +50,7 @@ export const TripInquiryModal: React.FC<TripInquiryModalProps> = ({
         <div className="relative px-6 py-5 bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white flex items-center justify-between border-b border-teal-500/20">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-400/30">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-400/30">
                 Official Reservation
               </span>
               <span className="text-xs text-slate-400">Qatar Tourism DMC #QTA-QA-8819</span>
@@ -272,7 +272,7 @@ export const TripInquiryModal: React.FC<TripInquiryModalProps> = ({
             </div>
 
             {/* Trust badge */}
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-teal-500/10 border border-teal-500/20 text-[11px] text-teal-800 dark:text-teal-300">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-teal-500/10 border border-teal-500/20 text-[12px] text-teal-800 dark:text-teal-300">
               <ShieldCheck className="w-4 h-4 shrink-0 text-teal-600 dark:text-teal-400" />
               <span>No immediate payment required. We verify flight times and availability before final confirmation.</span>
             </div>

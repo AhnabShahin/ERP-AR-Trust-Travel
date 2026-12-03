@@ -77,6 +77,9 @@ interface AppContextType {
   currentUser: UserAccount | null;
   isAuthenticated: boolean;
   dataHydrated: boolean;
+  // False when the API / MySQL database could not be reached. Drives the
+  // "database not connected" templates on the public site and service views.
+  apiReachable: boolean;
   login: (usernameOrEmail: string, password: string) => Promise<{ success: boolean; error?: string; user?: UserAccount; needsVerification?: boolean; email?: string }>;
   logout: () => void;
   signup: (account: Omit<UserAccount, 'id' | 'createdAt'>) => Promise<{ success: boolean; error?: string; user?: UserAccount; requiresVerification?: boolean }>;
@@ -388,6 +391,9 @@ export interface InitialCatalog {
   packages?: TourPackage[];
   fleetVehicles?: FleetVehicle[];
   currencies?: CurrencyItem[];
+  // Set by the public SSR layout: false when the API/database was unreachable
+  // while rendering, so the UI can show a "database not connected" template.
+  apiReachable?: boolean;
 }
 
 // One entry of the fixed role catalogue served by GET /api/roles.
@@ -529,6 +535,10 @@ export const AppProvider: React.FC<{
   // True once all collections have been loaded from the API (MySQL).
   const [dataHydrated, setDataHydrated] = useState<boolean>(false);
 
+  // Whether the API / database is reachable. Seeded from the SSR catalogue for
+  // public visitors and refreshed by the authenticated client hydrate below.
+  const [apiReachable, setApiReachable] = useState<boolean>(initialCatalog?.apiReachable ?? true);
+
   // Bumped every time data is mirrored in from the server by the real-time
   // layer (SSE). Threaded into every useResourceSync / useSettingSync so those
   // server-sourced changes adopt the new baseline instead of being re-sent as
@@ -623,6 +633,13 @@ export const AppProvider: React.FC<{
             load<NotificationItem>('notifications'),
           ]);
         if (cancelled) return;
+        // If every core endpoint failed (all null) the API/DB is unreachable;
+        // if at least one answered (even with an empty array) we're connected.
+        setApiReachable(
+          [bk, dr, fl, tg, ct, hv, hb, emp, exp, cur, ch, pkg, ad, loc, da, notif].some(
+            (x) => x !== null
+          )
+        );
         if (bk?.length) setBookings(bk);
         if (dr?.length) setDrivers(dr);
         if (fl?.length) setFleetVehicles(fl);
@@ -705,6 +722,7 @@ export const AppProvider: React.FC<{
         if (actCur && typeof actCur === 'string') setCurrency(actCur as Currency);
       } catch (e) {
         console.error('[hydrate] failed, using local fallback:', (e as Error).message);
+        if (!cancelled) setApiReachable(false);
       } finally {
         if (!cancelled) setDataHydrated(true);
       }
@@ -3065,6 +3083,7 @@ export const AppProvider: React.FC<{
     <AppContext.Provider
       value={{
         dataHydrated,
+        apiReachable,
         userAccounts,
         currentUser,
         isAuthenticated,

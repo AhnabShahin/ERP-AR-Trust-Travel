@@ -144,7 +144,7 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
                   <div className="w-12 h-12 rounded-2xl bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/40 flex items-center justify-center group-hover:bg-[#C0AB6F] group-hover:text-[#05161D] transition-colors shadow-md">
                     {renderIcon(srv.iconName, 'w-6 h-6')}
                   </div>
-                  <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40">
                     {srv.badge}
                   </span>
                 </div>
@@ -165,9 +165,9 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
 
                 {/* Starting Price Guidance Tag */}
                 <div className="mt-3 inline-flex items-baseline gap-1.5 px-3 py-1 rounded-xl bg-slate-100 dark:bg-[#09232C] border border-slate-200 dark:border-[#C0AB6F]/20">
-                  <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Rates from:</span>
+                  <span className="text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400">Rates from:</span>
                   <span className="text-sm font-black text-[#D4AF37]">{formatPrice(srv.startingPriceQAR)}</span>
-                  <span className="text-[10px] text-slate-400">/{srv.rateType}</span>
+                  <span className="text-[11px] text-slate-400">/{srv.rateType}</span>
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
@@ -195,7 +195,7 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                <div className="flex items-center justify-between text-[12px] text-slate-400 pt-1">
                   <span>24/7 Dedicated Operations Desk</span>
                   <span className="text-[#C0AB6F] font-semibold">Inquiry & Quote Form</span>
                 </div>

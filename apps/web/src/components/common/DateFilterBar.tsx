@@ -117,12 +117,12 @@ export const DateFilterBar: React.FC<DateFilterBarProps> = ({
                 {label}
               </span>
               {isFiltered && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-600 text-white animate-pulse">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white animate-pulse">
                   FILTER ACTIVE
                 </span>
               )}
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+            <div className="text-[12px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
               <span>Selected:</span>
               <span className="font-semibold text-slate-700 dark:text-slate-200">
                 {getFilterSummaryLabel(filter)}
@@ -142,7 +142,7 @@ export const DateFilterBar: React.FC<DateFilterBarProps> = ({
           <div className="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/60 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
             <button
               onClick={() => handlePresetSelect('ALL')}
-              className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-[12px] font-medium transition cursor-pointer ${
                 filter.preset === 'ALL' && filter.year === 'ALL'
                   ? 'bg-blue-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -152,7 +152,7 @@ export const DateFilterBar: React.FC<DateFilterBarProps> = ({
             </button>
             <button
               onClick={() => handlePresetSelect('TODAY')}
-              className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-[12px] font-medium transition cursor-pointer ${
                 filter.preset === 'TODAY'
                   ? 'bg-blue-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -162,7 +162,7 @@ export const DateFilterBar: React.FC<DateFilterBarProps> = ({
             </button>
             <button
               onClick={() => handlePresetSelect('THIS_MONTH')}
-              className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-[12px] font-medium transition cursor-pointer ${
                 filter.preset === 'THIS_MONTH'
                   ? 'bg-blue-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -177,7 +177,7 @@ export const DateFilterBar: React.FC<DateFilterBarProps> = ({
                   onChange({ ...filter, preset: 'CUSTOM' });
                 }
               }}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer flex items-center gap-1 ${
+              className={`px-2.5 py-1 rounded-lg text-[12px] font-medium transition cursor-pointer flex items-center gap-1 ${
                 showCustomRange || filter.preset === 'CUSTOM'
                   ? 'bg-indigo-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -220,7 +220,7 @@ export const DateFilterBar: React.FC<DateFilterBarProps> = ({
       {/* Month Selector Expandable Strip */}
       {showMonthSelector && (
         <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-1 flex-wrap">
-          <span className="text-[11px] font-bold text-slate-400 mr-1">Select Month:</span>
+          <span className="text-[12px] font-bold text-slate-400 mr-1">Select Month:</span>
           <button
             onClick={() => {
               onChange({ ...filter, month: 'ALL' });

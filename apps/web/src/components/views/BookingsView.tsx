@@ -124,7 +124,7 @@ export const BookingsView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left rtl:text-right border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[12px] font-semibold text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-4">PNR / Ref</th>
                 <th className="py-3 px-4">Passenger Details</th>
                 <th className="py-3 px-4">Service Package</th>
@@ -140,7 +140,7 @@ export const BookingsView: React.FC = () => {
                   {/* PNR */}
                   <td className="py-3 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">
                     {b.pnr}
-                    <div className="text-[10px] text-slate-400 font-normal">{b.createdAt}</div>
+                    <div className="text-[11px] text-slate-400 font-normal">{b.createdAt}</div>
                   </td>
 
                   {/* Passenger */}
@@ -148,7 +148,7 @@ export const BookingsView: React.FC = () => {
                     <div className="font-semibold text-slate-900 dark:text-white">
                       {b.passengerName}
                     </div>
-                    <div className="text-[11px] text-slate-500 font-mono">
+                    <div className="text-[12px] text-slate-500 font-mono">
                       {b.passengerPhone} · {b.nationality}
                     </div>
                   </td>
@@ -158,7 +158,7 @@ export const BookingsView: React.FC = () => {
                     <div className="font-medium text-slate-800 dark:text-slate-200 truncate">
                       {b.packageName}
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[11px] text-slate-400">
                       {b.paxCount} Travelers · {b.pickupBay}
                     </div>
                   </td>
@@ -169,7 +169,7 @@ export const BookingsView: React.FC = () => {
                       <Car className="w-3.5 h-3.5 text-slate-400" />
                       <span>{b.driverName}</span>
                     </div>
-                    <div className="text-[10px] text-slate-500 font-mono truncate max-w-[140px]">
+                    <div className="text-[11px] text-slate-500 font-mono truncate max-w-[140px]">
                       {b.driverVehicle}
                     </div>
                   </td>
@@ -179,13 +179,13 @@ export const BookingsView: React.FC = () => {
                     <div className="font-bold text-slate-900 dark:text-white">
                       {convertAmount(b.totalQAR).formatted}
                     </div>
-                    <div className="text-[10px] text-slate-400">{b.paymentMethod}</div>
+                    <div className="text-[11px] text-slate-400">{b.paymentMethod}</div>
                   </td>
 
                   {/* Status */}
                   <td className="py-3 px-4 text-center">
                     <span
-                      className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full capitalize ${
+                      className={`inline-block text-[12px] font-semibold px-2.5 py-0.5 rounded-full capitalize ${
                         b.qrStatus === 'checked-in'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                           : b.qrStatus === 'in-transit'

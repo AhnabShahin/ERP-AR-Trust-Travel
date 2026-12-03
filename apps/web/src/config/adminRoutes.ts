@@ -15,6 +15,8 @@ export { DEFAULT_TAB, KNOWN_TABS, isKnownTab, adminPath, tabFromPath } from './a
 
 import { DashboardView } from '../components/views/DashboardView';
 import { UnifiedBookingsView } from '../components/views/UnifiedBookingsView';
+import { TourBookingView } from '../components/views/TourBookingView';
+import { TransferBookingView } from '../components/views/TransferBookingView';
 import { HotelBookingView } from '../components/views/HotelBookingView';
 import { VendorsView } from '../components/views/VendorsView';
 import { AgentDeskPOSView } from '../components/views/AirportDeskPOSView';
@@ -46,6 +48,8 @@ import { PlatformsView } from '../components/views/PlatformsView';
 export const ADMIN_VIEWS: Record<string, ComponentType> = {
   dashboard: DashboardView,
   bookings: UnifiedBookingsView,
+  'tour-bookings': TourBookingView,
+  'transfer-bookings': TransferBookingView,
   invoices: InvoicesView,
   'payment-accounts': PaymentAccountsView,
   'hotel-bookings': HotelBookingView,

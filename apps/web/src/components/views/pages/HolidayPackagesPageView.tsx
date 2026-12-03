@@ -82,11 +82,11 @@ export const HolidayPackagesPageView: React.FC<HolidayPackagesPageViewProps> = (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#05161D]" />
 
                 <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/40 shadow-lg">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/40 shadow-lg">
                     {pkg.days} Days / {pkg.nights} Nights
                   </span>
                   {pkg.badge && (
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#C0AB6F] text-[#05161D] shadow-lg">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#C0AB6F] text-[#05161D] shadow-lg">
                       {pkg.badge}
                     </span>
                   )}
@@ -118,7 +118,7 @@ export const HolidayPackagesPageView: React.FC<HolidayPackagesPageViewProps> = (
                           key={i}
                           className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#09232C] border border-slate-200/80 dark:border-white/5 text-xs text-slate-700 dark:text-slate-300"
                         >
-                          <span className="w-5 h-5 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 flex items-center justify-center text-[10px] font-black shrink-0 mt-0.5">
+                          <span className="w-5 h-5 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 flex items-center justify-center text-[11px] font-black shrink-0 mt-0.5">
                             {i + 1}
                           </span>
                           <span>{hl}</span>
@@ -130,7 +130,7 @@ export const HolidayPackagesPageView: React.FC<HolidayPackagesPageViewProps> = (
                   {/* Inclusions & Exclusions */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-white/10 text-xs">
                     <div>
-                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-2 text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-2 text-[12px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Included In Package</span>
                       </span>
@@ -145,7 +145,7 @@ export const HolidayPackagesPageView: React.FC<HolidayPackagesPageViewProps> = (
                     </div>
 
                     <div>
-                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-2 text-[11px] uppercase tracking-wider text-rose-500">
+                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-2 text-[12px] uppercase tracking-wider text-rose-500">
                         <XCircle className="w-3.5 h-3.5" />
                         <span>Excluded</span>
                       </span>
@@ -164,7 +164,7 @@ export const HolidayPackagesPageView: React.FC<HolidayPackagesPageViewProps> = (
                 {/* Bottom Pricing & Booking Trigger */}
                 <div className="pt-6 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                    <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                       {t.common.startingFrom}
                     </span>
                     <div className="flex items-baseline gap-1.5">
@@ -174,7 +174,7 @@ export const HolidayPackagesPageView: React.FC<HolidayPackagesPageViewProps> = (
                       <span className="text-xs text-slate-400">/ {t.common.perPerson}</span>
                     </div>
                     {selectedCurrency.code !== 'QAR' && (
-                      <span className="text-[9px] text-slate-400 font-mono block">
+                      <span className="text-[10px] text-slate-400 font-mono block">
                         ≈ QAR {pkg.priceQAR}
                       </span>
                     )}
@@ -197,7 +197,7 @@ export const HolidayPackagesPageView: React.FC<HolidayPackagesPageViewProps> = (
       {/* ─── CUSTOM TAILOR-MADE ITINERARY BANNER ─── */}
       <section className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-[#05161D] via-[#0D3A48] to-[#09232C] border border-[#C0AB6F]/40 shadow-2xl text-white text-center space-y-4 max-w-4xl mx-auto">
-          <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 inline-block">
+          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 inline-block">
             Tailor-Made Qatar Vacations
           </span>
           <h2 className="text-2xl sm:text-3xl font-black">

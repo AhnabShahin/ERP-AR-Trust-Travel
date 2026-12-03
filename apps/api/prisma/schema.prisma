@@ -173,8 +173,9 @@ model Booking {
   packageNameAr   String?
   paxCount        Int      @default(1)
   totalQAR        Float    @default(0)
-  paymentCurrency String   @default("QAR") // QAR | USD | EUR | GBP
+  paymentCurrency String   @default("QAR") // QAR | USD | EUR | GBP (primary line)
   paymentMethod   String // Cash | POS Card | Payment Link | Prepaid OTA | Website Online Gateway
+  payments        Json? // PaymentLine[]: [{ amount, currency, method, reference? }] — multi-currency settlement
   driverId        String?
   driverName      String?
   driverVehicle   String?
@@ -236,6 +237,128 @@ model TripStatusLog {
 
   @@index([bookingId])
   @@map("trip_status_logs")
+}
+
+// ---------------------------------------------------------------------
+// Tour Booking — a dedicated, self-contained booking record for tour
+// services. Intentionally SEPARATE from the unified `bookings` table:
+// only tour-booking rows live here. Hotel / tour-type / driver link by id
+// AND keep a denormalized display name. Currency is stored as the plain
+// code string (e.g. "BDT") — NOT a foreign key to currency_items. The
+// per-method payment split lives in `payments` (PaymentLine[] JSON).
+// ---------------------------------------------------------------------
+model TourBooking {
+  id         String   @id @default(cuid())
+  // Customer (a User with role = customer). id links the account; name is kept
+  // denormalized so the row still reads if the account is later removed.
+  customerId   String?
+  customerName String?
+  // Reference: a free-text name the agent writes for this booking.
+  refName    String
+  // Service window: from date-time -> end date-time.
+  startAt    DateTime
+  endAt      DateTime
+  // Hotel (HotelVendor). id is optional so a name-only inline create still works.
+  hotelId    String?
+  hotelName  String
+  // Head count — positive integer.
+  totalPax   Int      @default(1)
+  // Tour type = ServiceCategory where serviceType = "Tour Service".
+  tourTypeId String?
+  tourType   String
+  // Duration in HOURS as a decimal (e.g. 2.5 = 2 h 30 m). The UI edits it with
+  // an hours input + a 0–59 minute select and shows it as "2:30 hr".
+  duration   Float?
+  // Money.
+  amount     Float    @default(0)
+  currency   String   @default("QAR") // plain code: QAR | USD | BDT | … (no FK)
+  payments   Json? // PaymentLine[]: [{ method, amount }] — multi-method split
+  discount   Float    @default(0)
+  // Driver (Driver table). Name-only inline create supported.
+  driverId   String?
+  driverName String?
+  // Booking source: plain text "airport" | "hotel" | "online-platform" (NOT an
+  // enum). The chosen source's id + display name are kept in a single pair,
+  // whatever the type: airport desk, hotel vendor, or online (tour) platform.
+  bookingSource String?
+  srcId         String?
+  srcName       String?
+  // Pending | Confirmed | On Trip | Completed | Cancelled.
+  // "Completed" is gated: sum(payments.amount) + discount must equal amount.
+  status     String   @default("Pending")
+  notes      String?  @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Audit: who created / last modified this row (user id + display name).
+  createdBy     String?
+  createdByName String?
+  updatedBy     String?
+  updatedByName String?
+
+  @@index([status])
+  @@index([bookingSource])
+  @@index([currency])
+  @@index([createdAt])
+  @@map("tour_bookings")
+}
+
+// ---------------------------------------------------------------------
+// Transfer Booking — airport/hotel pick-up & drop-off transfers. A dedicated
+// table (separate from tour_bookings and the unified bookings). Most columns
+// are nullable so the partner-wise quick entry can insert a row with only
+// source + date + amount + currency. `endAt` is auto-stamped when the booking
+// is Completed and is read-only in the UI. Currency is a plain code string.
+// ---------------------------------------------------------------------
+model TransferBooking {
+  id             String   @id @default(cuid())
+  refNo          String? // reference number
+  startAt        DateTime // pickup date & time
+  endAt          DateTime? // auto-set when Completed; read-only in the UI
+  status         String   @default("Pending")
+  // Transfer Service Category (ServiceCategory, serviceType = "Transfer Service").
+  transferTypeId String?
+  transferType   String?
+  flightNo       String?
+  passportNo     String?
+  // Hotel (HotelVendor).
+  hotelId        String?
+  hotelName      String?
+  // Customer (User with role = customer).
+  customerId     String?
+  customerName   String?
+  phone          String? // passenger contact number
+  pax            Int?
+  luggage        Int?
+  // Vehicle (FleetVehicle) + driver (Driver).
+  vehicleId      String?
+  vehicleName    String?
+  driverId       String?
+  driverName     String?
+  // Booking source: "airport" | "hotel" | "online-platform" (transfer partner).
+  bookingSource  String?
+  srcId          String?
+  srcName        String?
+  // Money.
+  amount         Float    @default(0)
+  currency       String   @default("QAR")
+  payments       Json? // PaymentLine[]: [{ method, amount }]
+  discount       Float    @default(0)
+  notes          String?  @db.Text
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Audit: who created / last modified this row (user id + display name).
+  createdBy     String?
+  createdByName String?
+  updatedBy     String?
+  updatedByName String?
+
+  @@index([status])
+  @@index([bookingSource])
+  @@index([currency])
+  @@index([createdAt])
+  @@map("transfer_bookings")
 }
 
 // ---------------------------------------------------------------------
@@ -569,6 +692,7 @@ model TourPackage {
   category         String
   duration         String
   priceQAR         Float
+  priceCurrency    String   @default("QAR") // currency the priceQAR amount is set in
   description      String   @db.Text
   descriptionAr    String?  @db.Text
   pickupLocation   String?

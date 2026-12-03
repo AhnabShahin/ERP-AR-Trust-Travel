@@ -135,7 +135,7 @@ export const GlobalSearchView: React.FC = () => {
       <div className="space-y-6">
         {groups.map((group) => (
           <div key={group.label}>
-            <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            <h2 className="text-[12px] font-bold uppercase tracking-wider text-slate-400 mb-2">
               {group.label} ({group.hits.length})
             </h2>
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden bg-white dark:bg-slate-900">
@@ -148,7 +148,7 @@ export const GlobalSearchView: React.FC = () => {
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900 dark:text-white truncate">{hit.title}</div>
                     {hit.subtitle && (
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{hit.subtitle}</div>
+                      <div className="text-[12px] text-slate-500 dark:text-slate-400 truncate">{hit.subtitle}</div>
                     )}
                   </div>
                   <ArrowRight className="w-4 h-4 text-slate-400 shrink-0 rtl:rotate-180" />

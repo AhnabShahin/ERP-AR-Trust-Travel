@@ -52,7 +52,7 @@ export const QrCodeImage: React.FC<QrCodeImageProps> = ({
   if (error || !dataUrl) {
     return (
       <div
-        className={`flex items-center justify-center bg-slate-100 text-[10px] text-slate-400 ${className}`}
+        className={`flex items-center justify-center bg-slate-100 text-[11px] text-slate-400 ${className}`}
         style={{ width: size, height: size }}
       >
         {error ? 'QR error' : '…'}

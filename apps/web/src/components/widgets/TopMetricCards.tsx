@@ -130,7 +130,7 @@ export const TopMetricCards: React.FC = () => {
         </div>
 
         {/* Channel breakdown */}
-        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400 font-mono">
           <span>{metrics.deskCount} Agent Desk</span>
           <span className="text-slate-300 dark:text-slate-700">·</span>
           <span>{metrics.webCount} Web OTA</span>
@@ -157,13 +157,13 @@ export const TopMetricCards: React.FC = () => {
             </span>
           </div>
 
-          <span className="text-[11px] font-mono font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+          <span className="text-[12px] font-mono font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
             {currency}
           </span>
         </div>
 
         {/* Services vs hotels split */}
-        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400 font-mono">
           <span>{convertAmount(metrics.svcRevQAR).formatted} Tours</span>
           <span className="text-slate-300 dark:text-slate-700">·</span>
           <span>{convertAmount(metrics.htlRevQAR).formatted} Hotels</span>
@@ -195,7 +195,7 @@ export const TopMetricCards: React.FC = () => {
         </div>
 
         {/* Fleet Allocation */}
-        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400 font-mono">
           <span>{metrics.onMission} On Trip</span>
           <span className="text-slate-300 dark:text-slate-700">·</span>
           <span>{metrics.standby} Available</span>
@@ -228,14 +228,14 @@ export const TopMetricCards: React.FC = () => {
 
           <button
             onClick={() => openModal('eod-audit', shiftDrawer)}
-            className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-[12px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
           >
             Review EOD
           </button>
         </div>
 
         {/* Counter breakdown */}
-        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400 font-mono">
           {airportDesks.length === 0 ? (
             <span>No active desks configured</span>
           ) : (

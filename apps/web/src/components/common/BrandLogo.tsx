@@ -106,7 +106,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           </div>
 
           <span
-            className={`text-[11px] sm:text-xs font-black tracking-wider uppercase whitespace-nowrap ${
+            className={`text-[12px] sm:text-xs font-black tracking-wider uppercase whitespace-nowrap ${
               tone === 'auto'
                 ? 'text-[#0D3A48] dark:text-[#E7CF8A]'
                 : 'text-[#E7CF8A] drop-shadow-xs'
@@ -117,7 +117,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
           {showSubtitle && (
             <span
-              className={`text-[9px] italic font-serif tracking-wide truncate ${
+              className={`text-[10px] italic font-serif tracking-wide truncate ${
                 tone === 'auto'
                   ? 'text-[#88743F] dark:text-[#C0AB6F]'
                   : 'text-[#C0AB6F]'

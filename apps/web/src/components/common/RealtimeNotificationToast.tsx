@@ -70,14 +70,14 @@ export const RealtimeNotificationToast: React.FC = () => {
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" />
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 Live Real-Time Alert
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-[11px] font-mono text-slate-400">
               {notif.time || 'Just now'}
             </span>
             <button
@@ -94,7 +94,7 @@ export const RealtimeNotificationToast: React.FC = () => {
           <h4 className="text-xs font-bold text-slate-900 dark:text-white leading-snug">
             {language === 'ar' ? notif.titleAr : notif.title}
           </h4>
-          <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
+          <p className="text-[12px] text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
             {language === 'ar' ? notif.messageAr : notif.message}
           </p>
         </div>
@@ -103,7 +103,7 @@ export const RealtimeNotificationToast: React.FC = () => {
           <div className="pt-1 flex justify-end">
             <button
               onClick={handleActionClick}
-              className="text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
             >
               <span>{notif.actionLabel}</span>
               <ExternalLink className="w-2.5 h-2.5" />

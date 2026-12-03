@@ -503,14 +503,14 @@ export const AirportDeskPOSView: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <span>{activeDesk ? activeDesk.deskName : 'Agent Desk POS'}</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
                   {activeDesk ? activeDesk.deskCode : 'RC-DK-01'}
                 </span>
               </h2>
 
               {/* Stationed Employee Sitting at Desk Pill */}
               {activeDesk && (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/50 text-[11px] text-blue-800 dark:text-blue-300 font-semibold">
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/50 text-[12px] text-blue-800 dark:text-blue-300 font-semibold">
                   <User className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                   <span>Stationed Staff:</span>
                   <strong className="font-extrabold text-slate-900 dark:text-white">
@@ -601,7 +601,7 @@ export const AirportDeskPOSView: React.FC = () => {
 
           {/* Quick Counter Selector dropdown */}
           <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 font-mono">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 font-mono">
               Switch:
             </span>
             <select
@@ -640,7 +640,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 <span className="text-2xl font-black text-slate-900 dark:text-white font-mono">{totalDesksCount}</span>
                 <span className="text-xs font-bold text-emerald-600">({activeDesksCount} Active)</span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 {airportDesks.filter((d) => d.deskType === 'Hotel Vendor Desk').length} Qatar Hotel Desks · {airportDesks.filter((d) => d.deskType !== 'Hotel Vendor Desk').length} Airport Terminals
               </div>
             </div>
@@ -656,7 +656,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </span>
                 <span className="text-xs text-slate-400">staff sitting at counters</span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 Assigned from staff roster
               </div>
             </div>
@@ -671,7 +671,7 @@ export const AirportDeskPOSView: React.FC = () => {
                   {convertAmount(totalDrawerCashSum).formatted}
                 </span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 Petty cash across all drawers
               </div>
             </div>
@@ -687,7 +687,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </span>
                 <span className="text-xs font-bold text-slate-400 font-mono">/ Day</span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 Aggregate target across counters
               </div>
             </div>
@@ -750,7 +750,7 @@ export const AirportDeskPOSView: React.FC = () => {
                   title="Card Grid View"
                 >
                   <LayoutGrid className="w-4 h-4" />
-                  <span className="hidden sm:inline text-[11px]">Cards</span>
+                  <span className="hidden sm:inline text-[12px]">Cards</span>
                 </button>
                 <button
                   type="button"
@@ -763,7 +763,7 @@ export const AirportDeskPOSView: React.FC = () => {
                   title="List Table View"
                 >
                   <List className="w-4 h-4" />
-                  <span className="hidden sm:inline text-[11px]">List</span>
+                  <span className="hidden sm:inline text-[12px]">List</span>
                 </button>
               </div>
             </div>
@@ -811,16 +811,16 @@ export const AirportDeskPOSView: React.FC = () => {
                           {desk.deskCode}
                         </span>
                         {desk.deskType === 'Hotel Vendor Desk' || desk.hotelName ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                             🏨 {desk.hotelName || 'Qatar Hotel Partner'}
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                             ✈️ {desk.airportCode}
                           </span>
                         )}
                         {isCurrentActive && (
-                          <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-blue-600 text-white animate-pulse">
+                          <span className="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-blue-600 text-white animate-pulse">
                             ACTIVE POS
                           </span>
                         )}
@@ -828,14 +828,14 @@ export const AirportDeskPOSView: React.FC = () => {
                       <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mt-1.5">
                         {desk.deskName}
                       </h3>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-[12px] text-slate-500 dark:text-slate-400">
                         {desk.airportName} • {desk.terminal} ({desk.zone})
                       </p>
                     </div>
 
                     {/* Status Pill */}
                     <span
-                      className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                      className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                         desk.status === 'Active'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                           : desk.status === 'Closing Soon'
@@ -850,10 +850,10 @@ export const AirportDeskPOSView: React.FC = () => {
                   {/* Stationed Staff Card within Desk */}
                   <div className="mt-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-400 font-bold uppercase text-[10px]">
+                      <span className="text-slate-400 font-bold uppercase text-[11px]">
                         Stationed Employee:
                       </span>
-                      <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono font-bold">
+                      <span className="text-[11px] text-blue-600 dark:text-blue-400 font-mono font-bold">
                         {desk.shiftTiming}
                       </span>
                     </div>
@@ -866,7 +866,7 @@ export const AirportDeskPOSView: React.FC = () => {
                         <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                           {desk.assignedEmployeeName || 'Unassigned'}
                         </div>
-                        <div className="text-[10px] text-slate-400 truncate">
+                        <div className="text-[11px] text-slate-400 truncate">
                           {desk.assignedEmployeeRole || (assignedEmp ? assignedEmp.role : 'Transit Concierge')}
                         </div>
                       </div>
@@ -876,14 +876,14 @@ export const AirportDeskPOSView: React.FC = () => {
                   {/* Financial & Operational Stats */}
                   <div className="grid grid-cols-2 gap-2 mt-3 text-xs">
                     <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-[10px] text-slate-400 block font-mono">Drawer Cash:</span>
+                      <span className="text-[11px] text-slate-400 block font-mono">Drawer Cash:</span>
                       <span className="font-mono font-bold text-slate-900 dark:text-white">
                         {convertAmount(desk.currentDrawerCashQAR || 0).formatted}
                       </span>
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-[10px] text-slate-400 block font-mono">Daily Target:</span>
+                      <span className="text-[11px] text-slate-400 block font-mono">Daily Target:</span>
                       <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
                         {convertAmount(desk.dailyTargetQAR || 0).formatted}
                       </span>
@@ -947,7 +947,7 @@ export const AirportDeskPOSView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[12px] font-bold text-slate-500 uppercase tracking-wider font-mono">
                     <th className="py-3.5 px-4">Desk & Airport</th>
                     <th className="py-3.5 px-4">Counter & Zone</th>
                     <th className="py-3.5 px-4">Stationed Personnel</th>
@@ -976,21 +976,21 @@ export const AirportDeskPOSView: React.FC = () => {
                               {desk.deskCode}
                             </span>
                             {desk.deskType === 'Hotel Vendor Desk' || desk.hotelName ? (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                                 🏨 {desk.hotelName || 'Hotel Desk'}
                               </span>
                             ) : (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                                 ✈️ {desk.airportCode}
                               </span>
                             )}
                             {isCurrentActive && (
-                              <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-blue-600 text-white uppercase tracking-wider">
+                              <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-blue-600 text-white uppercase tracking-wider">
                                 ACTIVE
                               </span>
                             )}
                           </div>
-                          <div className="text-[10px] text-slate-400 mt-1 font-mono">
+                          <div className="text-[11px] text-slate-400 mt-1 font-mono">
                             {desk.airportName}
                           </div>
                         </td>
@@ -999,7 +999,7 @@ export const AirportDeskPOSView: React.FC = () => {
                           <div className="font-bold text-slate-900 dark:text-white">
                             {desk.deskName}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="text-[12px] text-slate-500 dark:text-slate-400">
                             {desk.terminal} • {desk.zone}
                           </div>
                         </td>
@@ -1013,7 +1013,7 @@ export const AirportDeskPOSView: React.FC = () => {
                               <div className="font-semibold text-slate-900 dark:text-white">
                                 {desk.assignedEmployeeName || 'Unassigned'}
                               </div>
-                              <div className="text-[10px] text-slate-400 font-mono">
+                              <div className="text-[11px] text-slate-400 font-mono">
                                 {desk.shiftTiming} {assignedEmp ? `• ${assignedEmp.phone}` : ''}
                               </div>
                             </div>
@@ -1028,14 +1028,14 @@ export const AirportDeskPOSView: React.FC = () => {
                           {convertAmount(desk.dailyTargetQAR || 0).formatted}
                         </td>
 
-                        <td className="py-3.5 px-4 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        <td className="py-3.5 px-4 font-mono text-[12px] text-slate-500 dark:text-slate-400">
                           <div>{desk.operatingHours}</div>
-                          <div className="text-[10px] text-slate-400">{desk.phoneExt}</div>
+                          <div className="text-[11px] text-slate-400">{desk.phoneExt}</div>
                         </td>
 
                         <td className="py-3.5 px-4 text-center">
                           <span
-                            className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider inline-block ${
+                            className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider inline-block ${
                               desk.status === 'Active'
                                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                                 : desk.status === 'Closing Soon'
@@ -1054,7 +1054,7 @@ export const AirportDeskPOSView: React.FC = () => {
                                 setActiveDeskId(desk.id);
                                 setActiveViewMode('terminal');
                               }}
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                              className={`px-2.5 py-1 rounded-lg text-[12px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
                                 isCurrentActive
                                   ? 'bg-blue-600 text-white'
                                   : 'bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-700 dark:text-slate-300'
@@ -1133,7 +1133,7 @@ export const AirportDeskPOSView: React.FC = () => {
                   Across 2024–2026
                 </span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 Historical staff rosters logged
               </div>
             </div>
@@ -1149,7 +1149,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </span>
                 <span className="text-xs text-slate-400">Staff On Active Duty</span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 Currently stationed at counters
               </div>
             </div>
@@ -1165,7 +1165,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </span>
                 <span className="text-xs font-bold text-slate-400">Archived Duties</span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 Successfully relieved / rotated
               </div>
             </div>
@@ -1181,7 +1181,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </span>
                 <span className="text-xs font-bold text-emerald-600">All Stations Manned</span>
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono">
+              <div className="mt-1 text-[12px] text-slate-400 font-mono">
                 HIA, DIA & Luxury Qatar Hotel Desks
               </div>
             </div>
@@ -1258,7 +1258,7 @@ export const AirportDeskPOSView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[12px] font-bold text-slate-500 uppercase tracking-wider font-mono">
                     <th className="py-3.5 px-4">Assigned Date & Time</th>
                     <th className="py-3.5 px-4">Airport & Counter</th>
                     <th className="py-3.5 px-4">Stationed Personnel</th>
@@ -1300,7 +1300,7 @@ export const AirportDeskPOSView: React.FC = () => {
                                 <span className="font-mono font-bold text-xs text-slate-900 dark:text-white block">
                                   {record.assignedDate}
                                 </span>
-                                <span className="text-[10px] text-slate-400 font-mono">
+                                <span className="text-[11px] text-slate-400 font-mono">
                                   Record #{record.id}
                                 </span>
                               </div>
@@ -1313,14 +1313,14 @@ export const AirportDeskPOSView: React.FC = () => {
                               <span className="font-mono font-black text-xs px-2 py-0.5 rounded-lg bg-slate-900 text-white dark:bg-slate-800 dark:text-white">
                                 {record.deskCode}
                               </span>
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                                 {record.airportCode}
                               </span>
                             </div>
                             <div className="font-bold text-slate-900 dark:text-white mt-1">
                               {record.deskName}
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-[11px] text-slate-400">
                               {record.terminal}
                             </div>
                           </td>
@@ -1335,7 +1335,7 @@ export const AirportDeskPOSView: React.FC = () => {
                                 <div className="font-extrabold text-slate-900 dark:text-white">
                                   {record.employeeName}
                                 </div>
-                                <div className="text-[10px] text-slate-400 font-mono">
+                                <div className="text-[11px] text-slate-400 font-mono">
                                   {record.employeeRole}
                                 </div>
                               </div>
@@ -1343,7 +1343,7 @@ export const AirportDeskPOSView: React.FC = () => {
                           </td>
 
                           {/* 4. Shift Timing */}
-                          <td className="py-3.5 px-4 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                          <td className="py-3.5 px-4 font-mono text-[12px] text-slate-600 dark:text-slate-300">
                             <div className="flex items-center gap-1.5">
                               <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                               <span>{record.shiftTiming}</span>
@@ -1351,7 +1351,7 @@ export const AirportDeskPOSView: React.FC = () => {
                           </td>
 
                           {/* 5. Assigned By */}
-                          <td className="py-3.5 px-4 text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                          <td className="py-3.5 px-4 text-[12px] text-slate-600 dark:text-slate-300 font-medium">
                             <div className="flex items-center gap-1.5">
                               <ShieldCheck className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                               <span>{record.assignedBy}</span>
@@ -1361,7 +1361,7 @@ export const AirportDeskPOSView: React.FC = () => {
                           {/* 6. Status Badge */}
                           <td className="py-3.5 px-4 text-center">
                             <span
-                              className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1 ${
+                              className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1 ${
                                 record.status === 'Active'
                                   ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
                                   : record.status === 'Completed'
@@ -1377,7 +1377,7 @@ export const AirportDeskPOSView: React.FC = () => {
                           </td>
 
                           {/* 7. Notes */}
-                          <td className="py-3.5 px-4 max-w-xs text-[11px] text-slate-500 dark:text-slate-400">
+                          <td className="py-3.5 px-4 max-w-xs text-[12px] text-slate-500 dark:text-slate-400">
                             <p className="line-clamp-2">{record.notes || 'Routine counter duty schedule.'}</p>
                           </td>
 
@@ -1498,7 +1498,7 @@ export const AirportDeskPOSView: React.FC = () => {
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
               <button
                 onClick={() => setSelectedCategory('ALL')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-[12px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === 'ALL'
                     ? 'bg-emerald-600 text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -1512,7 +1512,7 @@ export const AirportDeskPOSView: React.FC = () => {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[12px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       selectedCategory === cat
                         ? 'bg-emerald-600 text-white shadow-xs'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -1539,7 +1539,7 @@ export const AirportDeskPOSView: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                           {pkg.category}
                         </span>
                         <span className="text-xs font-mono font-extrabold text-emerald-600 dark:text-emerald-400">
@@ -1550,11 +1550,11 @@ export const AirportDeskPOSView: React.FC = () => {
                       <h3 className="text-xs font-bold text-slate-900 dark:text-white mt-1.5">
                         {pkg.name}
                       </h3>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
+                      <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
                         {pkg.description}
                       </p>
 
-                      <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-400 font-mono">
                         <span>Duration: {pkg.duration}</span>
                         <span>Pickup: {pkg.pickupLocation}</span>
                       </div>
@@ -1573,7 +1573,7 @@ export const AirportDeskPOSView: React.FC = () => {
                   Counter Checkout & Boarding Pass
                 </h3>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
                 {activeDesk?.deskCode || 'HIA-CTR-04'}
               </span>
             </div>
@@ -1611,7 +1611,7 @@ export const AirportDeskPOSView: React.FC = () => {
             {/* Passenger & Flight Inputs */}
             <div className="space-y-2 text-xs">
               <div>
-                <label className="block text-slate-500 text-[11px] mb-1">Passenger Full Name:</label>
+                <label className="block text-slate-500 text-[12px] mb-1">Passenger Full Name:</label>
                 <input
                   type="text"
                   value={passengerName}
@@ -1622,7 +1622,7 @@ export const AirportDeskPOSView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-500 text-[11px] mb-1">Passenger Phone / WhatsApp:</label>
+                  <label className="block text-slate-500 text-[12px] mb-1">Passenger Phone / WhatsApp:</label>
                   <input
                     type="text"
                     value={passengerPhone}
@@ -1632,7 +1632,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-500 text-[11px] mb-1">Arrival Flight Number:</label>
+                  <label className="block text-slate-500 text-[12px] mb-1">Arrival Flight Number:</label>
                   <input
                     type="text"
                     value={flightNumber}
@@ -1644,7 +1644,7 @@ export const AirportDeskPOSView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-500 text-[11px] mb-1 font-semibold">Tour Booking Date:</label>
+                  <label className="block text-slate-500 text-[12px] mb-1 font-semibold">Tour Booking Date:</label>
                   <input
                     type="date"
                     value={bookingDate}
@@ -1654,7 +1654,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-500 text-[11px] mb-1 font-semibold">Scheduled Tour Time:</label>
+                  <label className="block text-slate-500 text-[12px] mb-1 font-semibold">Scheduled Tour Time:</label>
                   <input
                     type="time"
                     value={bookingTime}
@@ -1665,7 +1665,7 @@ export const AirportDeskPOSView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-slate-500 text-[11px] mb-1">Assign Driver / Guide:</label>
+                <label className="block text-slate-500 text-[12px] mb-1">Assign Driver / Guide:</label>
                 <select
                   value={selectedDriverId}
                   onChange={(e) => setSelectedDriverId(e.target.value)}
@@ -1691,7 +1691,7 @@ export const AirportDeskPOSView: React.FC = () => {
                     <button
                       key={c}
                       onClick={() => setTenderCurrency(c)}
-                      className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                      className={`px-2 py-0.5 rounded text-[12px] font-mono font-bold transition-all cursor-pointer ${
                         tenderCurrency === c
                           ? 'bg-emerald-600 text-white shadow-xs'
                           : 'bg-white dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700'
@@ -1705,7 +1705,7 @@ export const AirportDeskPOSView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
-                  <label className="block text-slate-400 text-[10px] uppercase font-mono mb-1">
+                  <label className="block text-slate-400 text-[11px] uppercase font-mono mb-1">
                     Total Due ({tenderCurrency}):
                   </label>
                   <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono font-bold text-slate-900 dark:text-white">
@@ -1714,7 +1714,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-[10px] uppercase font-mono mb-1">
+                  <label className="block text-slate-400 text-[11px] uppercase font-mono mb-1">
                     Cash Handed by Guest:
                   </label>
                   <input
@@ -1729,14 +1729,14 @@ export const AirportDeskPOSView: React.FC = () => {
               {/* Change calculation */}
               <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-[10px] uppercase font-mono text-emerald-800 dark:text-emerald-400 font-bold block">
+                  <span className="text-[11px] uppercase font-mono text-emerald-800 dark:text-emerald-400 font-bold block">
                     Change Due in QAR (ر.ق):
                   </span>
                   <div className="font-mono text-xl font-extrabold text-emerald-700 dark:text-emerald-300">
                     {changeDueQAR >= 0 ? `${changeDueQAR.toFixed(2)} QAR` : 'Underpaid'}
                   </div>
                 </div>
-                <div className="text-right text-[10px] font-mono text-slate-500">
+                <div className="text-right text-[11px] font-mono text-slate-500">
                   Peg: 1 {tenderCurrency} = {rateToQAR} QAR
                 </div>
               </div>
@@ -1774,7 +1774,7 @@ export const AirportDeskPOSView: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">Manage Locations</h3>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                  <p className="text-[12px] text-slate-500 dark:text-slate-400 font-mono">
                     Airports &amp; resorts used by agent desks
                   </p>
                 </div>
@@ -1790,26 +1790,26 @@ export const AirportDeskPOSView: React.FC = () => {
             <div className="p-4 space-y-4">
               {/* Add / edit form */}
               <form onSubmit={handleSaveLocation} className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
-                <div className="col-span-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div className="col-span-2 text-[12px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {editingLocation ? `Edit: ${editingLocation.name}` : 'Add a new location'}
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">Name *</label>
+                  <label className="text-[12px] font-bold text-slate-600 dark:text-slate-300 block mb-1">Name *</label>
                   <input value={locName} onChange={(e) => setLocName(e.target.value)} placeholder="e.g. The Pearl Marina" className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100" />
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">Type *</label>
+                  <label className="text-[12px] font-bold text-slate-600 dark:text-slate-300 block mb-1">Type *</label>
                   <select value={locType} onChange={(e) => setLocType(e.target.value as 'airport' | 'resort')} className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 cursor-pointer">
                     <option value="airport">✈️ Airport</option>
                     <option value="resort">🏨 Resort / Hotel</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">Code *</label>
+                  <label className="text-[12px] font-bold text-slate-600 dark:text-slate-300 block mb-1">Code *</label>
                   <input value={locCode} onChange={(e) => setLocCode(e.target.value.toUpperCase())} placeholder="e.g. DOH / PEARL" className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono font-bold text-slate-900 dark:text-slate-100" />
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">City</label>
+                  <label className="text-[12px] font-bold text-slate-600 dark:text-slate-300 block mb-1">City</label>
                   <input value={locCity} onChange={(e) => setLocCity(e.target.value)} placeholder="Doha" className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100" />
                 </div>
                 <div className="col-span-2 flex items-center justify-end gap-2">
@@ -1837,7 +1837,7 @@ export const AirportDeskPOSView: React.FC = () => {
                         <span className="text-base">{l.type === 'airport' ? '✈️' : '🏨'}</span>
                         <div className="min-w-0">
                           <div className="text-xs font-bold text-slate-900 dark:text-white truncate">{l.name}</div>
-                          <div className="text-[10px] font-mono text-slate-400">
+                          <div className="text-[11px] font-mono text-slate-400">
                             {l.code} · {l.city || '—'} · {deskCount} desk{deskCount === 1 ? '' : 's'}
                           </div>
                         </div>
@@ -1912,7 +1912,7 @@ export const AirportDeskPOSView: React.FC = () => {
                   {inspectingDesk.assignedEmployeeName.charAt(0)}
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">
                     Stationed Staff Member
                   </span>
                   <div className="text-sm font-extrabold text-slate-900 dark:text-white">
@@ -1938,42 +1938,42 @@ export const AirportDeskPOSView: React.FC = () => {
             {/* Key Value Details Grid */}
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800">
-                <span className="text-slate-400 font-mono text-[10px] block">Airport Location:</span>
+                <span className="text-slate-400 font-mono text-[11px] block">Airport Location:</span>
                 <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">
                   {inspectingDesk.airportName} ({inspectingDesk.airportCode})
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800">
-                <span className="text-slate-400 font-mono text-[10px] block">Terminal & Concourse:</span>
+                <span className="text-slate-400 font-mono text-[11px] block">Terminal & Concourse:</span>
                 <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">
                   {inspectingDesk.terminal} • {inspectingDesk.zone}
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800">
-                <span className="text-slate-400 font-mono text-[10px] block">Current Drawer Cash:</span>
+                <span className="text-slate-400 font-mono text-[11px] block">Current Drawer Cash:</span>
                 <span className="font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm mt-0.5 block">
                   {convertAmount(inspectingDesk.currentDrawerCashQAR || 0).formatted}
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800">
-                <span className="text-slate-400 font-mono text-[10px] block">Daily Sales Target:</span>
+                <span className="text-slate-400 font-mono text-[11px] block">Daily Sales Target:</span>
                 <span className="font-mono font-black text-indigo-600 dark:text-indigo-400 text-sm mt-0.5 block">
                   {convertAmount(inspectingDesk.dailyTargetQAR || 0).formatted}
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800">
-                <span className="text-slate-400 font-mono text-[10px] block">Operating Hours:</span>
+                <span className="text-slate-400 font-mono text-[11px] block">Operating Hours:</span>
                 <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">
                   {inspectingDesk.operatingHours || '24 Hours / 7 Days'}
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800">
-                <span className="text-slate-400 font-mono text-[10px] block">Direct Phone Extension:</span>
+                <span className="text-slate-400 font-mono text-[11px] block">Direct Phone Extension:</span>
                 <span className="font-mono font-bold text-slate-900 dark:text-white mt-0.5 block">
                   {inspectingDesk.phoneExt || '+974 4010 4480'}
                 </span>
@@ -1982,7 +1982,7 @@ export const AirportDeskPOSView: React.FC = () => {
 
             {inspectingDesk.notes && (
               <div>
-                <span className="text-slate-400 text-[10px] font-mono uppercase block mb-1">
+                <span className="text-slate-400 text-[11px] font-mono uppercase block mb-1">
                   Counter Operational Notes:
                 </span>
                 <p className="text-xs p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 text-slate-700 dark:text-slate-300">

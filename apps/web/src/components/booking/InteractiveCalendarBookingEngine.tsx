@@ -242,11 +242,11 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-[#D4AF37]" />
                 Live Instant Booking Engine
               </span>
-              <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
+              <span className="text-[12px] text-slate-400 font-mono hidden sm:inline">
                 Qatar Tourism Licensed #QTA-QA-8819
               </span>
             </div>
@@ -272,7 +272,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                     : 'bg-[#05161D]/60 text-slate-400 border-white/10'
                 }`}
               >
-                <span className="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold bg-black/20">
+                <span className="w-4 h-4 rounded-full flex items-center justify-center text-[11px] font-bold bg-black/20">
                   {currentStep > st.num ? '✓' : st.num}
                 </span>
                 <span className="hidden sm:inline">{st.label}</span>
@@ -297,7 +297,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                   />
                 )}
                 {selectedExperience.badge && (
-                  <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#05161D]/90 text-[#E7CF8A] border border-[#C0AB6F]/40">
+                  <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#05161D]/90 text-[#E7CF8A] border border-[#C0AB6F]/40">
                     {selectedExperience.badge}
                   </span>
                 )}
@@ -305,11 +305,11 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
 
               <div className="flex-1 min-w-0 space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40">
                     Selected For Booking • {selectedExperience.category}
                   </span>
                   {selectedExperience.duration && (
-                    <span className="text-[11px] text-slate-300 font-medium hidden sm:inline">
+                    <span className="text-[12px] text-slate-300 font-medium hidden sm:inline">
                       • {selectedExperience.duration}
                     </span>
                   )}
@@ -329,11 +329,11 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                     <span className="text-xs text-slate-400">Starting Rate:</span>
                     <span className="text-lg font-black text-[#E7CF8A]">{formatPrice(selectedExperience.priceQAR)}</span>
                     {selectedCurrency.code !== 'QAR' && (
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[12px] text-slate-400">
                         (≈ QAR {selectedExperience.priceQAR.toLocaleString()})
                       </span>
                     )}
-                    <span className="text-[11px] text-slate-400">/ {selectedExperience.rateType || 'person'}</span>
+                    <span className="text-[12px] text-slate-400">/ {selectedExperience.rateType || 'person'}</span>
                   </div>
 
                   <button
@@ -351,7 +351,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
             {/* Optional Collapsible Change Picker */}
             {showItemPicker && (
               <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
-                <div className="text-[11px] font-bold text-[#E7CF8A] uppercase tracking-wider">
+                <div className="text-[12px] font-bold text-[#E7CF8A] uppercase tracking-wider">
                   Select another package or vehicle:
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
@@ -372,7 +372,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                       <img src={imgSrc(item.image)} alt={item.title} className="w-10 h-10 rounded-lg object-cover shrink-0" />
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-bold truncate text-white">{item.title}</div>
-                        <div className="text-[10px] text-[#E7CF8A] font-semibold">
+                        <div className="text-[11px] text-[#E7CF8A] font-semibold">
                           QAR {item.priceQAR} • {item.category}
                         </div>
                       </div>
@@ -414,7 +414,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
             </div>
 
             {/* Day of Week Header */}
-            <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10px] sm:text-xs font-bold text-[#E7CF8A] mb-2 uppercase tracking-wider py-1.5 bg-[#0D3A48]/50 rounded-xl border border-[#C0AB6F]/20">
+            <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] sm:text-xs font-bold text-[#E7CF8A] mb-2 uppercase tracking-wider py-1.5 bg-[#0D3A48]/50 rounded-xl border border-[#C0AB6F]/20">
               <span>Sun</span>
               <span>Mon</span>
               <span>Tue</span>
@@ -479,7 +479,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
             </div>
 
             {/* Calendar Legend */}
-            <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-white/10">
+            <div className="flex flex-wrap items-center justify-between text-[12px] text-slate-400 mt-3 pt-2.5 border-t border-white/10">
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 <span>Available</span>
@@ -503,7 +503,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                   Select Departure Slot
                 </h4>
               </div>
-              <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
+              <span className="text-[12px] text-slate-400 font-mono hidden sm:inline">
                 Departing on: {selectedDate}
               </span>
             </div>
@@ -540,7 +540,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/30 font-semibold inline-block mb-1.5">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/30 font-semibold inline-block mb-1.5">
                           {s.badge}
                         </span>
                         <div className="text-xs sm:text-sm font-bold text-white leading-tight">
@@ -557,7 +557,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                         {isSelected && '✓'}
                       </div>
                     </div>
-                    <div className="text-[11px] text-slate-400 leading-relaxed border-t border-white/5 pt-2">
+                    <div className="text-[12px] text-slate-400 leading-relaxed border-t border-white/5 pt-2">
                       {s.desc}
                     </div>
                   </button>
@@ -573,7 +573,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                 <span className="text-xs font-bold text-[#E7CF8A]">
                   Experience Inclusions:
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold">
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold">
                   Guaranteed
                 </span>
               </div>
@@ -697,7 +697,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                     </span>
                     <span className="text-xs font-black text-[#E7CF8A]">+QAR 350</span>
                   </div>
-                  <p className="text-[11px] text-slate-300 mt-0.5">
+                  <p className="text-[12px] text-slate-300 mt-0.5">
                     No other passengers in your 4x4. Dedicated safari marshal exclusively for your family/group.
                   </p>
                 </div>
@@ -754,7 +754,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                         <span>{addon.name}</span>
                         <span className="text-[#E7CF8A] font-mono">+{formatPrice(addon.price)}</span>
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{addon.desc}</p>
+                      <p className="text-[12px] text-slate-400 mt-0.5">{addon.desc}</p>
                     </div>
                   </label>
                 );
@@ -765,7 +765,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
           {/* Pricing Total Summary bar */}
           <div className="p-4 rounded-2xl bg-[#0D3A48] border border-[#C0AB6F]/40 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="text-[10px] text-slate-300 uppercase tracking-widest font-bold block">
+              <span className="text-[11px] text-slate-300 uppercase tracking-widest font-bold block">
                 Total Price ({selectedCurrency.code})
               </span>
               <div className="flex items-baseline gap-2 flex-wrap">
@@ -918,7 +918,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
               <span className="font-bold text-white block">
                 Guaranteed Official Booking & Free Cancellation
               </span>
-              <p className="text-slate-300 text-[11px] leading-relaxed">
+              <p className="text-slate-300 text-[12px] leading-relaxed">
                 You can pay online or upon departure. Free cancellation up to 24 hours before your trip. Flight delays are tracked in real-time.
               </p>
             </div>
@@ -927,7 +927,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
           {/* Submit Button */}
           <div className="flex items-center justify-between pt-2">
             <div>
-              <span className="text-[10px] text-slate-400 uppercase font-bold tracking-widest block">
+              <span className="text-[11px] text-slate-400 uppercase font-bold tracking-widest block">
                 Total Payable ({selectedCurrency.code})
               </span>
               <div className="flex items-baseline gap-2">

@@ -64,7 +64,7 @@ export function GroupedBars({
       </svg>
       <div className="flex flex-wrap gap-3 mt-1 px-1">
         {series.map((s) => (
-          <span key={s.key} className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+          <span key={s.key} className="flex items-center gap-1.5 text-[12px] text-slate-500 dark:text-slate-400">
             <span className="w-2.5 h-2.5 rounded-sm" style={{ background: s.color }} /> {s.label}
           </span>
         ))}

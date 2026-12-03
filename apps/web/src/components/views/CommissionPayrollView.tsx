@@ -41,7 +41,7 @@ export const CommissionPayrollView: React.FC = () => {
 
         <div className="flex items-center gap-3">
           <div className="text-right font-mono">
-            <span className="text-[10px] text-slate-400 block">TOTAL PAYOUT DUE TODAY</span>
+            <span className="text-[11px] text-slate-400 block">TOTAL PAYOUT DUE TODAY</span>
             <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
               {convertAmount(totalCommissionsQAR).formatted}
             </span>
@@ -61,7 +61,7 @@ export const CommissionPayrollView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left rtl:text-right border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[12px] font-semibold text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-4">Driver / Guide</th>
                 <th className="py-3 px-4">Duty Role</th>
                 <th className="py-3 px-4 text-center">Tours Today</th>
@@ -78,13 +78,13 @@ export const CommissionPayrollView: React.FC = () => {
                   <td className="py-3 px-4 font-sans font-bold text-slate-900 dark:text-white">
                     {row.name}
                   </td>
-                  <td className="py-3 px-4 font-sans text-slate-500 text-[11px]">
+                  <td className="py-3 px-4 font-sans text-slate-500 text-[12px]">
                     {row.role}
                   </td>
                   <td className="py-3 px-4 text-center font-bold text-blue-600 dark:text-blue-400">
                     {row.tours}
                   </td>
-                  <td className="py-3 px-4 text-center text-slate-500 text-[11px]">
+                  <td className="py-3 px-4 text-center text-slate-500 text-[12px]">
                     {row.safariTrips} Safari / {row.airportTransfers} HIA
                   </td>
                   <td className="py-3 px-4 text-right rtl:text-left font-semibold text-slate-900 dark:text-white">
@@ -98,7 +98,7 @@ export const CommissionPayrollView: React.FC = () => {
                   </td>
                   <td className="py-3 px-4 text-center">
                     <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                      className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                         row.status === 'Approved'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                           : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'

@@ -170,8 +170,8 @@ export function WebsiteContentView() {
                           className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white font-mono"
                         />
                       )}
-                      {kind === 'list' && <p className="text-[10px] text-slate-400 mt-1">One item per line.</p>}
-                      {kind === 'json' && <p className="text-[10px] text-slate-400 mt-1">Structured JSON — keep it valid.</p>}
+                      {kind === 'list' && <p className="text-[11px] text-slate-400 mt-1">One item per line.</p>}
+                      {kind === 'json' && <p className="text-[11px] text-slate-400 mt-1">Structured JSON — keep it valid.</p>}
                     </div>
                   );
                 })}

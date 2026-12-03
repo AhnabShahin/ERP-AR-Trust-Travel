@@ -265,15 +265,15 @@ export const CustomersView: React.FC = () => {
 
         <div className="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-xs">
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
-            <span className="text-slate-400 text-[10px] font-mono uppercase block">{isRtl ? 'إجمالي العملاء' : 'Total Customers'}</span>
+            <span className="text-slate-400 text-[11px] font-mono uppercase block">{isRtl ? 'إجمالي العملاء' : 'Total Customers'}</span>
             <span className="text-lg font-black text-slate-900 dark:text-white font-mono">{customers.length}</span>
           </div>
           <div className="p-3 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40">
-            <span className="text-emerald-600 dark:text-emerald-400 text-[10px] font-mono uppercase block">{isRtl ? 'نشط' : 'Active'}</span>
+            <span className="text-emerald-600 dark:text-emerald-400 text-[11px] font-mono uppercase block">{isRtl ? 'نشط' : 'Active'}</span>
             <span className="text-lg font-black text-emerald-600 dark:text-emerald-400 font-mono">{activeCount}</span>
           </div>
           <div className="p-3 rounded-2xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/60 dark:border-sky-800/40">
-            <span className="text-sky-600 dark:text-sky-400 text-[10px] font-mono uppercase block">{isRtl ? 'موثّق' : 'Verified'}</span>
+            <span className="text-sky-600 dark:text-sky-400 text-[11px] font-mono uppercase block">{isRtl ? 'موثّق' : 'Verified'}</span>
             <span className="text-lg font-black text-sky-600 dark:text-sky-400 font-mono">{verifiedCount}</span>
           </div>
         </div>
@@ -315,7 +315,7 @@ export const CustomersView: React.FC = () => {
             <option value="active">{isRtl ? 'نشط' : 'Active'}</option>
             <option value="inactive">{isRtl ? 'معطل' : 'Suspended'}</option>
           </select>
-          <span className="text-[11px] text-slate-400 font-mono shrink-0 px-1">
+          <span className="text-[12px] text-slate-400 font-mono shrink-0 px-1">
             {filtered.length} / {customers.length}
           </span>
         </div>
@@ -331,7 +331,7 @@ export const CustomersView: React.FC = () => {
           <span className="flex items-center gap-2 font-extrabold text-sm text-slate-900 dark:text-white">
             <Sliders className="w-4 h-4 text-amber-500" />
             {isRtl ? 'فئات العملاء والخصومات' : 'Customer Tiers & Discounts'}
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
               {customerTiers.length}
             </span>
           </span>
@@ -403,7 +403,7 @@ export const CustomersView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left rtl:text-right border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4">{isRtl ? 'العميل' : 'Customer'}</th>
                 <th className="py-3 px-4">{isRtl ? 'التواصل' : 'Contact'}</th>
                 <th className="py-3 px-4">{isRtl ? 'الجنسية / الدولة' : 'Nationality / Country'}</th>
@@ -433,7 +433,7 @@ export const CustomersView: React.FC = () => {
                       />
                       <div className="min-w-0">
                         <span className="font-bold text-slate-900 dark:text-white truncate block">{c.name}</span>
-                        <span className="text-[11px] text-slate-400 font-mono block truncate">@{c.username}</span>
+                        <span className="text-[12px] text-slate-400 font-mono block truncate">@{c.username}</span>
                       </div>
                     </div>
                   </td>
@@ -446,7 +446,7 @@ export const CustomersView: React.FC = () => {
                         <span className="truncate">{c.email}</span>
                       </span>
                       {c.phone && (
-                        <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                        <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-mono text-[12px]">
                           <Phone className="w-3 h-3 text-slate-400" />
                           <span>{c.phone}</span>
                         </span>
@@ -465,7 +465,7 @@ export const CustomersView: React.FC = () => {
                   {/* VIP tier */}
                   <td className="py-3 px-4">
                     {c.vipTier && c.vipTier !== 'Standard' ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
                         <Crown className="w-2.5 h-2.5" />
                         <span>{c.vipTier}</span>
                         {tierByName.has(c.vipTier.toLowerCase()) && tierByName.get(c.vipTier.toLowerCase())! > 0 && (
@@ -473,7 +473,7 @@ export const CustomersView: React.FC = () => {
                         )}
                       </span>
                     ) : (
-                      <span className="text-[11px] text-slate-400">{isRtl ? 'عادي' : 'Standard'}</span>
+                      <span className="text-[12px] text-slate-400">{isRtl ? 'عادي' : 'Standard'}</span>
                     )}
                   </td>
 
@@ -481,23 +481,23 @@ export const CustomersView: React.FC = () => {
                   <td className="py-3 px-4">
                     <div className="flex flex-col items-start gap-1">
                       {c.status === 'active' ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           <span>{isRtl ? 'نشط' : 'Active'}</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                           <span>{isRtl ? 'معطل' : 'Suspended'}</span>
                         </span>
                       )}
                       {c.isEmailVerified ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300">
                           <CheckCircle2 className="w-2.5 h-2.5" />
                           <span>{isRtl ? 'موثّق' : 'Verified'}</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
                           <Mail className="w-2.5 h-2.5" />
                           <span>{isRtl ? 'غير موثّق' : 'Unverified'}</span>
                         </span>
@@ -506,7 +506,7 @@ export const CustomersView: React.FC = () => {
                   </td>
 
                   {/* Joined */}
-                  <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400 text-[11px]">
+                  <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400 text-[12px]">
                     {c.createdAt ? String(c.createdAt).split('T')[0] : '—'}
                   </td>
 
@@ -516,7 +516,7 @@ export const CustomersView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openEdit(c)}
-                        className="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-bold text-[11px] flex items-center gap-1 border border-blue-200 dark:border-blue-800 transition cursor-pointer active:scale-95"
+                        className="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-bold text-[12px] flex items-center gap-1 border border-blue-200 dark:border-blue-800 transition cursor-pointer active:scale-95"
                         title={isRtl ? 'تعديل' : 'Edit'}
                       >
                         <Edit2 className="w-3 h-3" />
@@ -526,7 +526,7 @@ export const CustomersView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleToggleStatus(c)}
-                        className={`px-2.5 py-1.5 rounded-xl font-bold text-[11px] flex items-center gap-1 border transition cursor-pointer active:scale-95 ${
+                        className={`px-2.5 py-1.5 rounded-xl font-bold text-[12px] flex items-center gap-1 border transition cursor-pointer active:scale-95 ${
                           c.status === 'active'
                             ? 'bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-700/60 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                             : 'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
@@ -626,7 +626,7 @@ export const CustomersView: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 {isRtl
                   ? 'يُنشأ الحساب معطلاً — فعّله من زر «تفعيل» في القائمة.'
                   : 'The account is created suspended — activate it from the “Activate” button in the list.'}

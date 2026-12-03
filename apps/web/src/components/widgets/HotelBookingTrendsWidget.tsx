@@ -197,7 +197,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
                     ? 'مؤشر قنوات حجوزات الفنادق (أونلاين مقابل مكاتب الوكلاء)'
                     : 'Hotel Booking Channel Trends (Online vs. Agent Desk)'}
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold border border-purple-200 dark:border-purple-800">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold border border-purple-200 dark:border-purple-800">
                   Luxury Hotel Partner Network
                 </span>
               </div>
@@ -256,7 +256,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
                 {language === 'ar' ? 'مكاتب الوكلاء والفنادق (Agent Desk)' : 'Agent Desk & Hotel Lobby Desks'}
               </span>
             </div>
-            <span className="text-[11px] font-mono font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-0.5">
+            <span className="text-[12px] font-mono font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-0.5">
               {metrics.deskShare}% share <ArrowUpRight className="w-3 h-3" />
             </span>
           </div>
@@ -271,7 +271,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
               {convertAmount(metrics.deskRevQAR).formatted}
             </span>
           </div>
-          <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             Walk-in check-ins at Katara Towers, Kempinski & HIA Arrivals
           </div>
         </div>
@@ -285,7 +285,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
                 {language === 'ar' ? 'البوابة الإلكترونية (Online Portal / OTA)' : 'Online Web Portal & OTA Direct'}
               </span>
             </div>
-            <span className="text-[11px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-0.5">
+            <span className="text-[12px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-0.5">
               {metrics.onlineShare}% share <ArrowUpRight className="w-3 h-3" />
             </span>
           </div>
@@ -300,7 +300,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
               {convertAmount(metrics.onlineRevQAR).formatted}
             </span>
           </div>
-          <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             Automated API confirmations via artrusttravel.com hotel portal
           </div>
         </div>
@@ -397,7 +397,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
         </svg>
 
         {/* X-Axis Labels */}
-        <div className="flex justify-between px-6 text-[10px] font-mono text-slate-400 mt-1">
+        <div className="flex justify-between px-6 text-[11px] font-mono text-slate-400 mt-1">
           {chartData.map((d, i) => (
             <span
               key={d.label}
@@ -415,7 +415,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
       {/* Interactive Tooltip Footer & Hotel Partner Distribution */}
       <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
+          <span className="text-[12px] font-mono font-semibold text-slate-500 dark:text-slate-400">
             {currentHover?.label}:
           </span>
           <span className="text-purple-600 dark:text-purple-400 font-semibold font-mono">
@@ -427,7 +427,7 @@ export const HotelBookingTrendsWidget: React.FC = () => {
           </span>
         </div>
 
-        <div className="text-[10px] text-slate-400 font-mono">
+        <div className="text-[11px] text-slate-400 font-mono">
           {topHotel ? `Top Hotel: ${topHotel.name} (${topHotel.pct}% volume)` : 'No hotel stays in range'}
         </div>
       </div>

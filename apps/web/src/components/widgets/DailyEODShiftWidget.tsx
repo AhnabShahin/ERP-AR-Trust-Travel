@@ -48,7 +48,7 @@ export const DailyEODShiftWidget: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[12px] font-mono text-slate-600 dark:text-slate-300">
           <Clock className="w-3 h-3 text-amber-500" />
           <span>Live POS Synced</span>
         </div>
@@ -65,42 +65,42 @@ export const DailyEODShiftWidget: React.FC = () => {
         <div className="grid grid-cols-3 gap-2">
           {/* QAR */}
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <div className="flex items-center justify-between text-[11px] text-slate-500">
+            <div className="flex items-center justify-between text-[12px] text-slate-500">
               <span className="font-bold text-slate-700 dark:text-slate-200">QAR (ر.ق)</span>
               <span className="text-emerald-500 font-mono">100%</span>
             </div>
             <div className="mt-1 font-mono font-bold text-sm text-slate-900 dark:text-white tabular-nums">
               {currentQAR.toLocaleString()} QAR
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
+            <div className="text-[11px] text-slate-400 font-mono">
               Sys: {expectedQAR.toLocaleString()} QAR
             </div>
           </div>
 
           {/* USD */}
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <div className="flex items-center justify-between text-[11px] text-slate-500">
+            <div className="flex items-center justify-between text-[12px] text-slate-500">
               <span className="font-bold text-slate-700 dark:text-slate-200">USD ($)</span>
               <span className="text-blue-500 font-mono">Pegged</span>
             </div>
             <div className="mt-1 font-mono font-bold text-sm text-slate-900 dark:text-white tabular-nums">
               ${shiftDrawer.currentCashDrawer.USD.toLocaleString()}
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
+            <div className="text-[11px] text-slate-400 font-mono">
               Sys: ${shiftDrawer.systemExpected.USD.toLocaleString()}
             </div>
           </div>
 
           {/* EUR */}
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <div className="flex items-center justify-between text-[11px] text-slate-500">
+            <div className="flex items-center justify-between text-[12px] text-slate-500">
               <span className="font-bold text-slate-700 dark:text-slate-200">EUR (€)</span>
               <span className="text-purple-500 font-mono">Eurozone</span>
             </div>
             <div className="mt-1 font-mono font-bold text-sm text-slate-900 dark:text-white tabular-nums">
               €{shiftDrawer.currentCashDrawer.EUR.toLocaleString()}
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
+            <div className="text-[11px] text-slate-400 font-mono">
               Sys: €{shiftDrawer.systemExpected.EUR.toLocaleString()}
             </div>
           </div>
@@ -150,7 +150,7 @@ export const DailyEODShiftWidget: React.FC = () => {
               </span>
             </div>
           </div>
-          <span className="text-[11px] font-semibold font-mono">
+          <span className="text-[12px] font-semibold font-mono">
             {isBalanced ? t('balanced') : 'Discrepancy Detected'}
           </span>
         </div>

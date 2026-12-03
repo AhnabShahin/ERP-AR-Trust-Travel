@@ -201,7 +201,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
           }`}
         >
           <div className="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center flex-wrap gap-4 text-[11px]">
+          <div className="flex items-center flex-wrap gap-4 text-[12px]">
             <a
               href="mailto:support@artrusttravel.com"
               className="flex items-center gap-1.5 hover:text-[#E7CF8A] transition"
@@ -224,7 +224,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 ml-auto text-[11px]">
+          <div className="flex items-center gap-2 sm:gap-3 ml-auto text-[12px]">
             <span className="hidden lg:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C0AB6F]/15 text-[#E7CF8A] border border-[#C0AB6F]/40 font-medium">
               <Award className="w-3 h-3 text-[#D4AF37]" />
               <span>{t.licenseBadge}</span>
@@ -238,7 +238,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
                   setLangDropdownOpen(!langDropdownOpen);
                   setCurrencyDropdownOpen(false);
                 }}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#C0AB6F]/40 bg-[#05161D]/90 hover:bg-[#0D3A48] text-[#E7CF8A] hover:text-[#D4AF37] transition cursor-pointer active:scale-95 shadow-sm text-[11px] font-bold"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#C0AB6F]/40 bg-[#05161D]/90 hover:bg-[#0D3A48] text-[#E7CF8A] hover:text-[#D4AF37] transition cursor-pointer active:scale-95 shadow-sm text-[12px] font-bold"
                 title="Select Traveler Language (UK & Europe)"
                 aria-label="Select Language"
               >
@@ -254,7 +254,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
               {/* Language Dropdown Menu */}
               {langDropdownOpen && (
                 <div className="absolute right-0 top-full mt-2 w-64 rounded-xl bg-[#05161D] border border-[#C0AB6F]/60 shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl py-1 z-[80] animate-in fade-in zoom-in-95 duration-150">
-                  <div className="px-3 py-1.5 border-b border-[#C0AB6F]/20 flex items-center justify-between text-[10px] uppercase font-bold text-slate-400">
+                  <div className="px-3 py-1.5 border-b border-[#C0AB6F]/20 flex items-center justify-between text-[11px] uppercase font-bold text-slate-400">
                     <span>Traveler Language</span>
                     <Globe className="w-3 h-3 text-[#D4AF37]" />
                   </div>
@@ -280,9 +280,9 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
                             <div>
                               <div className="font-semibold text-xs flex items-center gap-1.5">
                                 <span>{lang.nativeName}</span>
-                                <span className="text-[10px] font-mono text-slate-400">({lang.shortCode})</span>
+                                <span className="text-[11px] font-mono text-slate-400">({lang.shortCode})</span>
                               </div>
-                              <div className="text-[10px] text-slate-400">{lang.region}</div>
+                              <div className="text-[11px] text-slate-400">{lang.region}</div>
                             </div>
                           </div>
                           {isSelected && <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />}
@@ -302,13 +302,13 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
                   setCurrencyDropdownOpen(!currencyDropdownOpen);
                   setLangDropdownOpen(false);
                 }}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#C0AB6F]/40 bg-[#05161D]/90 hover:bg-[#0D3A48] text-[#E7CF8A] hover:text-[#D4AF37] transition cursor-pointer active:scale-95 shadow-sm text-[11px] font-bold"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#C0AB6F]/40 bg-[#05161D]/90 hover:bg-[#0D3A48] text-[#E7CF8A] hover:text-[#D4AF37] transition cursor-pointer active:scale-95 shadow-sm text-[12px] font-bold"
                 title="Select Currency (Synced with Dashboard Treasury)"
                 aria-label="Select Currency"
               >
                 <CountryFlag countryCode={selectedCurrency.code} size="sm" />
                 <span className="font-mono tracking-wide">{selectedCurrency.code}</span>
-                <span className="text-[10px] text-slate-400 font-sans">({selectedCurrency.symbol})</span>
+                <span className="text-[11px] text-slate-400 font-sans">({selectedCurrency.symbol})</span>
                 <ChevronDown
                   className={`w-3 h-3 text-[#D4AF37] transition-transform duration-200 ${
                     currencyDropdownOpen ? 'rotate-180' : ''
@@ -319,12 +319,12 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
               {/* Currency Dropdown Menu */}
               {currencyDropdownOpen && (
                 <div className="absolute right-0 top-full mt-2 w-72 rounded-xl bg-[#05161D] border border-[#C0AB6F]/60 shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl py-1 z-[80] animate-in fade-in zoom-in-95 duration-150">
-                  <div className="px-3 py-2 border-b border-[#C0AB6F]/20 flex items-center justify-between text-[10px] uppercase font-bold text-slate-400">
+                  <div className="px-3 py-2 border-b border-[#C0AB6F]/20 flex items-center justify-between text-[11px] uppercase font-bold text-slate-400">
                     <div className="flex items-center gap-1.5 text-[#E7CF8A]">
                       <Coins className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Currency Transfer</span>
                     </div>
-                    <span className="text-[9px] font-mono text-emerald-400 flex items-center gap-1">
+                    <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Live ERP Sync
                     </span>
@@ -354,13 +354,13 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
                                 <span>{curr.code}</span>
                                 <span className="text-[#E7CF8A] font-bold">({curr.symbol})</span>
                                 {curr.isPegged && (
-                                  <span className="text-[9px] px-1.5 py-0.2 rounded-xs bg-[#D4AF37]/20 text-[#E7CF8A] border border-[#D4AF37]/30 font-mono">
+                                  <span className="text-[10px] px-1.5 py-0.2 rounded-xs bg-[#D4AF37]/20 text-[#E7CF8A] border border-[#D4AF37]/30 font-mono">
                                     Pegged
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[10px] text-slate-400 truncate">{curr.name}</div>
-                              <div className="text-[9px] text-[#C0AB6F] font-mono">
+                              <div className="text-[11px] text-slate-400 truncate">{curr.name}</div>
+                              <div className="text-[10px] text-[#C0AB6F] font-mono">
                                 {curr.code === 'QAR' ? 'Base Sovereign Currency (1.00)' : `1 ${curr.code} = ${curr.rateToQAR} QAR`}
                               </div>
                             </div>
@@ -371,7 +371,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
                     })}
                   </div>
 
-                  <div className="px-3 py-1.5 bg-[#09232C]/80 border-t border-[#C0AB6F]/20 text-[9px] text-slate-400 flex items-center justify-between">
+                  <div className="px-3 py-1.5 bg-[#09232C]/80 border-t border-[#C0AB6F]/20 text-[10px] text-slate-400 flex items-center justify-between">
                     <span>Synchronized with Central Multi-Currency Vault</span>
                   </div>
                 </div>
@@ -483,7 +483,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               onClick={() => onOpenDrawer()}
-              className="px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C0AB6F] to-[#A79257] hover:brightness-110 text-[#05161D] font-black text-[11px] sm:text-xs shadow-md shadow-[#D4AF37]/30 active:scale-95 transition cursor-pointer flex items-center gap-1 sm:gap-1.5 shrink-0"
+              className="px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C0AB6F] to-[#A79257] hover:brightness-110 text-[#05161D] font-black text-[12px] sm:text-xs shadow-md shadow-[#D4AF37]/30 active:scale-95 transition cursor-pointer flex items-center gap-1 sm:gap-1.5 shrink-0"
             >
               <CalendarIcon className="w-3.5 h-3.5 text-[#05161D]" />
               <span className="hidden xs:inline sm:inline">{t.bookByCalendar}</span>
@@ -508,12 +508,12 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
         <div className="xl:hidden bg-[#05161D] border-b border-[#C0AB6F]/30 px-4 sm:px-6 py-4 space-y-3 shadow-2xl animate-in slide-in-from-top-4 duration-200 max-h-[82vh] overflow-y-auto">
           {/* Mobile Language Selector Grid */}
           <div className="bg-[#0D3A48]/50 rounded-xl p-3 border border-[#C0AB6F]/30 space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-bold text-[#E7CF8A]">
+            <div className="flex items-center justify-between text-[12px] font-bold text-[#E7CF8A]">
               <span className="flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>Traveler Language</span>
               </span>
-              <span className="font-mono text-[10px] text-slate-300">{currentLangOption.nativeName}</span>
+              <span className="font-mono text-[11px] text-slate-300">{currentLangOption.nativeName}</span>
             </div>
             <div className="grid grid-cols-3 gap-1.5">
               {WEBSITE_LANGUAGES.map((lang) => {
@@ -541,12 +541,12 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
 
           {/* Mobile Currency Transfer Selector Grid */}
           <div className="bg-[#0D3A48]/50 rounded-xl p-3 border border-[#C0AB6F]/30 space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-bold text-[#E7CF8A]">
+            <div className="flex items-center justify-between text-[12px] font-bold text-[#E7CF8A]">
               <span className="flex items-center gap-1.5">
                 <Coins className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>Currency Transfer</span>
               </span>
-              <span className="text-[9px] font-mono text-emerald-400 flex items-center gap-1">
+              <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Live ERP Synced
               </span>
@@ -571,14 +571,14 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
                       <CountryFlag countryCode={curr.code} size="sm" />
                       <span className="font-mono">{curr.code}</span>
                     </div>
-                    <span className={`text-[11px] font-bold ${isSelected ? 'text-[#05161D]' : 'text-[#E7CF8A]'}`}>
+                    <span className={`text-[12px] font-bold ${isSelected ? 'text-[#05161D]' : 'text-[#E7CF8A]'}`}>
                       {curr.symbol}
                     </span>
                   </button>
                 );
               })}
             </div>
-            <div className="text-[10px] text-slate-400 flex justify-between items-center pt-1 border-t border-white/5">
+            <div className="text-[11px] text-slate-400 flex justify-between items-center pt-1 border-t border-white/5">
               <span>Active: <span className="text-[#D4AF37] font-semibold">{selectedCurrency.name}</span></span>
               <span className="font-mono text-[#C0AB6F]">{selectedCurrency.code === 'QAR' ? 'Base QAR (1.00)' : `1 ${selectedCurrency.code} = ${selectedCurrency.rateToQAR} QAR`}</span>
             </div>
@@ -593,7 +593,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({
             <button
               type="button"
               onClick={toggleTheme}
-              className="px-2.5 py-1 rounded-lg border border-[#C0AB6F]/40 bg-[#05161D] text-[#E7CF8A] hover:text-[#D4AF37] font-bold text-[11px]"
+              className="px-2.5 py-1 rounded-lg border border-[#C0AB6F]/40 bg-[#05161D] text-[#E7CF8A] hover:text-[#D4AF37] font-bold text-[12px]"
             >
               Switch Theme
             </button>

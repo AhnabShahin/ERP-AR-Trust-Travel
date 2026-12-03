@@ -189,7 +189,7 @@ export const SettingsView: React.FC = () => {
             onChange={(e) => setWhatsappTemplate(e.target.value)}
             className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white font-mono leading-relaxed"
           />
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[12px] text-slate-400">
             Available variables: {'{passenger_name}'}, {'{flight}'}, {'{pnr}'}, {'{driver_name}'}, {'{pickup_bay}'}
           </p>
         </div>

@@ -351,51 +351,51 @@ export const VendorsView: React.FC = () => {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'الفنادق الشريكة' : 'Partner Hotels'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'الفنادق الشريكة' : 'Partner Hotels'}</span>
             <Building2 className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">{totalVendorsCount}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
             <span className="text-emerald-500 font-bold">100%</span> Qatar 5-Star Luxury
           </div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'كاونترات اللوبي' : 'Lobby Agent Desks'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'كاونترات اللوبي' : 'Lobby Agent Desks'}</span>
             <Store className="w-4 h-4 text-blue-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">{totalStationedDesks}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Stationed inside hotels</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Stationed inside hotels</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'حجوزات الفنادق' : 'Hotel Bookings'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'حجوزات الفنادق' : 'Hotel Bookings'}</span>
             <BedDouble className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">{totalHotelBookingsCount}</div>
-          <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Active reservations</div>
+          <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Active reservations</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'إجمالي إيراد الفنادق' : 'Hotel Revenue'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'إجمالي إيراد الفنادق' : 'Hotel Revenue'}</span>
             <DollarSign className="w-4 h-4 text-purple-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
             {convertAmount(totalHotelRevenueQAR).formatted}
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Direct hotel room sales</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Direct hotel room sales</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'متوسط العمولة' : 'Avg. Commission'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'متوسط العمولة' : 'Avg. Commission'}</span>
             <Award className="w-4 h-4 text-rose-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">{avgCommissionRate}%</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Guaranteed agency take</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Guaranteed agency take</div>
         </div>
       </div>
 
@@ -495,7 +495,7 @@ export const VendorsView: React.FC = () => {
                             <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                           ))}
                         </span>
-                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                           {vendor.starRating}-Star Luxury
                         </span>
                       </div>
@@ -510,7 +510,7 @@ export const VendorsView: React.FC = () => {
                     </div>
 
                     <span
-                      className={`text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 border ${
+                      className={`text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 border ${
                         vendor.contractStatus === 'Exclusive Partner'
                           ? 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:border-purple-800'
                           : vendor.contractStatus === 'Active Partner'
@@ -537,7 +537,7 @@ export const VendorsView: React.FC = () => {
                         <Store className="w-3.5 h-3.5 text-blue-500" />
                         <span>Stationed Agent Desks POS ({vendor.desks?.length || 0})</span>
                       </div>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
                         IN-HOTEL
                       </span>
                     </div>
@@ -547,22 +547,22 @@ export const VendorsView: React.FC = () => {
                         {vendor.desks.map((d) => (
                           <div
                             key={d.deskCode}
-                            className="flex items-center justify-between text-[11px] bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-100 dark:border-slate-700/50"
+                            className="flex items-center justify-between text-[12px] bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-100 dark:border-slate-700/50"
                           >
                             <span className="font-mono font-bold text-slate-900 dark:text-slate-100">{d.deskCode}</span>
                             <span className="text-slate-500 truncate max-w-[140px]">{d.deskName}</span>
-                            <span className="text-emerald-500 font-semibold text-[10px]">Active</span>
+                            <span className="text-emerald-500 font-semibold text-[11px]">Active</span>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-[11px] text-slate-400">No agent desks stationed yet.</p>
+                      <p className="text-[12px] text-slate-400">No agent desks stationed yet.</p>
                     )}
                   </div>
 
                   {/* Room Inventory & Pricing Preview */}
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 text-[11px] font-semibold">
+                    <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 text-[12px] font-semibold">
                       <span>Room Categories ({vendor.roomOptions?.length || 0})</span>
                       <span className="text-amber-600 dark:text-amber-400 font-bold">Commission: {vendor.commissionRate}%</span>
                     </div>
@@ -571,13 +571,13 @@ export const VendorsView: React.FC = () => {
                       {vendor.roomOptions?.slice(0, 2).map((room, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between p-2 rounded-lg bg-slate-50/70 dark:bg-slate-800/40 text-[11px]"
+                          className="flex items-center justify-between p-2 rounded-lg bg-slate-50/70 dark:bg-slate-800/40 text-[12px]"
                         >
                           <span className="text-slate-800 dark:text-slate-200 font-medium truncate max-w-[160px]">
                             {room.roomType}
                           </span>
                           <span className="font-mono font-extrabold text-slate-900 dark:text-white">
-                            {convertAmount(room.ratePerNightQAR).formatted} <span className="text-[9px] font-normal text-slate-400">/nt</span>
+                            {convertAmount(room.ratePerNightQAR).formatted} <span className="text-[10px] font-normal text-slate-400">/nt</span>
                           </span>
                         </div>
                       ))}
@@ -590,13 +590,13 @@ export const VendorsView: React.FC = () => {
                       {vendor.amenities.slice(0, 3).map((a, i) => (
                         <span
                           key={i}
-                          className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                          className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
                         >
                           {a}
                         </span>
                       ))}
                       {vendor.amenities.length > 3 && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded text-slate-400 font-mono">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded text-slate-400 font-mono">
                           +{vendor.amenities.length - 3} more
                         </span>
                       )}
@@ -604,15 +604,15 @@ export const VendorsView: React.FC = () => {
                   )}
 
                   {/* Metrics Row */}
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-[12px]">
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Total Bookings</span>
+                      <span className="text-slate-400 block text-[11px]">Total Bookings</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200">
                         {bookingsForThisVendor.length > 0 ? bookingsForThisVendor.length : vendor.totalBookings || 0} res
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Gross Sales</span>
+                      <span className="text-slate-400 block text-[11px]">Gross Sales</span>
                       <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">
                         {convertAmount(liveRevenue > 0 ? liveRevenue : vendor.totalRevenueQAR || 0).formatted}
                       </span>
@@ -673,7 +673,7 @@ export const VendorsView: React.FC = () => {
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left rtl:text-right">
-              <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase text-[12px] font-bold border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="py-3 px-4">Hotel Property</th>
                   <th className="py-3 px-4">Location Zone</th>
@@ -693,7 +693,7 @@ export const VendorsView: React.FC = () => {
                   >
                     <td className="py-3.5 px-4">
                       <div className="font-extrabold text-slate-900 dark:text-white">{vendor.name}</div>
-                      <div className="text-[10px] text-amber-500 font-semibold flex items-center gap-1">
+                      <div className="text-[11px] text-amber-500 font-semibold flex items-center gap-1">
                         <Star className="w-3 h-3 fill-amber-400" /> {vendor.starRating}-Star Luxury
                       </div>
                     </td>
@@ -708,7 +708,7 @@ export const VendorsView: React.FC = () => {
                         {vendor.desks?.map((d) => (
                           <span
                             key={d.deskCode}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                            className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
                           >
                             {d.deskCode}
                           </span>
@@ -723,11 +723,11 @@ export const VendorsView: React.FC = () => {
                     </td>
                     <td className="py-3.5 px-4">
                       <div className="text-slate-800 dark:text-slate-200 font-medium">{vendor.contactPerson}</div>
-                      <div className="text-[10px] text-slate-400 font-mono">{vendor.contactPhone}</div>
+                      <div className="text-[11px] text-slate-400 font-mono">{vendor.contactPhone}</div>
                     </td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                        className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
                           vendor.contractStatus === 'Exclusive Partner'
                             ? 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/40 dark:text-purple-300'
                             : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300'
@@ -932,7 +932,7 @@ export const VendorsView: React.FC = () => {
                   <Sparkles className="w-4 h-4 text-amber-500" />
                   <span>Automatic Agent Desk Provisioning</span>
                 </div>
-                <p className="text-[11px] text-amber-700 dark:text-amber-400">
+                <p className="text-[12px] text-amber-700 dark:text-amber-400">
                   Saving this hotel vendor will automatically create an in-hotel Agent Desk POS station in the main lobby and populate initial room rates in QAR.
                 </p>
               </div>
@@ -969,7 +969,7 @@ export const VendorsView: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">{inspectingVendor.name}</h3>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
                       {inspectingVendor.starRating}-Star
                     </span>
                   </div>
@@ -988,27 +988,27 @@ export const VendorsView: React.FC = () => {
               {/* Hotel Overview Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Contract Commission</span>
+                  <span className="text-slate-400 block text-[11px] uppercase font-bold">Contract Commission</span>
                   <span className="text-xl font-black text-amber-600 dark:text-amber-400 font-mono">
                     {inspectingVendor.commissionRate}%
                   </span>
-                  <span className="text-[10px] text-slate-500 block mt-0.5">Applied on all room bookings</span>
+                  <span className="text-[11px] text-slate-500 block mt-0.5">Applied on all room bookings</span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Partner Status</span>
+                  <span className="text-slate-400 block text-[11px] uppercase font-bold">Partner Status</span>
                   <span className="text-sm font-extrabold text-slate-900 dark:text-white block mt-1">
                     {inspectingVendor.contractStatus}
                   </span>
-                  <span className="text-[10px] text-emerald-500 font-semibold block mt-0.5">Active Agreement</span>
+                  <span className="text-[11px] text-emerald-500 font-semibold block mt-0.5">Active Agreement</span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Concierge Contact</span>
+                  <span className="text-slate-400 block text-[11px] uppercase font-bold">Concierge Contact</span>
                   <span className="text-xs font-bold text-slate-900 dark:text-white block truncate mt-1">
                     {inspectingVendor.contactPerson}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono block mt-0.5">{inspectingVendor.contactPhone}</span>
+                  <span className="text-[11px] text-slate-400 font-mono block mt-0.5">{inspectingVendor.contactPhone}</span>
                 </div>
               </div>
 
@@ -1039,16 +1039,16 @@ export const VendorsView: React.FC = () => {
                         <span className="font-mono font-black text-blue-700 dark:text-blue-300 text-xs">
                           {desk.deskCode}
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
                           {desk.status}
                         </span>
                       </div>
                       <div className="font-bold text-slate-900 dark:text-white">{desk.deskName}</div>
-                      <div className="text-slate-500 dark:text-slate-400 text-[11px] flex items-center gap-1">
+                      <div className="text-slate-500 dark:text-slate-400 text-[12px] flex items-center gap-1">
                         <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                         <span>{desk.locationInHotel}</span>
                       </div>
-                      <div className="flex items-center justify-between text-[11px] pt-1 border-t border-blue-100 dark:border-blue-900/40">
+                      <div className="flex items-center justify-between text-[12px] pt-1 border-t border-blue-100 dark:border-blue-900/40">
                         <span className="text-slate-500">Staff: {desk.assignedStaff}</span>
                         <span className="font-mono text-slate-600 dark:text-slate-400">{desk.phone}</span>
                       </div>
@@ -1082,19 +1082,19 @@ export const VendorsView: React.FC = () => {
                     >
                       <div className="space-y-1">
                         <div className="font-extrabold text-slate-900 dark:text-white text-xs">{room.roomType}</div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">{room.description}</p>
-                        <span className="text-[10px] text-slate-400 font-medium">Max Occupancy: {room.maxPax} Guests</span>
+                        <p className="text-[12px] text-slate-500 dark:text-slate-400">{room.description}</p>
+                        <span className="text-[11px] text-slate-400 font-medium">Max Occupancy: {room.maxPax} Guests</span>
                       </div>
                       <div className="text-right shrink-0">
                         <div className="font-mono font-black text-sm text-slate-900 dark:text-white">
-                          {convertAmount(room.ratePerNightQAR).formatted} <span className="text-[10px] font-normal text-slate-400">/night</span>
+                          {convertAmount(room.ratePerNightQAR).formatted} <span className="text-[11px] font-normal text-slate-400">/night</span>
                         </div>
                         <button
                           onClick={() => {
                             setInspectingVendor(null);
                             setActiveTab('hotel-bookings');
                           }}
-                          className="mt-1 px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[10px]"
+                          className="mt-1 px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]"
                         >
                           Book Category
                         </button>
@@ -1112,7 +1112,7 @@ export const VendorsView: React.FC = () => {
                     {inspectingVendor.amenities.map((a, i) => (
                       <span
                         key={i}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-medium"
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[12px] font-medium"
                       >
                         ✓ {a}
                       </span>

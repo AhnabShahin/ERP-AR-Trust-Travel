@@ -238,7 +238,7 @@ export const EODShiftView: React.FC = () => {
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                 {language === 'ar' ? 'مطابقة الورديات وإغلاق اليوم المالي (EOD)' : 'Daily Shift Reconciliation & Vault Drops (EOD)'}
               </h2>
-              <span className="flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+              <span className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Live Synced with Agent Desk POS</span>
               </span>
@@ -298,7 +298,7 @@ export const EODShiftView: React.FC = () => {
               {convertAmount(totalNetworkCashDrawer).formatted}
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 font-mono flex items-center justify-between">
+          <div className="mt-1 text-[12px] text-slate-400 font-mono flex items-center justify-between">
             <span>Physical currency across desks</span>
             <span className="text-emerald-600 font-bold">100% Synced</span>
           </div>
@@ -315,7 +315,7 @@ export const EODShiftView: React.FC = () => {
               {convertAmount(totalNetworkPosCard).formatted}
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 font-mono">
+          <div className="mt-1 text-[12px] text-slate-400 font-mono">
             QNB NAPS, Visa, Mastercard settled
           </div>
         </div>
@@ -332,7 +332,7 @@ export const EODShiftView: React.FC = () => {
             </span>
             <span className="text-xs text-slate-400">tours & room vouchers</span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 font-mono">
+          <div className="mt-1 text-[12px] text-slate-400 font-mono">
             Across {desksWithSyncedPOS.length} active agent desks
           </div>
         </div>
@@ -351,7 +351,7 @@ export const EODShiftView: React.FC = () => {
               ({Math.round((totalAuditedDesksCount / desksWithSyncedPOS.length) * 100)}%)
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400 font-mono">
+          <div className="mt-1 text-[12px] text-slate-400 font-mono">
             {desksWithSyncedPOS.length - totalAuditedDesksCount} desks awaiting EOD close
           </div>
         </div>
@@ -432,7 +432,7 @@ export const EODShiftView: React.FC = () => {
                       {desk.deskCode}
                     </span>
                     <span
-                      className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md ${
+                      className={`text-[10px] font-bold px-1.5 py-0.2 rounded-md ${
                         isHotel
                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                           : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
@@ -443,7 +443,7 @@ export const EODShiftView: React.FC = () => {
                   </div>
 
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                       desk.shiftStatus === 'Audited & Closed'
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                         : desk.shiftStatus === 'Pending Audit'
@@ -458,11 +458,11 @@ export const EODShiftView: React.FC = () => {
                 <h3 className="mt-2 font-extrabold text-xs text-slate-900 dark:text-white leading-tight">
                   {desk.deskName}
                 </h3>
-                <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
+                <p className="text-[12px] text-slate-500 mt-0.5 line-clamp-1">
                   {desk.airportName} · {desk.terminal}
                 </p>
 
-                <div className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+                <div className="mt-2 flex items-center gap-1.5 text-[12px] text-slate-600 dark:text-slate-300">
                   <User className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                   <span className="font-semibold">{desk.assignedEmployeeName || 'Unassigned'}</span>
                 </div>
@@ -483,7 +483,7 @@ export const EODShiftView: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-100/60 dark:border-slate-800/60">
+                <div className="flex items-center justify-between text-[12px] text-slate-400 pt-1 border-t border-slate-100/60 dark:border-slate-800/60">
                   <span>Settled Bookings:</span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
                     {desk.totalTxCount} TXs
@@ -506,7 +506,7 @@ export const EODShiftView: React.FC = () => {
                 <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
                   {selectedDesk.deskCode} · {selectedDesk.deskName}
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-bold">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-bold">
                   {selectedDesk.deskType === 'Hotel Vendor Desk' ? 'Qatar Hotel Partner Desk' : 'Airport Concourse Counter'}
                 </span>
               </div>
@@ -542,7 +542,7 @@ export const EODShiftView: React.FC = () => {
                 <Banknote className="w-4 h-4 text-emerald-500" />
                 <span>Physical Cash Drawer Multi-Currency Float (Desk POS Synced)</span>
               </h4>
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-[12px] font-mono text-slate-400">
                 Opening Float: {selectedDesk.openingFloatQAR.toLocaleString()} QAR + Net Today: {selectedDesk.totalCashSalesToday.toLocaleString()} QAR
               </span>
             </div>
@@ -554,7 +554,7 @@ export const EODShiftView: React.FC = () => {
                 <div className="mt-1 font-mono font-black text-lg text-slate-900 dark:text-white">
                   {selectedDesk.qarCash.toLocaleString()} QAR
                 </div>
-                <div className="text-[10px] text-slate-400 font-mono mt-1">
+                <div className="text-[11px] text-slate-400 font-mono mt-1">
                   500s: {Math.floor(selectedDesk.qarCash / 1000)} notes · 100s: {Math.floor((selectedDesk.qarCash % 1000) / 100)} notes
                 </div>
               </div>
@@ -565,7 +565,7 @@ export const EODShiftView: React.FC = () => {
                 <div className="mt-1 font-mono font-black text-lg text-slate-900 dark:text-white">
                   ${selectedDesk.usdCash.toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-400 font-mono mt-1">
+                <div className="text-[11px] text-slate-400 font-mono mt-1">
                   Pegged at 1 USD = 3.64 QAR
                 </div>
               </div>
@@ -576,7 +576,7 @@ export const EODShiftView: React.FC = () => {
                 <div className="mt-1 font-mono font-black text-lg text-slate-900 dark:text-white">
                   €{selectedDesk.eurCash.toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-400 font-mono mt-1">
+                <div className="text-[11px] text-slate-400 font-mono mt-1">
                   Active rate: 1 EUR = 3.96 QAR
                 </div>
               </div>
@@ -587,7 +587,7 @@ export const EODShiftView: React.FC = () => {
                 <div className="mt-1 font-mono font-black text-lg text-slate-900 dark:text-white">
                   £{selectedDesk.gbpCash.toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-400 font-mono mt-1">
+                <div className="text-[11px] text-slate-400 font-mono mt-1">
                   Active rate: 1 GBP = 4.74 QAR
                 </div>
               </div>
@@ -600,7 +600,7 @@ export const EODShiftView: React.FC = () => {
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700 space-y-3">
               <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
                 <span>Electronic POS & Card Settlement Slips</span>
-                <span className="font-mono text-emerald-600 dark:text-emerald-400 text-[11px]">Batch #NAPS-884-01</span>
+                <span className="font-mono text-emerald-600 dark:text-emerald-400 text-[12px]">Batch #NAPS-884-01</span>
               </h4>
 
               <div className="space-y-2 text-xs font-mono">
@@ -631,7 +631,7 @@ export const EODShiftView: React.FC = () => {
               <div>
                 <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
                   <span>Daily Shift Revenue Target</span>
-                  <span className="font-mono text-indigo-600 dark:text-indigo-400 text-[11px]">
+                  <span className="font-mono text-indigo-600 dark:text-indigo-400 text-[12px]">
                     Goal: {convertAmount(selectedDesk.dailyTargetQAR || 15000).formatted}
                   </span>
                 </h4>
@@ -661,7 +661,7 @@ export const EODShiftView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-3 text-[11px] text-slate-400 font-mono flex items-center justify-between">
+              <div className="mt-3 text-[12px] text-slate-400 font-mono flex items-center justify-between">
                 <span>Duty Agent: {selectedDesk.assignedEmployeeName}</span>
                 <span className="text-emerald-600 font-bold">Commission Target Tracked</span>
               </div>
@@ -672,7 +672,7 @@ export const EODShiftView: React.FC = () => {
           <div className="space-y-2.5">
             <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
               <span>Today's Transactions Processed at this Desk ({selectedDesk.totalTxCount})</span>
-              <span className="text-[11px] font-mono text-slate-400">Live booking log</span>
+              <span className="text-[12px] font-mono text-slate-400">Live booking log</span>
             </h4>
 
             {selectedDesk.totalTxCount === 0 ? (
@@ -682,7 +682,7 @@ export const EODShiftView: React.FC = () => {
             ) : (
               <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 text-[11px]">
+                  <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 text-[12px]">
                     <tr>
                       <th className="p-3">Reference / PNR</th>
                       <th className="p-3">Guest / Passenger</th>
@@ -701,7 +701,7 @@ export const EODShiftView: React.FC = () => {
                         <td className="p-3 text-slate-500">{b.packageName}</td>
                         <td className="p-3">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                               b.paymentMethod === 'Cash'
                                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                                 : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
@@ -714,7 +714,7 @@ export const EODShiftView: React.FC = () => {
                           {b.totalQAR.toLocaleString()}
                         </td>
                         <td className="p-3 text-center">
-                          <span className="text-[10px] text-emerald-600 font-bold">Checked-in</span>
+                          <span className="text-[11px] text-emerald-600 font-bold">Checked-in</span>
                         </td>
                       </tr>
                     ))}
@@ -727,7 +727,7 @@ export const EODShiftView: React.FC = () => {
                         <td className="p-3 text-slate-500">{hb.hotelName} ({hb.roomType})</td>
                         <td className="p-3">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                               hb.paymentMethod === 'Cash'
                                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                                 : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
@@ -740,7 +740,7 @@ export const EODShiftView: React.FC = () => {
                           {hb.totalQAR.toLocaleString()}
                         </td>
                         <td className="p-3 text-center">
-                          <span className="text-[10px] text-amber-600 font-bold">{hb.bookingStatus}</span>
+                          <span className="text-[11px] text-amber-600 font-bold">{hb.bookingStatus}</span>
                         </td>
                       </tr>
                     ))}
@@ -758,7 +758,7 @@ export const EODShiftView: React.FC = () => {
                 <span className="text-emerald-950 dark:text-emerald-100 font-bold block">
                   Zero Drawer Discrepancy · Physically Reconciled with System Expected Cash
                 </span>
-                <span className="text-[11px] text-emerald-800 dark:text-emerald-300 font-mono">
+                <span className="text-[12px] text-emerald-800 dark:text-emerald-300 font-mono">
                   Daily counted cash matches ledger. Ready for vault deposit into Qatar National Bank (QNB).
                 </span>
               </div>
@@ -776,7 +776,7 @@ export const EODShiftView: React.FC = () => {
           <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
             <div className="text-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-black text-base text-slate-900 dark:text-white">AR TRUST TRAVEL & TOURS</h3>
-              <p className="text-[11px] text-slate-500 font-mono">Doha, State of Qatar · Ministry of Tourism Lic. #4892</p>
+              <p className="text-[12px] text-slate-500 font-mono">Doha, State of Qatar · Ministry of Tourism Lic. #4892</p>
               <div className="mt-2 inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-mono text-xs font-bold text-slate-800 dark:text-slate-200">
                 {printingReport.type}: Interim Shift Audit
               </div>

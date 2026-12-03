@@ -1528,7 +1528,7 @@ export const ROLE_CONFIGS: Record<import('../types').UserRole, import('../types'
     scopeSummary: 'Full access to financial reports, salary configurations, commission rates, exchange rate settings, tour services creation, and system logs.',
     scopeSummaryAr: 'وصول شامل للتقارير المالية، وهيكل الرواتب، ونسب العمولات، وأسعار الصرف، وإنشاء وتعديل باقات الخدمات السياحية، وسجلات النظام الكاملة.',
     defaultTab: 'dashboard',
-    allowedTabs: ['dashboard', 'my-account', 'bookings', 'hotel-bookings', 'vendors', 'guests', 'services', 'pos', 'employees', 'dispatch', 'eod', 'payroll', 'expenses', 'ledger', 'audit-logs', 'settings', 'website-content', 'reviews', 'leads', 'messages'],
+    allowedTabs: ['dashboard', 'my-account', 'bookings', 'tour-bookings', 'transfer-bookings', 'hotel-bookings', 'vendors', 'guests', 'services', 'pos', 'employees', 'dispatch', 'eod', 'payroll', 'expenses', 'ledger', 'audit-logs', 'settings', 'website-content', 'reviews', 'leads', 'messages'],
     permissions: {
       canViewAllFinancials: true,
       canEditExchangeRates: true,
@@ -1557,7 +1557,7 @@ export const ROLE_CONFIGS: Record<import('../types').UserRole, import('../types'
     scopeSummaryAr:
       'صلاحية إدارية كاملة لجميع العمليات مثل المدير العام، باستثناء أن هذا الحساب يمكن تعطيله أو حذفه من قبل المدير العام أو مدير آخر.',
     defaultTab: 'dashboard',
-    allowedTabs: ['dashboard', 'my-account', 'bookings', 'hotel-bookings', 'vendors', 'guests', 'services', 'pos', 'employees', 'dispatch', 'eod', 'payroll', 'expenses', 'ledger', 'audit-logs', 'settings', 'website-content', 'reviews', 'leads', 'messages'],
+    allowedTabs: ['dashboard', 'my-account', 'bookings', 'tour-bookings', 'transfer-bookings', 'hotel-bookings', 'vendors', 'guests', 'services', 'pos', 'employees', 'dispatch', 'eod', 'payroll', 'expenses', 'ledger', 'audit-logs', 'settings', 'website-content', 'reviews', 'leads', 'messages'],
     permissions: {
       canViewAllFinancials: true,
       canEditExchangeRates: true,
@@ -1584,7 +1584,7 @@ export const ROLE_CONFIGS: Record<import('../types').UserRole, import('../types'
     scopeSummary: 'Manages booking approvals, driver/guide assignments, vehicle allocation, and daily shift reconciliations.',
     scopeSummaryAr: 'إدارة الموافقات على الحجوزات، وتعيين السائقين والمرشدين، وتخصيص الأسطول، ومطابقة الورديات اليومية.',
     defaultTab: 'dashboard',
-    allowedTabs: ['dashboard', 'my-account', 'bookings', 'hotel-bookings', 'vendors', 'guests', 'services', 'employees', 'dispatch', 'eod', 'pos', 'expenses'],
+    allowedTabs: ['dashboard', 'my-account', 'bookings', 'tour-bookings', 'transfer-bookings', 'hotel-bookings', 'vendors', 'guests', 'services', 'employees', 'dispatch', 'eod', 'pos', 'expenses'],
     permissions: {
       canViewAllFinancials: false,
       canEditExchangeRates: false,
@@ -1611,7 +1611,7 @@ export const ROLE_CONFIGS: Record<import('../types').UserRole, import('../types'
     scopeSummary: 'Enters walk-in transit passenger bookings, hotel room reservations, collects payments, and issues vouchers.',
     scopeSummaryAr: 'إدخال حجوزات ركاب الترانزيت وحجوزات الفنادق، وتحصيل المدفوعات، وإصدار القسائم، وعرض عمولاته وجرد الصندوق.',
     defaultTab: 'dashboard',
-    allowedTabs: ['dashboard', 'pos', 'my-account', 'hotel-bookings', 'vendors', 'bookings', 'guests', 'services', 'eod', 'payroll'],
+    allowedTabs: ['dashboard', 'pos', 'my-account', 'hotel-bookings', 'vendors', 'bookings', 'tour-bookings', 'transfer-bookings', 'guests', 'services', 'eod', 'payroll'],
     permissions: {
       canViewAllFinancials: false,
       canEditExchangeRates: false,

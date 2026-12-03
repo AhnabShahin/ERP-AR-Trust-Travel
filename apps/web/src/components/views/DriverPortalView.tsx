@@ -56,7 +56,7 @@ export const DriverPortalView: React.FC = () => {
             </div>
           </div>
           <div className="text-right font-mono">
-            <span className="text-[10px] text-slate-400 block uppercase">Daily Commission</span>
+            <span className="text-[11px] text-slate-400 block uppercase">Daily Commission</span>
             <span className="text-lg font-extrabold text-emerald-400">{convertAmount(380).formatted}</span>
           </div>
         </div>
@@ -64,15 +64,15 @@ export const DriverPortalView: React.FC = () => {
         {/* Daily Stats Grid */}
         <div className="mt-4 pt-3 border-t border-slate-800 grid grid-cols-3 gap-2 text-center text-xs font-mono">
           <div className="p-2 rounded-xl bg-slate-800/50">
-            <span className="text-[10px] text-slate-400 block">Trips Today</span>
+            <span className="text-[11px] text-slate-400 block">Trips Today</span>
             <span className="text-sm font-bold text-white">4 Trips</span>
           </div>
           <div className="p-2 rounded-xl bg-slate-800/50">
-            <span className="text-[10px] text-slate-400 block">Guests Escorted</span>
+            <span className="text-[11px] text-slate-400 block">Guests Escorted</span>
             <span className="text-sm font-bold text-blue-400">11 PAX</span>
           </div>
           <div className="p-2 rounded-xl bg-slate-800/50">
-            <span className="text-[10px] text-slate-400 block">Driver Rating</span>
+            <span className="text-[11px] text-slate-400 block">Driver Rating</span>
             <span className="text-sm font-bold text-amber-400">★ 4.95</span>
           </div>
         </div>
@@ -87,7 +87,7 @@ export const DriverPortalView: React.FC = () => {
                 <Navigation className="w-4 h-4 animate-spin-slow" />
               </span>
               <div>
-                <span className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400 tracking-wider">
+                <span className="text-[11px] uppercase font-bold text-blue-600 dark:text-blue-400 tracking-wider">
                   CURRENT ACTIVE MISSION
                 </span>
                 <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
@@ -104,22 +104,22 @@ export const DriverPortalView: React.FC = () => {
           {/* Guest & Flight Details */}
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">LEAD PASSENGER</span>
+              <span className="text-[11px] uppercase font-bold text-slate-400 block">LEAD PASSENGER</span>
               <div className="font-bold text-slate-900 dark:text-white text-xs mt-0.5">
                 {activeTrip.passengerName}
               </div>
-              <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+              <div className="text-[12px] text-slate-500 font-mono mt-0.5">
                 {activeTrip.paxCount} Travelers · {activeTrip.nationality}
               </div>
             </div>
 
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">FLIGHT & MEETING POINT</span>
+              <span className="text-[11px] uppercase font-bold text-slate-400 block">FLIGHT & MEETING POINT</span>
               <div className="font-bold text-blue-600 dark:text-blue-400 font-mono text-xs mt-0.5 flex items-center gap-1">
                 <Plane className="w-3.5 h-3.5 -rotate-45" />
                 <span>{activeTrip.flightNumber}</span>
               </div>
-              <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+              <div className="text-[12px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
                 {activeTrip.pickupBay} (Counter 4 Escort)
               </div>
             </div>
@@ -146,11 +146,11 @@ export const DriverPortalView: React.FC = () => {
 
           {/* Mission Progress Tracker */}
           <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">
+            <span className="text-[11px] uppercase font-bold text-slate-400 block">
               MISSION EXECUTION STATUS
             </span>
 
-            <div className="grid grid-cols-4 gap-1.5 text-[11px] font-semibold text-center font-mono">
+            <div className="grid grid-cols-4 gap-1.5 text-[12px] font-semibold text-center font-mono">
               <button
                 onClick={() => setActiveStep('bay')}
                 className={`py-2 px-1 rounded-xl transition ${
@@ -235,10 +235,10 @@ export const DriverPortalView: React.FC = () => {
                 <div className="font-semibold text-slate-900 dark:text-white">
                   {b.passengerName}
                 </div>
-                <div className="text-[11px] text-slate-500 font-mono">
+                <div className="text-[12px] text-slate-500 font-mono">
                   {b.packageName} · {b.paxCount} PAX
                 </div>
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">
+                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono">
                   Pick: {b.pickupBay} → Drop: Inland Sea Camp
                 </span>
               </div>
@@ -247,7 +247,7 @@ export const DriverPortalView: React.FC = () => {
                 <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   +QAR 120 Comm.
                 </span>
-                <div className="text-[10px] text-slate-400">Completed</div>
+                <div className="text-[11px] text-slate-400">Completed</div>
               </div>
             </div>
           ))}

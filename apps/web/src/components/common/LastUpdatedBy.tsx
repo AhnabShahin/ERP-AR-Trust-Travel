@@ -28,7 +28,7 @@ export const LastUpdatedBy: React.FC<{
   return (
     <span
       title={title}
-      className={`inline-flex items-center gap-1 text-[10px] font-medium text-slate-400 dark:text-slate-500 ${className}`}
+      className={`inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 dark:text-slate-500 ${className}`}
     >
       <UserCheck className="w-3 h-3" />
       <span>

@@ -109,14 +109,14 @@ export const DispatchOpsView: React.FC = () => {
                       <h3 className="font-bold text-xs text-slate-900 dark:text-white">
                         {driver.name}
                       </h3>
-                      <p className="text-[11px] text-slate-500 font-mono">
+                      <p className="text-[12px] text-slate-500 font-mono">
                         {driver.phone}
                       </p>
                     </div>
                   </div>
 
                   <span
-                    className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                    className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                       driver.status === 'At Airport Bay'
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                         : driver.status === 'Dispatched'
@@ -137,12 +137,12 @@ export const DispatchOpsView: React.FC = () => {
                       <Car className="w-3.5 h-3.5 text-slate-400" />
                       <span className="truncate">{driver.vehicle}</span>
                     </div>
-                    <span className="font-mono text-[10px] font-bold px-1.5 py-0.2 bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">
+                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.2 bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">
                       {driver.plateNumber}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-200/40 dark:border-slate-700/40">
+                  <div className="flex items-center justify-between text-[12px] text-slate-500 pt-1 border-t border-slate-200/40 dark:border-slate-700/40">
                     <div className="flex items-center gap-1">
                       <MapPin className="w-3 h-3 text-slate-400" />
                       <span className="truncate max-w-[150px]">{driver.location}</span>
@@ -155,8 +155,8 @@ export const DispatchOpsView: React.FC = () => {
 
                 {/* Current Active Mission */}
                 <div className="mt-2.5 text-xs text-slate-600 dark:text-slate-300">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Current Assignment:</span>
-                  <p className="mt-0.5 text-[11px] text-slate-700 dark:text-slate-300 leading-tight">
+                  <span className="text-[11px] uppercase font-bold text-slate-400 block">Current Assignment:</span>
+                  <p className="mt-0.5 text-[12px] text-slate-700 dark:text-slate-300 leading-tight">
                     {driver.currentMission}
                   </p>
                 </div>
@@ -167,7 +167,7 @@ export const DispatchOpsView: React.FC = () => {
                 <select
                   value={driver.status}
                   onChange={(e) => updateDriverStatus(driver.id, e.target.value as any)}
-                  className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-800 dark:text-slate-200"
+                  className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-[12px] text-slate-800 dark:text-slate-200"
                 >
                   <option value="At Airport Bay">At Airport Bay</option>
                   <option value="Dispatched">Dispatched</option>
@@ -178,7 +178,7 @@ export const DispatchOpsView: React.FC = () => {
 
                 <button
                   onClick={() => handleSendDispatchAlert(driver)}
-                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium flex items-center gap-1 transition ${
+                  className={`px-2.5 py-1 rounded-lg border text-[12px] font-medium flex items-center gap-1 transition ${
                     dispatchedId === driver.id
                       ? 'bg-emerald-600 text-white border-emerald-600'
                       : 'border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-600'

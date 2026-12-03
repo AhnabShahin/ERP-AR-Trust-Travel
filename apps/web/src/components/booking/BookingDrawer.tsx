@@ -79,12 +79,12 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
         </div>
 
         {/* Drawer Footer Notice */}
-        <div className="px-6 py-3 bg-[#05161D] border-t border-[#C0AB6F]/20 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+        <div className="px-6 py-3 bg-[#05161D] border-t border-[#C0AB6F]/20 flex items-center justify-between text-[12px] text-slate-400 shrink-0">
           <span className="flex items-center gap-1.5 text-[#E7CF8A]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Directly synchronized with Central Operations Dashboard</span>
           </span>
-          <span className="font-mono text-[10px]">Instant Confirmation</span>
+          <span className="font-mono text-[11px]">Instant Confirmation</span>
         </div>
       </div>
     </div>

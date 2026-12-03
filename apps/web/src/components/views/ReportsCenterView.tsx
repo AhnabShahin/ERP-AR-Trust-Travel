@@ -136,7 +136,7 @@ export function ReportsCenterView() {
         <CalendarRange className="w-4 h-4 text-slate-400" />
         {presets.map((p) => (
           <button key={p.id} onClick={() => setPreset(p.id)}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${preset === p.id ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'}`}>
+            className={`px-3 py-1.5 rounded-lg text-[12px] font-bold transition ${preset === p.id ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'}`}>
             {p.label}
           </button>
         ))}
@@ -167,7 +167,7 @@ export function ReportsCenterView() {
           <div className="flex items-center gap-1 overflow-x-auto p-1 rounded-xl bg-slate-100 dark:bg-slate-800 w-fit max-w-full">
             {tabs.map((t) => (
               <button key={t.id} onClick={() => setTab(t.id)}
-                className={`px-3 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition ${tab === t.id ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400'}`}>
+                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 whitespace-nowrap transition ${tab === t.id ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400'}`}>
                 {t.icon} {t.label}
               </button>
             ))}
@@ -237,7 +237,7 @@ function OverviewTab({ data }: { data: ReportOverview }) {
       <Card title="Profit & Loss (P&L)" icon={<TrendingUp className="w-4 h-4 text-emerald-500" />}>
         <div className="space-y-1.5 text-sm">
           <div className="flex items-center justify-between text-slate-700 dark:text-slate-200">
-            <span>Gross revenue <span className="text-[10px] text-slate-400">(invoices + bookings)</span></span>
+            <span>Gross revenue <span className="text-[11px] text-slate-400">(invoices + bookings)</span></span>
             <span className="font-bold tabular-nums">{money(k.grossRevenue)}</span>
           </div>
           <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
@@ -354,11 +354,11 @@ function Kpi({ label, value, sub, tone, icon }: { label: string; value: string; 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
       <div className="flex items-center justify-between">
-        <p className="text-[11px] uppercase tracking-wide text-slate-400 font-semibold">{label}</p>
+        <p className="text-[12px] uppercase tracking-wide text-slate-400 font-semibold">{label}</p>
         <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${tones}`}>{icon}</span>
       </div>
       <p className="text-lg font-black text-slate-900 dark:text-white mt-2 tabular-nums">{value}</p>
-      {sub && <p className="text-[10px] text-slate-400 mt-0.5">{sub}</p>}
+      {sub && <p className="text-[11px] text-slate-400 mt-0.5">{sub}</p>}
     </div>
   );
 }
@@ -378,7 +378,7 @@ function SimpleTable({ head, rows }: { head: string[]; rows: (string | number)[]
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
         <thead>
-          <tr className="text-[10px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800">
+          <tr className="text-[11px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800">
             {head.map((h, i) => <th key={h} className={`py-2 font-semibold ${i === 0 ? 'text-left' : 'text-right'}`}>{h}</th>)}
           </tr>
         </thead>

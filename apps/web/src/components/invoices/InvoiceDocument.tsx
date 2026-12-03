@@ -39,14 +39,14 @@ export function InvoiceDocument({ invoice, profile, publicUrl }: InvoiceDocument
             <div>
               <h2 className="text-lg font-black" style={{ color: teal }}>{profile.companyName}</h2>
               {profile.companyNameAr && <p className="text-sm text-slate-500" dir="rtl">{profile.companyNameAr}</p>}
-              <div className="text-[11px] text-slate-500 mt-1 space-y-0.5">
+              <div className="text-[12px] text-slate-500 mt-1 space-y-0.5">
                 {profile.address && <p><span className="font-semibold">Address:</span> {profile.address}</p>}
                 {profile.email && <p><span className="font-semibold">Email:</span> {profile.email}</p>}
                 {profile.helpline && <p><span className="font-semibold">Helpline:</span> {profile.helpline}</p>}
               </div>
             </div>
           </div>
-          <div className="text-right text-[11px] text-slate-500">
+          <div className="text-right text-[12px] text-slate-500">
             {profile.trn && (
               <p className="mb-1"><span className="font-semibold">TRN (VAT Reg. No.)</span><br /><span className="text-slate-800 font-bold">{profile.trn}</span></p>
             )}
@@ -107,7 +107,7 @@ export function InvoiceDocument({ invoice, profile, publicUrl }: InvoiceDocument
                   <tr key={i} className="border-b border-slate-100 last:border-0">
                     <td className="px-3 py-2">
                       <span className="font-semibold text-slate-900">{it.name}</span>
-                      {it.description && <span className="block text-slate-400 text-[11px]">{it.description}</span>}
+                      {it.description && <span className="block text-slate-400 text-[12px]">{it.description}</span>}
                     </td>
                     <td className="px-2 py-2 text-right">{it.qty}</td>
                     <td className="px-2 py-2">{it.unit || '—'}</td>
@@ -162,7 +162,7 @@ export function InvoiceDocument({ invoice, profile, publicUrl }: InvoiceDocument
       </div>
 
       {/* Footer bar */}
-      <div className="px-6 sm:px-8 py-3 border-t-4 text-[11px] text-slate-500 flex flex-wrap items-center gap-x-6 gap-y-1" style={{ borderColor: teal }}>
+      <div className="px-6 sm:px-8 py-3 border-t-4 text-[12px] text-slate-500 flex flex-wrap items-center gap-x-6 gap-y-1" style={{ borderColor: teal }}>
         {profile.phone && <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5" style={{ color: teal }} /> {profile.phone}</span>}
         {profile.email && <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" style={{ color: teal }} /> {profile.email}</span>}
         {profile.website && <span className="flex items-center gap-1.5"><Globe className="w-3.5 h-3.5" style={{ color: teal }} /> {profile.website}</span>}
@@ -198,5 +198,5 @@ function StatusPill({ status }: { status: string }) {
     unpaid: 'bg-red-100 text-red-700',
   };
   const label: Record<string, string> = { paid: 'PAID', partial: 'PARTIAL', unpaid: 'UNPAID' };
-  return <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${map[status] || map.unpaid}`}>● {label[status] || 'UNPAID'}</span>;
+  return <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${map[status] || map.unpaid}`}>● {label[status] || 'UNPAID'}</span>;
 }

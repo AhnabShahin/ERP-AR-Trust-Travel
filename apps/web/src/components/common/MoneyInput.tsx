@@ -64,7 +64,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
   return (
     <div className="relative">
       {!hideSymbol && (
-        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-slate-400 rtl:left-auto rtl:right-3">
+        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-mono font-semibold text-slate-400 rtl:left-auto rtl:right-3">
           {symbol}
         </span>
       )}

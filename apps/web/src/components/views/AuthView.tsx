@@ -32,7 +32,7 @@ const ERPPreview: React.FC = () => (
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
         </div>
-        <div className="flex-1 bg-slate-700/60 rounded-md px-3 py-1 text-[10px] text-slate-400 font-mono">
+        <div className="flex-1 bg-slate-700/60 rounded-md px-3 py-1 text-[11px] text-slate-400 font-mono">
           erp.artrust.qa/dashboard
         </div>
       </div>
@@ -46,14 +46,14 @@ const ERPPreview: React.FC = () => (
           ].map((k) => (
             <div key={k.label} className={`bg-gradient-to-br ${k.color} border ${k.border} rounded-lg p-2`}>
               <div className={`text-sm font-black ${k.text}`}>{k.value}</div>
-              <div className="text-[9px] text-slate-500 mt-0.5">{k.label}</div>
+              <div className="text-[10px] text-slate-500 mt-0.5">{k.label}</div>
             </div>
           ))}
         </div>
         <div className="bg-slate-800/60 rounded-lg p-2.5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[9px] text-slate-400 font-semibold">Booking Trends (24h)</span>
-            <span className="text-[9px] text-emerald-400">â–² 18.4%</span>
+            <span className="text-[10px] text-slate-400 font-semibold">Booking Trends (24h)</span>
+            <span className="text-[10px] text-emerald-400">â–² 18.4%</span>
           </div>
           <div className="flex items-end gap-1 h-10">
             {[4,6,5,8,7,9,11,10,13,12,14,11,9,10,13,15,14,16,12,11].map((v, i) => (
@@ -71,9 +71,9 @@ const ERPPreview: React.FC = () => (
         </div>
         <div className="bg-slate-800/60 rounded-lg overflow-hidden">
           <div className="px-2.5 py-1.5 border-b border-slate-700/40 flex gap-2">
-            <span className="text-[9px] text-slate-500 flex-1">PNR / Passenger</span>
-            <span className="text-[9px] text-slate-500">Amount</span>
-            <span className="text-[9px] text-slate-500 w-14 text-right">Status</span>
+            <span className="text-[10px] text-slate-500 flex-1">PNR / Passenger</span>
+            <span className="text-[10px] text-slate-500">Amount</span>
+            <span className="text-[10px] text-slate-500 w-14 text-right">Status</span>
           </div>
           {[
             { pnr: 'QA-29311', name: 'Ahmad Al-Baker', amt: '1,250', color: 'bg-emerald-500/20 text-emerald-400', status: 'checked-in' },
@@ -82,11 +82,11 @@ const ERPPreview: React.FC = () => (
           ].map((row) => (
             <div key={row.pnr} className="px-2.5 py-1.5 flex gap-2 border-b border-slate-700/20 last:border-0 items-center">
               <div className="flex-1 min-w-0">
-                <div className="text-[9px] text-slate-300 font-mono font-semibold">{row.pnr}</div>
-                <div className="text-[8px] text-slate-500 truncate">{row.name}</div>
+                <div className="text-[10px] text-slate-300 font-mono font-semibold">{row.pnr}</div>
+                <div className="text-[9px] text-slate-500 truncate">{row.name}</div>
               </div>
-              <div className="text-[9px] text-slate-300 font-mono">QAR {row.amt}</div>
-              <div className={`text-[8px] px-1.5 py-0.5 rounded-full w-14 text-center ${row.color}`}>{row.status}</div>
+              <div className="text-[10px] text-slate-300 font-mono">QAR {row.amt}</div>
+              <div className={`text-[9px] px-1.5 py-0.5 rounded-full w-14 text-center ${row.color}`}>{row.status}</div>
             </div>
           ))}
         </div>
@@ -248,12 +248,12 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateToHome }) => {
                 className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2"
               >
                 <f.icon className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                <span className="text-[11px] text-slate-300 font-medium">{f.label}</span>
+                <span className="text-[12px] text-slate-300 font-medium">{f.label}</span>
               </div>
             ))}
           </div>
 
-          <p className="text-[11px] text-slate-600 font-mono">
+          <p className="text-[12px] text-slate-600 font-mono">
             AR Trust Travel & Tourism W.L.L. Â· QTA-QA-8819 Â· Hamad Int'l Airport, Doha
           </p>
         </div>
@@ -569,7 +569,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateToHome }) => {
         </div>
 
         <div className="px-8 py-4 border-t border-slate-100 dark:border-slate-800 text-center">
-          <p className="text-[11px] text-slate-400 font-mono">
+          <p className="text-[12px] text-slate-400 font-mono">
             Â© 2026 AR Trust Travel & Tourism W.L.L. Â· Doha, Qatar
           </p>
         </div>

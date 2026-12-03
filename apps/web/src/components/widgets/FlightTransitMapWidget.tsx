@@ -134,12 +134,12 @@ export const FlightTransitMapWidget: React.FC = () => {
           </svg>
 
           {/* Map Status Badge Overlay */}
-          <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-slate-900/90 backdrop-blur-xs border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-300 flex items-center gap-1.5 z-10">
+          <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-slate-900/90 backdrop-blur-xs border border-slate-800 rounded-lg px-2.5 py-1 text-[12px] text-slate-300 flex items-center gap-1.5 z-10">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-mono">LIVE GPS FEED · DOH SECTOR</span>
           </div>
 
-          <div className="absolute top-3 right-3 rtl:right-auto rtl:left-3 bg-slate-900/90 backdrop-blur-xs border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-emerald-400 font-mono z-10">
+          <div className="absolute top-3 right-3 rtl:right-auto rtl:left-3 bg-slate-900/90 backdrop-blur-xs border border-slate-800 rounded-lg px-2.5 py-1 text-[12px] text-emerald-400 font-mono z-10">
             28 DRIVERS ON GRID
           </div>
 
@@ -172,9 +172,9 @@ export const FlightTransitMapWidget: React.FC = () => {
               </div>
 
               {/* Pin Tooltip */}
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/pin:flex flex-col items-center bg-slate-900 text-white text-[10px] px-2 py-1 rounded shadow-lg whitespace-nowrap border border-slate-700 z-20">
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/pin:flex flex-col items-center bg-slate-900 text-white text-[11px] px-2 py-1 rounded shadow-lg whitespace-nowrap border border-slate-700 z-20">
                 <span className="font-semibold">{language === 'ar' ? point.nameAr : point.name}</span>
-                <span className="text-slate-400 text-[9px] capitalize">{point.type} station</span>
+                <span className="text-slate-400 text-[10px] capitalize">{point.type} station</span>
               </div>
             </div>
           ))}
@@ -186,7 +186,7 @@ export const FlightTransitMapWidget: React.FC = () => {
           >
             <div className="flex items-center gap-1.5 bg-blue-900/90 border border-blue-400/50 rounded-full px-2 py-0.5 shadow-md">
               <Plane className="w-3 h-3 text-blue-300 animate-pulse -rotate-12" />
-              <span className="text-[10px] font-mono font-bold text-blue-200">
+              <span className="text-[11px] font-mono font-bold text-blue-200">
                 {selectedFlight.flightNumber}
               </span>
             </div>
@@ -208,7 +208,7 @@ export const FlightTransitMapWidget: React.FC = () => {
             </div>
             <button
               onClick={() => openModal('flight-detail', selectedFlight)}
-              className="text-[11px] font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1 shrink-0"
+              className="text-[12px] font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1 shrink-0"
             >
               <span>{language === 'ar' ? 'تفاصيل الركاب' : 'View Manifest'}</span>
               <ChevronRight className="w-3 h-3 rtl:rotate-180" />
@@ -241,13 +241,13 @@ export const FlightTransitMapWidget: React.FC = () => {
                       <span className="font-bold text-slate-900 dark:text-white font-mono text-xs">
                         {flight.flightNumber}
                       </span>
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[110px]">
+                      <span className="text-[12px] text-slate-500 dark:text-slate-400 truncate max-w-[110px]">
                         {flight.originCity}
                       </span>
                     </div>
 
                     <span
-                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                         flight.status === 'Landed'
                           ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300'
                           : flight.status === 'Baggage Claim'
@@ -259,7 +259,7 @@ export const FlightTransitMapWidget: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                  <div className="mt-2 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400 font-mono">
                     <div className="flex items-center gap-1">
                       <Clock className="w-3 h-3 text-slate-400" />
                       <span>ETA: {flight.estimatedArrival}</span>
@@ -278,7 +278,7 @@ export const FlightTransitMapWidget: React.FC = () => {
             })}
           </div>
 
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px]">
             <span className="text-slate-500">Live data synced with HIA Apron Control</span>
             <button
               onClick={() => openModal('flight-detail', selectedFlight)}

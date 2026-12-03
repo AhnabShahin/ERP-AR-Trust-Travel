@@ -25,7 +25,7 @@ export const FlightDetailModal: React.FC = () => {
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white font-mono">
                   {flight.flightNumber}
                 </h3>
-                <span className="text-[10px] font-semibold px-2 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                <span className="text-[11px] font-semibold px-2 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                   {flight.status}
                 </span>
               </div>
@@ -46,19 +46,19 @@ export const FlightDetailModal: React.FC = () => {
         <div className="p-5 space-y-4 overflow-y-auto max-h-[75vh] text-xs">
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
-              <span className="text-[10px] text-slate-400 block font-mono">ARRIVAL TIME</span>
+              <span className="text-[11px] text-slate-400 block font-mono">ARRIVAL TIME</span>
               <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">
                 {flight.estimatedArrival}
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
-              <span className="text-[10px] text-slate-400 block font-mono">GATE & TERMINAL</span>
+              <span className="text-[11px] text-slate-400 block font-mono">GATE & TERMINAL</span>
               <span className="font-mono font-bold text-blue-600 dark:text-blue-400 text-sm">
                 Gate {flight.gate}
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
-              <span className="text-[10px] text-slate-400 block font-mono">BAGGAGE BELT</span>
+              <span className="text-[11px] text-slate-400 block font-mono">BAGGAGE BELT</span>
               <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm">
                 {flight.carousel}
               </span>
@@ -72,7 +72,7 @@ export const FlightDetailModal: React.FC = () => {
                 <Users className="w-3.5 h-3.5 text-blue-500" />
                 <span>Assigned Passengers ({flightBookings.length} bookings)</span>
               </span>
-              <span className="text-[11px] font-mono text-slate-400">Meeting at Counter 4</span>
+              <span className="text-[12px] font-mono text-slate-400">Meeting at Counter 4</span>
             </div>
 
             <div className="mt-2 space-y-2">
@@ -89,14 +89,14 @@ export const FlightDetailModal: React.FC = () => {
                     <div>
                       <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                         <span>{b.passengerName}</span>
-                        <span className="text-[10px] font-mono text-blue-600 dark:text-blue-400">
+                        <span className="text-[11px] font-mono text-blue-600 dark:text-blue-400">
                           {b.pnr}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
+                      <div className="text-[12px] text-slate-500 mt-0.5">
                         {b.packageName} · {b.paxCount} PAX
                       </div>
-                      <div className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">
+                      <div className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
                         Driver: {b.driverName} ({b.driverVehicle})
                       </div>
                     </div>
@@ -105,7 +105,7 @@ export const FlightDetailModal: React.FC = () => {
                       <div className="font-mono font-bold text-slate-900 dark:text-white">
                         {convertAmount(b.totalQAR).formatted}
                       </div>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                         {b.qrStatus}
                       </span>
                     </div>

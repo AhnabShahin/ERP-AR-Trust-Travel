@@ -178,7 +178,7 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
             >
               Write a Guest Review
             </button>
-            <p className="text-[11px] text-slate-400">Verified guests only</p>
+            <p className="text-[12px] text-slate-400">Verified guests only</p>
           </div>
         </div>
       </div>
@@ -224,11 +224,11 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
                       <Star key={i} className="w-4 h-4 fill-[#D4AF37]" />
                     ))}
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">{rev.date}</span>
+                  <span className="text-[12px] text-slate-400 font-mono">{rev.date}</span>
                 </div>
 
                 {/* Tour Taken Tag */}
-                <span className="inline-block px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/30 mb-3">
+                <span className="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/30 mb-3">
                   {rev.tour}
                 </span>
 
@@ -250,7 +250,7 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                     {rev.author}
                   </h4>
-                  <span className="text-[11px] text-slate-400 block">{rev.country}</span>
+                  <span className="text-[12px] text-slate-400 block">{rev.country}</span>
                 </div>
               </div>
             </div>

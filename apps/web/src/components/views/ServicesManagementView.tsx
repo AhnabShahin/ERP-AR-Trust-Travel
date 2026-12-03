@@ -33,7 +33,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { TourPackage, ServiceMainType } from '../../types';
 import { DEFAULT_SERVICE_TYPE_CATEGORIES, getServiceTypeForCategory } from '../../data/mockData';
-import { MoneyInput } from '../common/MoneyInput';
+import { DatabaseOfflineNotice } from '../common/DatabaseOfflineNotice';
 import { ImageUploadField } from '../common/ImageUploadField';
 import { imgSrc } from '../../../lib/uploads';
 
@@ -51,11 +51,26 @@ export const ServicesManagementView: React.FC = () => {
     roleConfig,
     language,
     convertAmount,
-    currency,
+    currencies,
+    apiReachable,
     setActiveTab,
   } = useApp();
 
   const isSuperAdmin = currentRole === 'super-admin' || currentRole === 'admin';
+
+  // Currency options for the price field (live Currency CRUD list, QAR first).
+  const currencyCodeOptions: string[] = (currencies.length
+    ? [...currencies].sort((a, b) => (a.code === 'QAR' ? -1 : b.code === 'QAR' ? 1 : a.code.localeCompare(b.code)))
+    : [{ code: 'QAR' }]
+  ).map((c) => c.code);
+
+  // A service's price is stored in its own currency (priceCurrency) — show it
+  // verbatim rather than assuming QAR. FX reference lines only make sense for a
+  // QAR-based price, so they're hidden for other currencies.
+  const pkgCurrencyOf = (pkg: TourPackage): string =>
+    (pkg as { priceCurrency?: string }).priceCurrency || 'QAR';
+  const fmtPkgPrice = (pkg: TourPackage): string =>
+    `${pkgCurrencyOf(pkg)} ${Number(pkg.priceQAR || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
 
   // Primary Service Type Filter ('All' | 'Tour Service' | 'Tour Package' | 'Transfer Service')
   const [selectedMainType, setSelectedMainType] = useState<'All' | ServiceMainType>('All');
@@ -84,6 +99,9 @@ export const ServicesManagementView: React.FC = () => {
   const [category, setCategory] = useState<string>('Desert Safari');
   const [duration, setDuration] = useState('4 Hours');
   const [priceQAR, setPriceQAR] = useState<number>(450);
+  // Currency the price above is entered in. Stored on the service so a tour can
+  // be priced in any currency (QAR, USD, GBP, …), not QAR-locked.
+  const [priceCurrency, setPriceCurrency] = useState<string>('QAR');
   const [pickupLocation, setPickupLocation] = useState('Hamad Int’l Airport (HIA) Arrivals Bay 4');
   const [inclusionsInput, setInclusionsInput] = useState('4x4 Land Cruiser, Licensed Safari Guide, Refreshments');
   const [description, setDescription] = useState('');
@@ -260,6 +278,7 @@ export const ServicesManagementView: React.FC = () => {
     setCategory(pkg.category);
     setDuration(pkg.duration);
     setPriceQAR(pkg.priceQAR);
+    setPriceCurrency((pkg as { priceCurrency?: string }).priceCurrency || 'QAR');
     setPickupLocation(pkg.pickupLocation);
     setInclusionsInput(pkg.includes.join(', '));
     setDescription(pkg.description);
@@ -369,6 +388,7 @@ export const ServicesManagementView: React.FC = () => {
       category,
       duration,
       priceQAR: Number(priceQAR),
+      priceCurrency,
       pickupLocation,
       includes: includesArray,
       description,
@@ -415,6 +435,13 @@ export const ServicesManagementView: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12">
+      {/* Database connectivity banner — the catalog is DB-driven, so make it
+          explicit when the API/database is offline instead of showing an empty
+          list that looks like "no services". */}
+      {!apiReachable && (
+        <DatabaseOfflineNotice lang={language === 'ar' ? 'ar' : 'en'} variant="banner" />
+      )}
+
       {/* 1. Module Header & Permissions Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
         <div>
@@ -480,7 +507,7 @@ export const ServicesManagementView: React.FC = () => {
               </span>
             </div>
           </div>
-          <span className="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-bold shrink-0">
+          <span className="hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-bold shrink-0">
             SERVICE CREATOR AUTHORIZED
           </span>
         </div>
@@ -495,7 +522,7 @@ export const ServicesManagementView: React.FC = () => {
               </span>
             </div>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold shrink-0">
+          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold shrink-0">
             RESTRICTED
           </span>
         </div>
@@ -569,7 +596,7 @@ export const ServicesManagementView: React.FC = () => {
                   <Icon className="w-4 h-4" />
                   <span>{tab.label}</span>
                   <span
-                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${
                       isSelected ? tab.badgeClass : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                     }`}
                   >
@@ -604,7 +631,7 @@ export const ServicesManagementView: React.FC = () => {
                 title="Card Grid View"
               >
                 <LayoutGrid className="w-4 h-4" />
-                <span className="hidden sm:inline text-[11px]">Cards</span>
+                <span className="hidden sm:inline text-[12px]">Cards</span>
               </button>
               <button
                 type="button"
@@ -617,7 +644,7 @@ export const ServicesManagementView: React.FC = () => {
                 title="List Table View"
               >
                 <List className="w-4 h-4" />
-                <span className="hidden sm:inline text-[11px]">List</span>
+                <span className="hidden sm:inline text-[12px]">List</span>
               </button>
             </div>
           </div>
@@ -629,7 +656,7 @@ export const ServicesManagementView: React.FC = () => {
           <div className="bg-slate-50/70 dark:bg-slate-900/50 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-800/70 space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                <span className="text-[12px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                   <Tag className="w-3.5 h-3.5" />
                   <span>{language === 'ar' ? 'تصفية التصنيفات الفرعية:' : 'Sub-Category Filter:'}</span>
                 </span>
@@ -644,7 +671,7 @@ export const ServicesManagementView: React.FC = () => {
                   {language === 'ar' ? 'عرض الكل' : 'All Categories'} ({packages.length})
                 </button>
               </div>
-              <span className="text-[11px] text-slate-500 font-mono">
+              <span className="text-[12px] text-slate-500 font-mono">
                 Showing <strong>{filteredPackages.length}</strong> of {packages.length} services
               </span>
             </div>
@@ -658,7 +685,7 @@ export const ServicesManagementView: React.FC = () => {
                     <Compass className="w-3.5 h-3.5" />
                     <span>{language === 'ar' ? 'تصنيفات جولات وسفاري' : 'Tour Services'}</span>
                   </span>
-                  <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold">
+                  <span className="font-mono text-[11px] px-1.5 py-0.2 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold">
                     {typeCounts['Tour Service']} active
                   </span>
                 </div>
@@ -677,7 +704,7 @@ export const ServicesManagementView: React.FC = () => {
                         }`}
                       >
                         <span>{cat}</span>
-                        <span className="text-[10px] font-mono opacity-80 font-bold">({count})</span>
+                        <span className="text-[11px] font-mono opacity-80 font-bold">({count})</span>
                       </button>
                     );
                   })}
@@ -691,7 +718,7 @@ export const ServicesManagementView: React.FC = () => {
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{language === 'ar' ? 'تصنيفات باقات الإقامة' : 'Tour Packages'}</span>
                   </span>
-                  <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold">
+                  <span className="font-mono text-[11px] px-1.5 py-0.2 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold">
                     {typeCounts['Tour Package']} active
                   </span>
                 </div>
@@ -710,7 +737,7 @@ export const ServicesManagementView: React.FC = () => {
                         }`}
                       >
                         <span>{cat}</span>
-                        <span className="text-[10px] font-mono opacity-80 font-bold">({count})</span>
+                        <span className="text-[11px] font-mono opacity-80 font-bold">({count})</span>
                       </button>
                     );
                   })}
@@ -724,7 +751,7 @@ export const ServicesManagementView: React.FC = () => {
                     <Car className="w-3.5 h-3.5" />
                     <span>{language === 'ar' ? 'تصنيفات النقل والترانزيت' : 'Transfer Services'}</span>
                   </span>
-                  <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">
+                  <span className="font-mono text-[11px] px-1.5 py-0.2 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">
                     {typeCounts['Transfer Service']} active
                   </span>
                 </div>
@@ -743,7 +770,7 @@ export const ServicesManagementView: React.FC = () => {
                         }`}
                       >
                         <span>{cat}</span>
-                        <span className="text-[10px] font-mono opacity-80 font-bold">({count})</span>
+                        <span className="text-[11px] font-mono opacity-80 font-bold">({count})</span>
                       </button>
                     );
                   })}
@@ -768,7 +795,7 @@ export const ServicesManagementView: React.FC = () => {
                 }`}
               >
                 <span>All {selectedMainType}s</span>
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full bg-black/20 text-white">
+                <span className="text-[11px] font-mono font-bold px-1.5 py-0.2 rounded-full bg-black/20 text-white">
                   {typeCounts[selectedMainType]}
                 </span>
               </button>
@@ -792,7 +819,7 @@ export const ServicesManagementView: React.FC = () => {
                   >
                     <span>{cat}</span>
                     <span
-                      className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold ${
+                      className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full font-bold ${
                         isSelected
                           ? 'bg-black/20 text-white'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
@@ -805,7 +832,7 @@ export const ServicesManagementView: React.FC = () => {
               })}
             </div>
 
-            <span className="text-[11px] text-slate-500 font-mono whitespace-nowrap shrink-0">
+            <span className="text-[12px] text-slate-500 font-mono whitespace-nowrap shrink-0">
               Showing <strong>{filteredPackages.length}</strong> of {typeCounts[selectedMainType]} services
             </span>
           </div>
@@ -836,7 +863,7 @@ export const ServicesManagementView: React.FC = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-black/30" />
                     <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full text-white shadow-xs ${
+                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full text-white shadow-xs ${
                         pkgType === 'Tour Package'
                           ? 'bg-amber-600'
                           : pkgType === 'Transfer Service'
@@ -845,26 +872,26 @@ export const ServicesManagementView: React.FC = () => {
                       }`}>
                         {pkg.category}
                       </span>
-                      <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded-md bg-black/60 text-slate-200 backdrop-blur-xs font-mono">
+                      <span className="text-[10px] font-extrabold px-1.5 py-0.2 rounded-md bg-black/60 text-slate-200 backdrop-blur-xs font-mono">
                         {pkgType === 'Tour Package' ? '🏖️ Package' : pkgType === 'Transfer Service' ? '🚗 Transfer' : '🧭 Tour'}
                       </span>
                       {pkg.badge && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 shadow-xs">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 shadow-xs">
                           ★ {pkg.badge}
                         </span>
                       )}
                     </div>
                     <div className="absolute top-2.5 right-2.5">
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white flex items-center gap-1 shadow-xs">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white flex items-center gap-1 shadow-xs">
                         <Globe className="w-2.5 h-2.5" />
                         <span>Website Live</span>
                       </span>
                     </div>
                     {pkg.rating && (
-                      <div className="absolute bottom-2 left-2.5 flex items-center gap-1 text-[11px] font-bold text-white bg-black/60 px-2 py-0.5 rounded-md backdrop-blur-xs">
+                      <div className="absolute bottom-2 left-2.5 flex items-center gap-1 text-[12px] font-bold text-white bg-black/60 px-2 py-0.5 rounded-md backdrop-blur-xs">
                         <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
                         <span>{pkg.rating.toFixed(1)}</span>
-                        {pkg.reviewCount && <span className="text-slate-300 font-normal text-[10px]">({pkg.reviewCount})</span>}
+                        {pkg.reviewCount && <span className="text-slate-300 font-normal text-[11px]">({pkg.reviewCount})</span>}
                       </div>
                     )}
                   </div>
@@ -872,7 +899,7 @@ export const ServicesManagementView: React.FC = () => {
                   /* Header & Badges fallback if no image */
                   <div className="flex items-start justify-between gap-3 mb-2.5">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
                         pkgType === 'Tour Package'
                           ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200/60'
                           : pkgType === 'Transfer Service'
@@ -881,16 +908,16 @@ export const ServicesManagementView: React.FC = () => {
                       }`}>
                         {pkg.category}
                       </span>
-                      <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
+                      <span className="text-[10px] font-extrabold px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
                         {pkgType === 'Tour Package' ? '🏖️ Package' : pkgType === 'Transfer Service' ? '🚗 Transfer' : '🧭 Tour'}
                       </span>
                       {pkg.badge && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60">
                           {pkg.badge}
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-1.5 text-slate-500 text-[11px] font-mono">
+                    <div className="flex items-center gap-1.5 text-slate-500 text-[12px] font-mono">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
                       <span>{pkg.duration}</span>
                     </div>
@@ -899,13 +926,13 @@ export const ServicesManagementView: React.FC = () => {
 
                 {/* Meta Bar if image is present */}
                 {pkg.image && (
-                  <div className="flex items-center justify-between gap-2 text-slate-500 text-[11px] font-mono mb-2">
+                  <div className="flex items-center justify-between gap-2 text-slate-500 text-[12px] font-mono mb-2">
                     <div className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
                       <span>{pkg.duration}</span>
                     </div>
                     {pkg.groupSize && (
-                      <div className="flex items-center gap-1 text-slate-400 text-[10px]">
+                      <div className="flex items-center gap-1 text-slate-400 text-[11px]">
                         <Users className="w-3 h-3" />
                         <span>{pkg.groupSize}</span>
                       </div>
@@ -929,7 +956,7 @@ export const ServicesManagementView: React.FC = () => {
                 </p>
 
                 {/* Location */}
-                <div className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="mt-3 flex items-center gap-1.5 text-[12px] text-slate-500 dark:text-slate-400">
                   <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span className="truncate">{pkg.pickupLocation}</span>
                 </div>
@@ -939,7 +966,7 @@ export const ServicesManagementView: React.FC = () => {
                   {pkg.includes.map((inc, i) => (
                     <span
                       key={i}
-                      className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium"
+                      className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium"
                     >
                       ✓ {inc}
                     </span>
@@ -952,12 +979,14 @@ export const ServicesManagementView: React.FC = () => {
                 <div>
                   <div className="flex items-baseline gap-1">
                     <span className="text-lg font-black text-slate-900 dark:text-white tabular-nums">
-                      {convertAmount(pkg.priceQAR).formatted}
+                      {fmtPkgPrice(pkg)}
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-400 font-mono tabular-nums">
-                    ≈ {usdPrice.formatted} | {eurPrice.formatted}
-                  </div>
+                  {pkgCurrencyOf(pkg) === 'QAR' && (
+                    <div className="text-[11px] text-slate-400 font-mono tabular-nums">
+                      ≈ {usdPrice.formatted} | {eurPrice.formatted}
+                    </div>
+                  )}
                 </div>
 
                 {/* Action Buttons */}
@@ -989,7 +1018,7 @@ export const ServicesManagementView: React.FC = () => {
                     </>
                   ) : (
                     <span
-                      className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-400 flex items-center gap-1"
+                      className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-400 flex items-center gap-1"
                       title="Modification locked to Super Admin"
                     >
                       <Lock className="w-3 h-3 text-amber-500" />
@@ -1008,7 +1037,7 @@ export const ServicesManagementView: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[12px] font-bold text-slate-500 uppercase tracking-wider font-mono">
                   <th className="py-3.5 px-4">Service & Media</th>
                   <th className="py-3.5 px-4">Category</th>
                   <th className="py-3.5 px-4">Duration & Schedule</th>
@@ -1048,17 +1077,17 @@ export const ServicesManagementView: React.FC = () => {
                                 {pkg.name}
                               </span>
                               {pkg.badge && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                                   {pkg.badge}
                                 </span>
                               )}
-                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 flex items-center gap-0.5">
+                              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 flex items-center gap-0.5">
                                 <Globe className="w-2.5 h-2.5" />
                                 <span>Website</span>
                               </span>
                             </div>
                             {pkg.nameAr && (
-                              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-0.5">
+                              <div className="text-[12px] text-slate-500 dark:text-slate-400 font-sans mt-0.5">
                                 {pkg.nameAr}
                               </div>
                             )}
@@ -1068,7 +1097,7 @@ export const ServicesManagementView: React.FC = () => {
 
                       <td className="py-3.5 px-4">
                         <div className="flex flex-col gap-1 items-start">
-                          <span className={`text-[9px] font-extrabold px-1.5 py-0.2 rounded-md font-mono border ${
+                          <span className={`text-[10px] font-extrabold px-1.5 py-0.2 rounded-md font-mono border ${
                             pkgType === 'Tour Package'
                               ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200/60'
                               : pkgType === 'Transfer Service'
@@ -1083,24 +1112,30 @@ export const ServicesManagementView: React.FC = () => {
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                      <td className="py-3.5 px-4 font-mono text-[12px] text-slate-600 dark:text-slate-300">
                         <div className="flex items-center gap-1">
                           <Clock className="w-3 h-3 text-slate-400" />
                           <span>{pkg.duration}</span>
                         </div>
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400 mt-0.5">
+                        <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-0.5">
                           <MapPin className="w-3 h-3 text-slate-400" />
                           <span>{pkg.pickupLocation}</span>
                         </div>
                       </td>
 
                       <td className="py-3.5 px-4 text-right font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm">
-                        {convertAmount(pkg.priceQAR).formatted}
+                        {fmtPkgPrice(pkg)}
                       </td>
 
-                      <td className="py-3.5 px-4 text-right font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        <div>${usdPrice.amount.toFixed(0)} USD</div>
-                        <div className="text-[10px]">€{eurPrice.amount.toFixed(0)} EUR</div>
+                      <td className="py-3.5 px-4 text-right font-mono text-[12px] text-slate-500 dark:text-slate-400">
+                        {pkgCurrencyOf(pkg) === 'QAR' ? (
+                          <>
+                            <div>${usdPrice.amount.toFixed(0)} USD</div>
+                            <div className="text-[11px]">€{eurPrice.amount.toFixed(0)} EUR</div>
+                          </>
+                        ) : (
+                          <span className="text-slate-300 dark:text-slate-600">—</span>
+                        )}
                       </td>
 
                       <td className="py-3.5 px-4 max-w-xs">
@@ -1108,13 +1143,13 @@ export const ServicesManagementView: React.FC = () => {
                           {pkg.includes.slice(0, 2).map((inc, i) => (
                             <span
                               key={i}
-                              className="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate max-w-[130px]"
+                              className="text-[11px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate max-w-[130px]"
                             >
                               {inc}
                             </span>
                           ))}
                           {pkg.includes.length > 2 && (
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-[11px] text-slate-400 font-mono">
                               +{pkg.includes.length - 2}
                             </span>
                           )}
@@ -1127,7 +1162,7 @@ export const ServicesManagementView: React.FC = () => {
                             onClick={() => {
                               setActiveTab('pos');
                             }}
-                            className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer shadow-xs"
+                            className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[12px] flex items-center gap-1 cursor-pointer shadow-xs"
                             title="Direct Book at POS"
                           >
                             <Store className="w-3 h-3" />
@@ -1154,7 +1189,7 @@ export const ServicesManagementView: React.FC = () => {
                             </>
                           ) : (
                             <span
-                              className="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-400 flex items-center gap-0.5"
+                              className="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-400 flex items-center gap-0.5"
                               title="Modification locked to Super Admin"
                             >
                               <Lock className="w-3 h-3 text-amber-500" />
@@ -1209,7 +1244,7 @@ export const ServicesManagementView: React.FC = () => {
                     <Layers className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                     <span>{language === 'ar' ? 'نوع الخدمة الأساسي *' : 'Service Type Classification *'}</span>
                   </label>
-                  <span className="text-[10px] text-slate-400 font-mono">Select catalog category section</span>
+                  <span className="text-[11px] text-slate-400 font-mono">Select catalog category section</span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
@@ -1231,7 +1266,7 @@ export const ServicesManagementView: React.FC = () => {
                   >
                     <Compass className="w-4 h-4" />
                     <span>Tour Service</span>
-                    <span className="text-[9px] font-normal opacity-85">Safaris, Cruises, Tours</span>
+                    <span className="text-[10px] font-normal opacity-85">Safaris, Cruises, Tours</span>
                   </button>
 
                   <button
@@ -1252,7 +1287,7 @@ export const ServicesManagementView: React.FC = () => {
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Tour Package</span>
-                    <span className="text-[9px] font-normal opacity-85">Multi-day & Holidays</span>
+                    <span className="text-[10px] font-normal opacity-85">Multi-day & Holidays</span>
                   </button>
 
                   <button
@@ -1273,7 +1308,7 @@ export const ServicesManagementView: React.FC = () => {
                   >
                     <Car className="w-4 h-4" />
                     <span>Transfer Service</span>
-                    <span className="text-[9px] font-normal opacity-85">Airport, VIP, Transit</span>
+                    <span className="text-[10px] font-normal opacity-85">Airport, VIP, Transit</span>
                   </button>
                 </div>
               </div>
@@ -1317,7 +1352,7 @@ export const ServicesManagementView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowInlineAddCategory((prev) => !prev)}
-                        className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                        className="text-[12px] text-blue-600 dark:text-blue-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-3 h-3" />
                         <span>{showInlineAddCategory ? 'Cancel' : 'New'}</span>
@@ -1327,7 +1362,7 @@ export const ServicesManagementView: React.FC = () => {
 
                   {showInlineAddCategory && (
                     <div className="mb-2 p-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 space-y-1.5 animate-in fade-in">
-                      <span className="text-[10px] font-bold text-blue-800 dark:text-blue-300">
+                      <span className="text-[11px] font-bold text-blue-800 dark:text-blue-300">
                         Add under {selectedServiceType}:
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -1391,15 +1426,35 @@ export const ServicesManagementView: React.FC = () => {
 
                 <div>
                   <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
-                    Price in {currency} *
+                    Price &amp; Currency *
                   </label>
-                  <MoneyInput
-                    valueQAR={priceQAR}
-                    onChangeQAR={setPriceQAR}
-                    required
-                    min={0}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-bold font-mono"
-                  />
+                  <div className="flex items-stretch gap-2">
+                    <input
+                      type="number"
+                      required
+                      min={0}
+                      step="any"
+                      value={priceQAR}
+                      onChange={(e) => setPriceQAR(Number(e.target.value))}
+                      placeholder="e.g. 450"
+                      className="flex-1 min-w-0 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-bold font-mono"
+                    />
+                    <select
+                      value={priceCurrency}
+                      onChange={(e) => setPriceCurrency(e.target.value)}
+                      className="w-28 shrink-0 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2.5 text-slate-900 dark:text-white font-bold font-mono"
+                      title="Currency this price is set in"
+                    >
+                      {currencyCodeOptions.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Amount is stored in the selected currency — bookings prefill this and can be changed.
+                  </p>
                 </div>
               </div>
 
@@ -1467,7 +1522,7 @@ export const ServicesManagementView: React.FC = () => {
                       Public Website Presentation & Sync Settings
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
                     Live Sync Enabled
                   </span>
                 </div>
@@ -1721,7 +1776,7 @@ export const ServicesManagementView: React.FC = () => {
             {isSuperAdmin && (
               <form onSubmit={handleCreateCategory} className="space-y-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'ar' ? 'تعيين نوع الخدمة *' : 'Assign to Service Type *'}
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -1747,7 +1802,7 @@ export const ServicesManagementView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'ar' ? 'اسم التصنيف الجديد' : 'New Category Name'}
                   </label>
                   <div className="flex items-center gap-2">
@@ -1795,14 +1850,14 @@ export const ServicesManagementView: React.FC = () => {
                           {serviceType === 'Tour Package' ? <Sparkles className="w-3.5 h-3.5" /> : serviceType === 'Transfer Service' ? <Car className="w-3.5 h-3.5" /> : <Compass className="w-3.5 h-3.5" />}
                           <span>{serviceType} Categories</span>
                         </span>
-                        <span className="font-mono text-[10px] font-bold">
+                        <span className="font-mono text-[11px] font-bold">
                           {typeCats.length} categories
                         </span>
                       </div>
 
                       <div className="p-2 space-y-1 bg-white dark:bg-slate-900">
                         {typeCats.length === 0 ? (
-                          <p className="text-[11px] text-slate-400 italic px-2 py-1">No categories assigned to {serviceType}.</p>
+                          <p className="text-[12px] text-slate-400 italic px-2 py-1">No categories assigned to {serviceType}.</p>
                         ) : (
                           typeCats.map((catName) => {
                             const pkgCount = packages.filter((p) => p.category.toLowerCase() === catName.toLowerCase()).length;
@@ -1817,7 +1872,7 @@ export const ServicesManagementView: React.FC = () => {
                                 </div>
 
                                 <div className="flex items-center gap-2.5">
-                                  <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold">
+                                  <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold">
                                     {pkgCount} {pkgCount === 1 ? 'service' : 'services'}
                                   </span>
                                   {isSuperAdmin && (

@@ -111,7 +111,7 @@ export const WhyUsPageView: React.FC<WhyUsPageViewProps> = ({
                 {stat.value}
               </div>
               <div className="text-xs font-bold text-slate-900 dark:text-white">{stat.label}</div>
-              <div className="text-[11px] text-slate-400">{stat.sub}</div>
+              <div className="text-[12px] text-slate-400">{stat.sub}</div>
             </div>
           ))}
         </div>
@@ -156,7 +156,7 @@ export const WhyUsPageView: React.FC<WhyUsPageViewProps> = ({
       <section className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="bg-slate-100/80 dark:bg-[#09232C]/80 rounded-3xl p-8 sm:p-14 border border-slate-200 dark:border-[#C0AB6F]/30 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 inline-block">
+            <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 inline-block">
               Our Doha Heritage
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white leading-tight">
@@ -193,7 +193,7 @@ export const WhyUsPageView: React.FC<WhyUsPageViewProps> = ({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
               <span className="text-xs font-bold text-[#E7CF8A]">Katara Cultural Village, Doha</span>
-              <span className="text-[11px] text-slate-300">Where traditions meet world-class cultural arts</span>
+              <span className="text-[12px] text-slate-300">Where traditions meet world-class cultural arts</span>
             </div>
           </div>
         </div>

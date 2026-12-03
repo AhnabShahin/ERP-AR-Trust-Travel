@@ -199,7 +199,7 @@ export const ExploreSearchView: React.FC<ExploreSearchViewProps> = ({
               <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                 {t.exploreCatalog}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#C0AB6F]/15 border border-[#C0AB6F]/40 text-[#D4AF37]">
+              <span className="px-2.5 py-0.5 rounded-full text-[12px] font-mono font-bold bg-[#C0AB6F]/15 border border-[#C0AB6F]/40 text-[#D4AF37]">
                 {filteredResults.length} {t.searchPage.resultsFound}
               </span>
             </div>
@@ -257,7 +257,7 @@ export const ExploreSearchView: React.FC<ExploreSearchViewProps> = ({
 
           {/* Secondary Controls Bar: Price Filter & Sort Dropdowns */}
           <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 pt-1 pb-3 border-b border-slate-200 dark:border-[#C0AB6F]/20 text-xs">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <div className="text-[12px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>Showing {filteredResults.length} curated options</span>
             </div>
@@ -280,7 +280,7 @@ export const ExploreSearchView: React.FC<ExploreSearchViewProps> = ({
 
               {/* Sort By Dropdown */}
               <div className="flex items-center gap-1.5 flex-1 sm:flex-initial">
-                <span className="text-slate-400 text-[11px] hidden xs:inline">Sort:</span>
+                <span className="text-slate-400 text-[12px] hidden xs:inline">Sort:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
@@ -341,7 +341,7 @@ export const ExploreSearchView: React.FC<ExploreSearchViewProps> = ({
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#05161D] via-transparent to-transparent" />
                       {item.badge && (
-                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/40 shadow-sm">
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/40 shadow-sm">
                           {item.badge}
                         </span>
                       )}
@@ -358,14 +358,14 @@ export const ExploreSearchView: React.FC<ExploreSearchViewProps> = ({
                       <div className="p-2.5 rounded-xl bg-[#C0AB6F]/20 text-[#E7CF8A]">
                         <Plane className="w-5 h-5 text-[#D4AF37]" />
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#05161D] text-[#E7CF8A] border border-[#C0AB6F]/30">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#05161D] text-[#E7CF8A] border border-[#C0AB6F]/30">
                         {item.category}
                       </span>
                     </div>
                   )}
 
                   <div className="p-4 sm:p-5 space-y-2.5 sm:space-y-3">
-                    <div className="text-[11px] font-mono text-[#C0AB6F] font-semibold flex items-center gap-1.5">
+                    <div className="text-[12px] font-mono text-[#C0AB6F] font-semibold flex items-center gap-1.5">
                       <Clock className="w-3 h-3 text-[#D4AF37]" />
                       <span>{item.durationOrCapacity}</span>
                     </div>
@@ -394,7 +394,7 @@ export const ExploreSearchView: React.FC<ExploreSearchViewProps> = ({
                 <div className="p-4 sm:p-5 pt-0 border-t border-slate-100 dark:border-white/10 mt-3 flex items-center justify-between gap-2">
                   {item.priceQAR !== undefined ? (
                     <div>
-                      <span className="text-[9px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                      <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                         Starting From
                       </span>
                       <span className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
@@ -403,7 +403,7 @@ export const ExploreSearchView: React.FC<ExploreSearchViewProps> = ({
                     </div>
                   ) : (
                     <div>
-                      <span className="text-[9px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                      <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                         Official Service
                       </span>
                       <span className="text-xs font-bold text-emerald-400">Custom Quote</span>

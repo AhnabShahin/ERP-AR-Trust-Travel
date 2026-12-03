@@ -210,7 +210,7 @@ export function ContactMessagesView() {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-white/10">
+              <tr className="text-left text-[12px] uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-white/10">
                 <th className="px-4 py-3 font-semibold">Date</th>
                 <th className="px-4 py-3 font-semibold">Name</th>
                 <th className="px-4 py-3 font-semibold">Contact</th>
@@ -238,12 +238,12 @@ export function ContactMessagesView() {
                     <td className="px-4 py-3 text-slate-900 dark:text-white">{m.name}</td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                       <div>{m.email}</div>
-                      {m.phone && <div className="text-slate-400 text-[11px]">{m.phone}</div>}
+                      {m.phone && <div className="text-slate-400 text-[12px]">{m.phone}</div>}
                     </td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{m.service || '—'}</td>
                     <td className="px-4 py-3 text-slate-500 dark:text-slate-400 max-w-[260px] truncate">{m.message}</td>
                     <td className="px-4 py-3">
-                      <span className={`inline-block px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wide ${STATUS_STYLES[m.status] ?? STATUS_STYLES.new}`}>
+                      <span className={`inline-block px-2 py-0.5 rounded-full border text-[11px] font-bold uppercase tracking-wide ${STATUS_STYLES[m.status] ?? STATUS_STYLES.new}`}>
                         {m.status}
                       </span>
                     </td>
@@ -318,14 +318,14 @@ export function ContactMessagesView() {
               <Field label="Received">{fmtDate(selected.createdAt)}</Field>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-2">Status</label>
+                <label className="block text-[12px] uppercase tracking-wider font-bold text-slate-400 mb-2">Status</label>
                 <div className="flex flex-wrap gap-2">
                   {STATUSES.map((s) => (
                     <button
                       key={s}
                       disabled={savingStatus}
                       onClick={() => void updateStatus(selected, s)}
-                      className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold uppercase tracking-wide transition disabled:opacity-50 ${
+                      className={`px-3 py-1.5 rounded-xl border text-[12px] font-bold uppercase tracking-wide transition disabled:opacity-50 ${
                         selected.status === s ? STATUS_STYLES[s] : 'border-slate-200 dark:border-white/10 text-slate-500 hover:border-[#D4AF37]'
                       }`}
                     >
@@ -354,7 +354,7 @@ export function ContactMessagesView() {
 function Field({ icon, label, children }: { icon?: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">
+      <div className="flex items-center gap-1.5 text-[12px] uppercase tracking-wider font-bold text-slate-400 mb-1">
         {icon}{label}
       </div>
       <div className="text-slate-800 dark:text-slate-200 break-words">{children}</div>
@@ -366,7 +366,7 @@ function NotesEditor({ initial, saving, onSave }: { initial: string; saving: boo
   const [notes, setNotes] = useState(initial);
   return (
     <div>
-      <label className="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-2">Internal Notes</label>
+      <label className="block text-[12px] uppercase tracking-wider font-bold text-slate-400 mb-2">Internal Notes</label>
       <textarea
         rows={3}
         value={notes}
@@ -377,7 +377,7 @@ function NotesEditor({ initial, saving, onSave }: { initial: string; saving: boo
       <button
         onClick={() => onSave(notes)}
         disabled={saving || notes === initial}
-        className="mt-2 px-4 py-2 rounded-xl bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/40 text-[11px] font-bold flex items-center gap-2 hover:brightness-110 disabled:opacity-50 transition"
+        className="mt-2 px-4 py-2 rounded-xl bg-[#0D3A48] text-[#E7CF8A] border border-[#C0AB6F]/40 text-[12px] font-bold flex items-center gap-2 hover:brightness-110 disabled:opacity-50 transition"
       >
         {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />} Save Notes
       </button>

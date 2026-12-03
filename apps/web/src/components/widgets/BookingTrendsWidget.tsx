@@ -209,7 +209,7 @@ export const BookingTrendsWidget: React.FC = () => {
                     ? 'مؤشر مبيعات الجولات والخدمات (أونلاين مقابل مكاتب الوكلاء)'
                     : 'Service & Tour Booking Trends (Online vs. Agent Desk)'}
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800">
                   Excursions & Safaris
                 </span>
               </div>
@@ -268,7 +268,7 @@ export const BookingTrendsWidget: React.FC = () => {
                 {language === 'ar' ? 'مكاتب الوكلاء (Agent Desk)' : 'Agent Desk POS'}
               </span>
             </div>
-            <span className="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
+            <span className="text-[12px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
               {metrics.deskShare}% share <ArrowUpRight className="w-3 h-3" />
             </span>
           </div>
@@ -285,7 +285,7 @@ export const BookingTrendsWidget: React.FC = () => {
               {convertAmount(metrics.deskRevQAR).formatted}
             </span>
           </div>
-          <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             Direct sales at HIA Airport Counters 4 & 7 and hotel stations
           </div>
         </div>
@@ -299,7 +299,7 @@ export const BookingTrendsWidget: React.FC = () => {
                 {language === 'ar' ? 'أونلاين وبوابة الموقع (Web/OTA)' : 'Online Web & OTA Direct'}
               </span>
             </div>
-            <span className="text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-0.5">
+            <span className="text-[12px] font-mono font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-0.5">
               {metrics.onlineShare}% share <ArrowUpRight className="w-3 h-3" />
             </span>
           </div>
@@ -316,7 +316,7 @@ export const BookingTrendsWidget: React.FC = () => {
               {convertAmount(metrics.onlineRevQAR).formatted}
             </span>
           </div>
-          <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             Website Direct Leads (Services • Packages • Fleet)
           </div>
         </div>
@@ -413,7 +413,7 @@ export const BookingTrendsWidget: React.FC = () => {
         </svg>
 
         {/* X-Axis Labels */}
-        <div className="flex justify-between px-6 text-[10px] font-mono text-slate-400 mt-1">
+        <div className="flex justify-between px-6 text-[11px] font-mono text-slate-400 mt-1">
           {chartData.map((d, i) => (
             <span
               key={d.label}
@@ -431,7 +431,7 @@ export const BookingTrendsWidget: React.FC = () => {
       {/* Interactive Tooltip Footer */}
       <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
+          <span className="text-[12px] font-mono font-semibold text-slate-500 dark:text-slate-400">
             {currentHover?.label}:
           </span>
           <span className="text-emerald-600 dark:text-emerald-400 font-semibold font-mono">
@@ -442,7 +442,7 @@ export const BookingTrendsWidget: React.FC = () => {
             Web: {currentHover?.online ?? 0} bookings
           </span>
         </div>
-        <span className="text-[10px] text-slate-400 font-mono">
+        <span className="text-[11px] text-slate-400 font-mono">
           {peak && peak.desk + peak.online > 0 ? `Peak: ${peak.label}` : 'No sales in range'}
         </span>
       </div>

@@ -114,7 +114,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Bin Dirham Plaza, 6th Floor, Unit 607, B Ring Road, Al Mansoura, Doha, Qatar
             </p>
-            <span className="text-[11px] font-mono text-[#D4AF37] block">Qatar Tourism #QTA-QA-8819</span>
+            <span className="text-[12px] font-mono text-[#D4AF37] block">Qatar Tourism #QTA-QA-8819</span>
           </div>
 
           {/* Channel 2: Phone & 24/7 Hotlines */}
@@ -171,7 +171,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
           {/* Left: Contact Form */}
           <div className="lg:col-span-7 bg-white dark:bg-[#05161D] p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-[#C0AB6F]/30 shadow-xl space-y-6">
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+              <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                 Send a Message
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
@@ -325,10 +325,10 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                     <span className="font-extrabold text-slate-900 dark:text-white block">
                       AR Trust Travel & Tourism W.L.L.
                     </span>
-                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px]">
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[12px]">
                       Bin Dirham Plaza, 6th Floor, Unit 607, B Ring Road (Lulu Express Building), Al Mansoura, Doha, Qatar
                     </p>
-                    <div className="flex flex-wrap items-center gap-2 text-[10px] text-[#C0AB6F] font-mono pt-0.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#C0AB6F] font-mono pt-0.5">
                       <span className="bg-[#05161D]/60 px-2 py-0.5 rounded border border-[#C0AB6F]/30">
                         📍 Metro: Al Mansoura Station (Gold Line - 4 min walk)
                       </span>

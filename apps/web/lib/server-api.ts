@@ -42,24 +42,39 @@ interface ListEnvelope<T> {
   error?: string;
 }
 
-async function fetchList<T>(
+// Internal result that also tells the caller whether the API actually
+// answered (ok) — so an empty catalogue ("no services yet") can be told apart
+// from an unreachable API / disconnected database ("show offline template").
+interface FetchResult<T> {
+  data: T[];
+  ok: boolean;
+}
+
+async function fetchListResult<T>(
   path: string,
   { revalidate = DEFAULT_REVALIDATE }: { revalidate?: number } = {}
-): Promise<T[]> {
+): Promise<FetchResult<T>> {
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       headers: { 'Content-Type': 'application/json' },
       next: { revalidate },
     });
-    if (!res.ok) return [];
+    if (!res.ok) return { data: [], ok: false };
     const body = (await res.json()) as ListEnvelope<T>;
-    if (!body.ok || !Array.isArray(body.data)) return [];
-    return body.data;
+    if (!body.ok || !Array.isArray(body.data)) return { data: [], ok: false };
+    return { data: body.data, ok: true };
   } catch {
-    // API unreachable during build / render — let the caller fall back to
-    // its static dataset instead of crashing the page.
-    return [];
+    // API unreachable during build / render — report not-ok so the public
+    // shell can render the "database not connected" template.
+    return { data: [], ok: false };
   }
+}
+
+async function fetchList<T>(
+  path: string,
+  opts: { revalidate?: number } = {}
+): Promise<T[]> {
+  return (await fetchListResult<T>(path, opts)).data;
 }
 
 /** Website-visible fleet vehicles (public read). */
@@ -87,15 +102,27 @@ export interface PublicCatalog {
   packages: TourPackage[];
   currencies: CurrencyItem[];
   serviceCategories: ServiceCategoryDef[];
+  // False when the API/database could not be reached while rendering. The
+  // public shell uses this to show a "database not connected" template rather
+  // than a misleading empty catalogue.
+  apiReachable: boolean;
 }
 
 /** Fetch everything the public shell / home page needs in one call site. */
 export async function getPublicCatalog(): Promise<PublicCatalog> {
   const [fleet, packages, currencies, serviceCategories] = await Promise.all([
-    getPublicFleet(),
-    getPublicTourPackages(),
-    getPublicCurrencies(),
-    getPublicServiceCategories(),
+    fetchListResult<FleetVehicle>('/api/fleet?take=200'),
+    fetchListResult<TourPackage>('/api/tour-packages?take=200'),
+    fetchListResult<CurrencyItem>('/api/currencies?take=200'),
+    fetchListResult<ServiceCategoryDef>('/api/service-categories?take=200'),
   ]);
-  return { fleet, packages, currencies, serviceCategories };
+  // Reachable if at least one public endpoint answered successfully.
+  const apiReachable = [fleet, packages, currencies, serviceCategories].some((r) => r.ok);
+  return {
+    fleet: fleet.data,
+    packages: packages.data,
+    currencies: currencies.data,
+    serviceCategories: serviceCategories.data,
+    apiReachable,
+  };
 }

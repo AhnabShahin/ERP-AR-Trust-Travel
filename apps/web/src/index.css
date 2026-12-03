@@ -24,6 +24,10 @@
   }
 
   html {
+    /* Gentle global up-scale (16px → 17px). All rem-based type and spacing
+       grow ~6%, so the dense dashboard reads larger and less cramped without
+       touching every component. */
+    font-size: 106.25%;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-overflow-scrolling: touch;

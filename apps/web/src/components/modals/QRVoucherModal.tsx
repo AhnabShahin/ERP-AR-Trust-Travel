@@ -87,7 +87,7 @@ export const QRVoucherModal: React.FC = () => {
               </div>
 
               <div className="text-right font-mono">
-                <span className="text-[10px] text-slate-400">BOOKING PNR</span>
+                <span className="text-[11px] text-slate-400">BOOKING PNR</span>
                 <div className="font-bold text-sm text-blue-600 dark:text-blue-400">
                   {booking.pnr}
                 </div>
@@ -97,22 +97,22 @@ export const QRVoucherModal: React.FC = () => {
             {/* Passenger & Flight Banner */}
             <div className="grid grid-cols-2 gap-4 py-3.5 border-b border-slate-200/80 dark:border-slate-700/80">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400">PASSENGER NAME</span>
+                <span className="text-[11px] uppercase font-bold text-slate-400">PASSENGER NAME</span>
                 <div className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
                   {booking.passengerName}
                 </div>
-                <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
                   {booking.nationality} · {booking.paxCount} PAX
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400">FLIGHT ARRIVAL</span>
+                <span className="text-[11px] uppercase font-bold text-slate-400">FLIGHT ARRIVAL</span>
                 <div className="text-xs font-bold text-blue-600 dark:text-blue-400 font-mono mt-0.5 flex items-center gap-1">
                   <Plane className="w-3.5 h-3.5 -rotate-45" />
                   <span>{booking.flightNumber}</span>
                 </div>
-                <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
                   {booking.arrivalTime} ({booking.terminalGate})
                 </div>
               </div>
@@ -120,11 +120,11 @@ export const QRVoucherModal: React.FC = () => {
 
             {/* Package & Service */}
             <div className="py-3 border-b border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[10px] uppercase font-bold text-slate-400">TOUR PACKAGE / SERVICE</span>
+              <span className="text-[11px] uppercase font-bold text-slate-400">TOUR PACKAGE / SERVICE</span>
               <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">
                 {language === 'ar' ? booking.packageNameAr : booking.packageName}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5">
+              <div className="text-[11px] text-slate-500 mt-0.5">
                 Pickup Meeting Point: <span className="font-semibold text-slate-700 dark:text-slate-300">{booking.pickupBay}</span>
               </div>
             </div>
@@ -132,23 +132,23 @@ export const QRVoucherModal: React.FC = () => {
             {/* Driver Information */}
             <div className="py-3 border-b border-slate-200/80 dark:border-slate-700/80 grid grid-cols-2 gap-3 text-xs">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400">ASSIGNED DRIVER</span>
+                <span className="text-[11px] uppercase font-bold text-slate-400">ASSIGNED DRIVER</span>
                 <div className="font-semibold text-slate-900 dark:text-white mt-0.5 flex items-center gap-1">
                   <Car className="w-3.5 h-3.5 text-slate-400" />
                   <span>{booking.driverName}</span>
                 </div>
-                <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
                   {booking.driverVehicle}
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400">DRIVER DIRECT LINE</span>
+                <span className="text-[11px] uppercase font-bold text-slate-400">DRIVER DIRECT LINE</span>
                 <div className="font-semibold text-slate-900 dark:text-white mt-0.5 flex items-center gap-1">
                   <Phone className="w-3.5 h-3.5 text-emerald-500" />
                   <span className="font-mono">{booking.driverPhone}</span>
                 </div>
-                <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
+                <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
                   Bay 3 Permit Verified
                 </div>
               </div>
@@ -161,10 +161,10 @@ export const QRVoucherModal: React.FC = () => {
               </div>
 
               <div className="mt-1 text-center font-mono">
-                <span className="text-[11px] font-bold text-slate-800 tracking-wider">
+                <span className="text-[12px] font-bold text-slate-800 tracking-wider">
                   SCAN FOR INSTANT HIA GATE CLEARANCE
                 </span>
-                <p className="text-[10px] text-slate-500 break-all px-2">
+                <p className="text-[11px] text-slate-500 break-all px-2">
                   {voucherPayload}
                 </p>
               </div>

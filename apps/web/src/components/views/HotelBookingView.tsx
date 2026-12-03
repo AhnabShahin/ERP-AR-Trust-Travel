@@ -361,55 +361,55 @@ export const HotelBookingView: React.FC = () => {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'إجمالي الحجوزات' : 'Total Bookings'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'إجمالي الحجوزات' : 'Total Bookings'}</span>
             <CalendarCheck2 className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">{totalBookingsCount}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
             <span className="text-emerald-500 font-bold">{confirmedCount}</span> Confirmed · <span className="text-blue-500 font-bold">{checkedInCount}</span> In-House
           </div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'إجمالي الإيرادات' : 'Gross Revenue'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'إجمالي الإيرادات' : 'Gross Revenue'}</span>
             <DollarSign className="w-4 h-4 text-purple-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
             {convertAmount(totalHotelRevenueQAR).formatted}
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Direct hotel room sales</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Direct hotel room sales</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'عمولة الشركة' : 'Agency Commission'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'عمولة الشركة' : 'Agency Commission'}</span>
             <BadgePercent className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-black text-amber-600 dark:text-amber-400">
             {convertAmount(totalCommissionEarnedQAR).formatted}
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Accrued agency profit</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Accrued agency profit</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'الفنادق النشطة' : 'Partner Hotels'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'الفنادق النشطة' : 'Partner Hotels'}</span>
             <Building2 className="w-4 h-4 text-blue-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">{hotelVendors.length}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Qatar luxury properties</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Qatar luxury properties</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">{isRtl ? 'مكاتب الوكلاء' : 'Lobby Agent Desks'}</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider">{isRtl ? 'مكاتب الوكلاء' : 'Lobby Agent Desks'}</span>
             <Store className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
             {hotelVendors.reduce((acc, v) => acc + (v.desks?.length || 0), 0)}
           </div>
-          <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">On-site Concierge Desks</div>
+          <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">On-site Concierge Desks</div>
         </div>
       </div>
 
@@ -468,7 +468,7 @@ export const HotelBookingView: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left rtl:text-right">
-            <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold border-b border-slate-200 dark:border-slate-800">
+            <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase text-[12px] font-bold border-b border-slate-200 dark:border-slate-800">
               <tr>
                 <th className="py-3 px-4">Conf. Code</th>
                 <th className="py-3 px-4">Hotel & Room Category</th>
@@ -506,7 +506,7 @@ export const HotelBookingView: React.FC = () => {
                           )}
                         </button>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-mono block">{booking.createdAt}</span>
+                      <span className="text-[11px] text-slate-400 font-mono block">{booking.createdAt}</span>
                     </td>
 
                     {/* Hotel & Room Category */}
@@ -515,7 +515,7 @@ export const HotelBookingView: React.FC = () => {
                         <Building2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                         <span>{booking.hotelName}</span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium pl-4.5 rtl:pl-0 rtl:pr-4.5">
+                      <div className="text-[12px] text-slate-500 dark:text-slate-400 font-medium pl-4.5 rtl:pl-0 rtl:pr-4.5">
                         {booking.roomType} ({booking.roomsCount || 1} room)
                       </div>
                     </td>
@@ -523,7 +523,7 @@ export const HotelBookingView: React.FC = () => {
                     {/* Guest & Pax */}
                     <td className="py-3.5 px-4">
                       <div className="font-extrabold text-slate-800 dark:text-slate-200">{booking.guestName}</div>
-                      <div className="text-[10px] text-slate-400 flex items-center gap-1.5">
+                      <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
                         <span>{booking.guestNationality}</span>
                         <span>·</span>
                         <span>
@@ -534,17 +534,17 @@ export const HotelBookingView: React.FC = () => {
 
                     {/* Dates & Nights */}
                     <td className="py-3.5 px-4">
-                      <div className="font-mono font-medium text-slate-800 dark:text-slate-200 text-[11px]">
+                      <div className="font-mono font-medium text-slate-800 dark:text-slate-200 text-[12px]">
                         {booking.checkInDate} <span className="text-slate-400">→</span> {booking.checkOutDate}
                       </div>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-mono">
+                      <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-mono">
                         {booking.nights} Nights
                       </span>
                     </td>
 
                     {/* Meal Plan */}
                     <td className="py-3.5 px-4">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold">
                         {booking.mealPlan}
                       </span>
                     </td>
@@ -554,26 +554,26 @@ export const HotelBookingView: React.FC = () => {
                       <div className="font-mono font-extrabold text-slate-900 dark:text-white">
                         {convertAmount(booking.totalQAR).formatted}
                       </div>
-                      <div className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                      <div className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
                         Comm: +{convertAmount(booking.commissionEarnedQAR).formatted} ({booking.commissionRate}%)
                       </div>
                     </td>
 
                     {/* Agent Desk Station */}
                     <td className="py-3.5 px-4">
-                      <div className="flex items-center gap-1 text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-1 text-[12px] font-medium text-slate-700 dark:text-slate-300">
                         <Store className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                         <span className="truncate max-w-[130px]">{booking.deskCode || 'Hotel Lobby Desk'}</span>
                       </div>
                       {booking.agentName && (
-                        <div className="text-[10px] text-slate-400 pl-4.5 rtl:pl-0 rtl:pr-4.5">{booking.agentName}</div>
+                        <div className="text-[11px] text-slate-400 pl-4.5 rtl:pl-0 rtl:pr-4.5">{booking.agentName}</div>
                       )}
                     </td>
 
                     {/* Status Badge */}
                     <td className="py-3.5 px-4">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                        className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
                           booking.bookingStatus === 'Confirmed'
                             ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800'
                             : booking.bookingStatus === 'Checked In'
@@ -725,7 +725,7 @@ export const HotelBookingView: React.FC = () => {
                 </div>
 
                 {activeRoomOption && (
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                  <div className="text-[12px] text-slate-500 dark:text-slate-400 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
                     <span className="font-semibold text-slate-700 dark:text-slate-300">Room Details: </span>
                     {activeRoomOption.description} · Base Rate: <strong className="text-slate-900 dark:text-white font-mono">{convertAmount(activeRoomOption.ratePerNightQAR).formatted}</strong> per night.
                   </div>
@@ -983,7 +983,7 @@ export const HotelBookingView: React.FC = () => {
               {/* Price Breakdown Banner */}
               <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-emerald-800 dark:text-emerald-300 tracking-wider">
+                  <span className="text-[11px] uppercase font-bold text-emerald-800 dark:text-emerald-300 tracking-wider">
                     Calculated Reservation Total
                   </span>
                   <div className="flex items-baseline gap-2">
@@ -996,18 +996,18 @@ export const HotelBookingView: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-[12px] text-slate-500 dark:text-slate-400">
                     {convertAmount(nightlyRate).formatted}/nt × {calculatedNights} nights × {roomsCount} room(s)
                     {vipDiscountPercentage > 0 ? ` · ${vipDiscountPercentage}% VIP discount (-${convertAmount(discountAmountQAR).formatted})` : ''}
                   </div>
                 </div>
 
                 <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/80 text-right shrink-0">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Agency Accrued Commission</span>
+                  <span className="text-[11px] text-slate-400 block font-semibold">Agency Accrued Commission</span>
                   <span className="text-base font-black text-emerald-600 dark:text-emerald-400 font-mono">
                     +{convertAmount(commissionEarnedQAR).formatted}
                   </span>
-                  <span className="text-[10px] text-slate-500 block">({commissionPercentage}% contract rate)</span>
+                  <span className="text-[11px] text-slate-500 block">({commissionPercentage}% contract rate)</span>
                 </div>
               </div>
 
@@ -1047,7 +1047,7 @@ export const HotelBookingView: React.FC = () => {
 
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-amber-200">
+                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-amber-200">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Official Qatar Hotel Reservation Voucher</span>
                   </div>
@@ -1059,7 +1059,7 @@ export const HotelBookingView: React.FC = () => {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] uppercase text-amber-200 font-mono block">Confirmation Code</span>
+                  <span className="text-[11px] uppercase text-amber-200 font-mono block">Confirmation Code</span>
                   <span className="text-base font-black font-mono tracking-wider bg-white/20 px-2.5 py-1 rounded-lg inline-block">
                     {activeVoucherBooking.confirmationCode}
                   </span>
@@ -1072,19 +1072,19 @@ export const HotelBookingView: React.FC = () => {
               {/* Guest & Room Grid */}
               <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
                 <div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Lead Guest Name</span>
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Lead Guest Name</span>
                   <span className="font-extrabold text-sm text-slate-900 dark:text-white block mt-0.5">
                     {activeVoucherBooking.guestName}
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono">{activeVoucherBooking.guestPhone}</span>
+                  <span className="text-[12px] text-slate-500 font-mono">{activeVoucherBooking.guestPhone}</span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Room Category</span>
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Room Category</span>
                   <span className="font-extrabold text-xs text-slate-900 dark:text-white block mt-0.5">
                     {activeVoucherBooking.roomType}
                   </span>
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
                     {activeVoucherBooking.mealPlan}
                   </span>
                 </div>
@@ -1093,11 +1093,11 @@ export const HotelBookingView: React.FC = () => {
               {/* Check-in & Check-out Timeline */}
               <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/50 flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-400">Check-In</span>
+                  <span className="text-[11px] uppercase font-bold text-amber-700 dark:text-amber-400">Check-In</span>
                   <div className="font-mono font-black text-sm text-slate-900 dark:text-white">
                     {activeVoucherBooking.checkInDate}
                   </div>
-                  <span className="text-[10px] text-slate-400">From 15:00 PM</span>
+                  <span className="text-[11px] text-slate-400">From 15:00 PM</span>
                 </div>
 
                 <div className="text-center px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-mono font-bold text-xs">
@@ -1105,11 +1105,11 @@ export const HotelBookingView: React.FC = () => {
                 </div>
 
                 <div className="text-right space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-400">Check-Out</span>
+                  <span className="text-[11px] uppercase font-bold text-amber-700 dark:text-amber-400">Check-Out</span>
                   <div className="font-mono font-black text-sm text-slate-900 dark:text-white">
                     {activeVoucherBooking.checkOutDate}
                   </div>
-                  <span className="text-[10px] text-slate-400">Until 12:00 PM</span>
+                  <span className="text-[11px] text-slate-400">Until 12:00 PM</span>
                 </div>
               </div>
 
@@ -1120,23 +1120,23 @@ export const HotelBookingView: React.FC = () => {
                     <QrCode className="w-4 h-4 text-emerald-500" />
                     <span>Front Desk QR Check-In</span>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[12px] text-slate-500 dark:text-slate-400">
                     Present this voucher or QR code upon arrival at the hotel front desk along with your passport / QID.
                   </p>
-                  <div className="text-[10px] text-slate-400 font-mono">
+                  <div className="text-[11px] text-slate-400 font-mono">
                     Stationed Agent Desk: {activeVoucherBooking.deskCode || 'Hotel Lobby Desk'}
                   </div>
                 </div>
 
                 <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0 text-center shadow-xs">
                   <QrCode className="w-16 h-16 text-slate-900 dark:text-white" />
-                  <span className="text-[9px] font-mono font-bold text-slate-400 block mt-1">VERIFIED</span>
+                  <span className="text-[10px] font-mono font-bold text-slate-400 block mt-1">VERIFIED</span>
                 </div>
               </div>
 
               {/* Special Requests */}
               {activeVoucherBooking.specialRequests && (
-                <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-300">
+                <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-[12px] text-slate-700 dark:text-slate-300">
                   <span className="font-bold">Special Notes: </span>
                   {activeVoucherBooking.specialRequests}
                 </div>
@@ -1145,13 +1145,13 @@ export const HotelBookingView: React.FC = () => {
               {/* Price Settlement */}
               <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-semibold">Total Paid & Verified</span>
+                  <span className="text-[11px] text-slate-400 uppercase font-semibold">Total Paid & Verified</span>
                   <div className="text-xl font-black text-slate-900 dark:text-white font-mono">
                     {convertAmount(activeVoucherBooking.totalQAR).formatted}
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400 uppercase font-semibold">Payment Method</span>
+                  <span className="text-[11px] text-slate-400 uppercase font-semibold">Payment Method</span>
                   <div className="font-bold text-emerald-600 dark:text-emerald-400">{activeVoucherBooking.paymentMethod}</div>
                 </div>
               </div>

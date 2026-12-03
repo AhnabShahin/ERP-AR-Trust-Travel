@@ -107,6 +107,15 @@ export interface CommissionRule {
   appliesTo: string;
 }
 
+// A single settlement line against a booking: an amount in a currency, paid by
+// a given method. Bookings keep an array of these for multi-currency payment.
+export interface PaymentLine {
+  amount: number;
+  currency: string;
+  method: string;
+  reference?: string;
+}
+
 export interface Booking {
   id: string;
   pnr: string;
@@ -127,6 +136,10 @@ export interface Booking {
   totalQAR: number;
   paymentCurrency: Currency;
   paymentMethod: 'Cash' | 'POS Card' | 'Payment Link' | 'Prepaid OTA' | 'Website Online Gateway';
+  // Multi-currency settlement: a booking can be paid across several lines, each
+  // with its own amount + currency + method (e.g. 60 GBP cash + 15 USD cash).
+  // The first line mirrors totalQAR/paymentCurrency/paymentMethod above.
+  payments?: PaymentLine[];
   driverId: string;
   driverName: string;
   driverVehicle?: string; // deprecated — use vehicleId/vehicleName (per-trip vehicle)
@@ -156,6 +169,96 @@ export interface Booking {
   startedAt?: string;
   completedAt?: string;
   invoiceId?: string;
+}
+
+// ---- Tour Booking (dedicated table, NOT the unified Booking) ------------
+
+export const TOUR_BOOKING_STATUSES = [
+  'Pending',
+  'Confirmed',
+  'On Trip',
+  'Completed',
+  'Cancelled',
+] as const;
+export type TourBookingStatus = (typeof TOUR_BOOKING_STATUSES)[number];
+
+/** One payment line on a tour booking: a method and how much was paid on it.
+ *  Currency is the booking-level `currency`, so it isn't repeated per line. */
+export interface TourPaymentLine {
+  method: string;
+  amount: number;
+}
+
+export interface TourBooking extends Partial<AuditMeta> {
+  id: string;
+  customerId?: string; // links a User with role = customer
+  customerName?: string;
+  refName: string; // reference name the agent writes
+  startAt: string; // ISO datetime
+  endAt: string; // ISO datetime
+  hotelId?: string;
+  hotelName: string;
+  totalPax: number;
+  tourTypeId?: string;
+  tourType: string; // ServiceCategory name (serviceType = "Tour Service")
+  duration?: number; // hours as a decimal, e.g. 2.5 = 2 h 30 m
+  amount: number;
+  currency: string; // plain code, e.g. "QAR" | "BDT" (no FK)
+  payments?: TourPaymentLine[];
+  discount?: number;
+  driverId?: string;
+  driverName?: string;
+  bookingSource?: string; // "airport" | "hotel" | "online-platform" (plain text)
+  srcId?: string; // id of the chosen source (desk / hotel / platform)
+  srcName?: string; // display name of the chosen source
+  status: TourBookingStatus;
+  notes?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+// ---- Transfer Booking (dedicated table — pick-up & drop-off) ------------
+
+export const TRANSFER_BOOKING_STATUSES = [
+  'Pending',
+  'Confirmed',
+  'On Trip',
+  'Completed',
+  'Cancelled',
+] as const;
+export type TransferBookingStatus = (typeof TRANSFER_BOOKING_STATUSES)[number];
+
+export interface TransferBooking extends Partial<AuditMeta> {
+  id: string;
+  refNo?: string; // reference number
+  startAt: string; // pickup date-time (ISO)
+  endAt?: string; // auto-stamped on Completed; read-only in UI
+  status: TransferBookingStatus;
+  transferTypeId?: string; // ServiceCategory, serviceType = "Transfer Service"
+  transferType?: string;
+  flightNo?: string;
+  passportNo?: string;
+  hotelId?: string;
+  hotelName?: string;
+  customerId?: string;
+  customerName?: string;
+  phone?: string; // passenger contact number
+  pax?: number;
+  luggage?: number;
+  vehicleId?: string;
+  vehicleName?: string;
+  driverId?: string;
+  driverName?: string;
+  bookingSource?: string; // "airport" | "hotel" | "online-platform" (transfer partner)
+  srcId?: string;
+  srcName?: string;
+  amount?: number;
+  currency?: string; // plain code
+  payments?: TourPaymentLine[];
+  discount?: number;
+  notes?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 // ---- Billing: payment accounts + invoices (BizBill-style) ---------------
@@ -325,6 +428,9 @@ export interface TourPackage {
   category: string;
   duration: string;
   priceQAR: number;
+  // Currency the price is set in (QAR | USD | GBP | EUR | INR | …). Services
+  // are no longer QAR-locked: `priceQAR` holds the amount in this currency.
+  priceCurrency?: string;
   description: string;
   descriptionAr: string;
   pickupLocation: string;

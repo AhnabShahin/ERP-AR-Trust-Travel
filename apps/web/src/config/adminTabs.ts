@@ -12,6 +12,8 @@ export const DEFAULT_TAB = 'dashboard';
 export const KNOWN_TABS = [
   'dashboard',
   'bookings',
+  'tour-bookings',
+  'transfer-bookings',
   'invoices',
   'payment-accounts',
   'hotel-bookings',

@@ -20,6 +20,7 @@ import { PublicUIProvider, usePublicUI } from './PublicUIProvider';
 import { SiteContentProvider } from '../../context/SiteContentContext';
 import { WebsiteHeader, PublicPageSlug } from '../common/WebsiteHeader';
 import { WebsiteFooter } from '../common/WebsiteFooter';
+import { DatabaseOfflineNotice } from '../common/DatabaseOfflineNotice';
 import { getRoleDashboardSlug } from '../../utils/roleSlugs';
 
 function slugFromPathname(pathname: string): PublicPageSlug {
@@ -44,7 +45,7 @@ const PublicChrome: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 
   const { websiteLang, setWebsiteLang } = useWebsiteLanguage();
   const { openBookingDrawer, openAuthDrawer } = usePublicUI();
-  const { isAuthenticated, currentRole } = useApp();
+  const { isAuthenticated, currentRole, apiReachable } = useApp();
 
   const navigate = (next: PublicPageSlug) => {
     router.push(next === 'home' ? '/' : `/${next}`);
@@ -67,7 +68,9 @@ const PublicChrome: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         onSelectWebsiteLang={setWebsiteLang}
       />
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        {apiReachable ? children : <DatabaseOfflineNotice lang="en" />}
+      </main>
 
       <WebsiteFooter onNavigate={navigate} onNavigateToAuth={goToConsole} />
     </div>

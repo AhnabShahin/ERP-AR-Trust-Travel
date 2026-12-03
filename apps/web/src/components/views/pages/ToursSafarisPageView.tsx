@@ -156,13 +156,13 @@ export const ToursSafarisPageView: React.FC<ToursSafarisPageViewProps> = ({
 
                     {/* Badge */}
                     {tour.badge && (
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#05161D]/90 text-[#E7CF8A] border border-[#C0AB6F]/50 shadow-md">
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#05161D]/90 text-[#E7CF8A] border border-[#C0AB6F]/50 shadow-md">
                         {tour.badge}
                       </span>
                     )}
 
                     {/* Category pill */}
-                    <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-[#0D3A48]/90 text-white backdrop-blur-sm">
+                    <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-[#0D3A48]/90 text-white backdrop-blur-sm">
                       {tour.category}
                     </span>
 
@@ -170,7 +170,7 @@ export const ToursSafarisPageView: React.FC<ToursSafarisPageViewProps> = ({
                     <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[#E7CF8A] text-xs font-bold border border-white/10">
                       <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
                       <span>{tour.rating}</span>
-                      <span className="text-[10px] text-slate-300 font-normal">({tour.reviewCount})</span>
+                      <span className="text-[11px] text-slate-300 font-normal">({tour.reviewCount})</span>
                     </div>
                   </div>
 
@@ -218,17 +218,17 @@ export const ToursSafarisPageView: React.FC<ToursSafarisPageViewProps> = ({
                 <div className="p-6 pt-0">
                   <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                      <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                         {t.common.startingFrom}
                       </span>
                       <div className="flex items-baseline gap-1">
                         <span className="text-2xl font-black text-slate-900 dark:text-white">
                           {formatPrice(tour.priceQAR)}
                         </span>
-                        <span className="text-[10px] text-slate-400">/ {t.common.perPerson}</span>
+                        <span className="text-[11px] text-slate-400">/ {t.common.perPerson}</span>
                       </div>
                       {selectedCurrency.code !== 'QAR' && (
-                        <span className="text-[9px] text-slate-400 font-mono block">
+                        <span className="text-[10px] text-slate-400 font-mono block">
                           ≈ QAR {tour.priceQAR}
                         </span>
                       )}

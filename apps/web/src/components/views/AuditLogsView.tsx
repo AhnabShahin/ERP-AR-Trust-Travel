@@ -90,7 +90,7 @@ export const AuditLogsView: React.FC = () => {
               <DollarSign className="w-4 h-4 text-emerald-500" />
               <span>Official Qatar Central Bank (QCB) Peg & FX Override</span>
             </h3>
-            <span className="text-[10px] font-mono text-slate-500">
+            <span className="text-[11px] font-mono text-slate-500">
               Affects all Agent Desk POS conversions & multi-currency ledgers
             </span>
           </div>
@@ -182,7 +182,7 @@ export const AuditLogsView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left rtl:text-right border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[12px] font-semibold text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-4">Event ID & Timestamp</th>
                 <th className="py-3 px-4">Actor & Role</th>
                 <th className="py-3 px-4">Action</th>
@@ -196,12 +196,12 @@ export const AuditLogsView: React.FC = () => {
                 <tr key={log.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
                   <td className="py-3 px-4 font-mono">
                     <span className="font-bold text-slate-900 dark:text-white">{log.id}</span>
-                    <div className="text-[10px] text-slate-400">{log.timestamp}</div>
+                    <div className="text-[11px] text-slate-400">{log.timestamp}</div>
                   </td>
 
                   <td className="py-3 px-4">
                     <div className="font-semibold text-slate-900 dark:text-white">{log.actor}</div>
-                    <div className="text-[10px] text-slate-400 font-mono">{log.role}</div>
+                    <div className="text-[11px] text-slate-400 font-mono">{log.role}</div>
                   </td>
 
                   <td className="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
@@ -209,17 +209,17 @@ export const AuditLogsView: React.FC = () => {
                   </td>
 
                   <td className="py-3 px-4">
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {log.category}
                     </span>
                   </td>
 
-                  <td className="py-3 px-4 text-slate-600 dark:text-slate-300 text-[11px] max-w-md">
+                  <td className="py-3 px-4 text-slate-600 dark:text-slate-300 text-[12px] max-w-md">
                     {log.details}
                   </td>
 
                   <td className="py-3 px-4 text-center">
-                    <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                    <span className="text-[11px] font-bold font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                       {log.status}
                     </span>
                   </td>

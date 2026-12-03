@@ -107,7 +107,7 @@ export function InvoiceBillingSettings() {
         <L label="Default terms"><textarea rows={2} className={inputCls} value={profile.defaultTerms || ''} onChange={(e) => set({ defaultTerms: e.target.value })} /></L>
       </div>
 
-      <p className="text-[11px] text-slate-400">
+      <p className="text-[12px] text-slate-400">
         The invoice prefix applies to the <b>next</b> invoice you create; existing numbers don&apos;t change.
       </p>
 

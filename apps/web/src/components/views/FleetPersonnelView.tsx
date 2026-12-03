@@ -548,29 +548,29 @@ export const FleetPersonnelView: React.FC = () => {
           {/* Fleet Operational Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Drivers</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Total Drivers</span>
               <div className="text-lg font-black text-slate-900 dark:text-white mt-0.5">{drivers.length} Drivers</div>
-              <span className="text-[10px] text-slate-500">{firstPartyCount} in-house · {thirdPartyCount} 3rd-party</span>
+              <span className="text-[11px] text-slate-500">{firstPartyCount} in-house · {thirdPartyCount} 3rd-party</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-500 block">On Trip</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-500 block">On Trip</span>
               <div className="text-lg font-black text-blue-600 dark:text-blue-400 mt-0.5">{onTripCount} Active</div>
-              <span className="text-[10px] text-slate-500">Currently dispatched</span>
+              <span className="text-[11px] text-slate-500">Currently dispatched</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">Available</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-500 block">Available</span>
               <div className="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5">{availableCount} Ready</div>
-              <span className="text-[10px] text-slate-500">Free to assign</span>
+              <span className="text-[11px] text-slate-500">Free to assign</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-500 block">Third-Party</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-purple-500 block">Third-Party</span>
               <div className="text-lg font-black text-purple-600 dark:text-purple-400 mt-0.5">{thirdPartyCount} Drivers</div>
-              <span className="text-[10px] text-slate-500">Contracted / external</span>
+              <span className="text-[11px] text-slate-500">Contracted / external</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs col-span-2 sm:col-span-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-500 block">Fleet Utilization</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500 block">Fleet Utilization</span>
               <div className="text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5">{activeUtilization}%</div>
-              <span className="text-[10px] text-slate-500">{offDutyCount} off duty / maint.</span>
+              <span className="text-[11px] text-slate-500">{offDutyCount} off duty / maint.</span>
             </div>
           </div>
 
@@ -628,7 +628,7 @@ export const FleetPersonnelView: React.FC = () => {
                   title="Card Grid View"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline text-[11px]">Cards</span>
+                  <span className="hidden sm:inline text-[12px]">Cards</span>
                 </button>
                 <button
                   type="button"
@@ -641,7 +641,7 @@ export const FleetPersonnelView: React.FC = () => {
                   title="List Table View"
                 >
                   <List className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline text-[11px]">List</span>
+                  <span className="hidden sm:inline text-[12px]">List</span>
                 </button>
               </div>
             </div>
@@ -667,7 +667,7 @@ export const FleetPersonnelView: React.FC = () => {
                       </h4>
                       <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                         <span
-                          className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
+                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
                             d.driverType === 'third-party'
                               ? 'bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300'
                               : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
@@ -676,7 +676,7 @@ export const FleetPersonnelView: React.FC = () => {
                           {d.driverType === 'third-party' ? '3rd-party' : 'In-house'}
                         </span>
                         {d.driverType === 'third-party' && d.company && (
-                          <span className="text-[10px] text-slate-400 font-medium truncate max-w-[110px]">{d.company}</span>
+                          <span className="text-[11px] text-slate-400 font-medium truncate max-w-[110px]">{d.company}</span>
                         )}
                       </div>
                     </div>
@@ -714,16 +714,16 @@ export const FleetPersonnelView: React.FC = () => {
                       <span>{d.phone}</span>
                     </a>
                     {d.vehicle ? (
-                      <div className="flex items-center gap-1 text-[10px] text-slate-500" title="Default paired vehicle (assigned per-trip on booking)">
+                      <div className="flex items-center gap-1 text-[11px] text-slate-500" title="Default paired vehicle (assigned per-trip on booking)">
                         <Car className="w-3 h-3 text-slate-400" />
                         <span className="truncate max-w-[120px]">{d.vehicle}{d.plateNumber ? ` · ${d.plateNumber}` : ''}</span>
                       </div>
                     ) : (
-                      <span className="text-[10px] text-slate-400 italic">No default vehicle</span>
+                      <span className="text-[11px] text-slate-400 italic">No default vehicle</span>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200/50 dark:border-slate-700/50">
+                  <div className="flex items-center gap-1.5 text-[12px] text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200/50 dark:border-slate-700/50">
                     <MapPin className="w-3 h-3 text-emerald-500 shrink-0" />
                     <span className="truncate">{d.location}</span>
                   </div>
@@ -731,13 +731,13 @@ export const FleetPersonnelView: React.FC = () => {
 
                 {/* Mission Status */}
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-[12px]">
                     <span className="text-slate-400 font-medium">Duty Assignment:</span>
-                    <span className="font-mono text-slate-500 text-[10px]">
+                    <span className="font-mono text-slate-500 text-[11px]">
                       ★ {d.rating} ({d.totalTripsToday} trips)
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed bg-slate-50/50 dark:bg-slate-800/30 p-2 rounded-xl">
+                  <p className="text-[12px] text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed bg-slate-50/50 dark:bg-slate-800/30 p-2 rounded-xl">
                     {d.currentMission || 'Awaiting dispatch assignment from operations desk.'}
                   </p>
                 </div>
@@ -750,7 +750,7 @@ export const FleetPersonnelView: React.FC = () => {
                         <select
                           value={d.status}
                           onChange={(e) => updateDriverStatus(d.id, e.target.value as any)}
-                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full cursor-pointer appearance-none pr-5 ${getStatusBadgeClass(
+                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full cursor-pointer appearance-none pr-5 ${getStatusBadgeClass(
                             d.status
                           )}`}
                         >
@@ -763,13 +763,13 @@ export const FleetPersonnelView: React.FC = () => {
                         <ChevronDown className="w-2.5 h-2.5 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none opacity-60" />
                       </div>
                     ) : (
-                      <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${getStatusBadgeClass(d.status)}`}>
+                      <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${getStatusBadgeClass(d.status)}`}>
                         {d.status}
                       </span>
                     )}
                   </div>
 
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-[11px] font-mono text-slate-400">
                     {d.activePassengers ? `${d.activePassengers} Pax aboard` : 'Empty / Staged'}
                   </span>
                 </div>
@@ -782,7 +782,7 @@ export const FleetPersonnelView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 text-[12px] font-bold text-slate-500 uppercase tracking-wider font-mono">
                     <th className="py-3.5 px-4">Driver & Rating</th>
                     <th className="py-3.5 px-4">Vehicle Specs</th>
                     <th className="py-3.5 px-4">Qatar Plate & Type</th>
@@ -808,7 +808,7 @@ export const FleetPersonnelView: React.FC = () => {
                             <span className="font-bold text-slate-900 dark:text-white block">
                               {d.name}
                             </span>
-                            <span className="text-[11px] text-slate-400 font-mono">
+                            <span className="text-[12px] text-slate-400 font-mono">
                               ★ {d.rating} · {d.phone}
                             </span>
                           </div>
@@ -823,7 +823,7 @@ export const FleetPersonnelView: React.FC = () => {
                         <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-bold text-slate-700 dark:text-slate-300">
                           {d.plateNumber}
                         </span>
-                        <span className="text-[10px] text-slate-400 block mt-0.5">
+                        <span className="text-[11px] text-slate-400 block mt-0.5">
                           {d.vehicleType}
                         </span>
                       </td>
@@ -836,7 +836,7 @@ export const FleetPersonnelView: React.FC = () => {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${getStatusBadgeClass(d.status)}`}>
+                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${getStatusBadgeClass(d.status)}`}>
                           {d.status}
                         </span>
                       </td>
@@ -883,32 +883,32 @@ export const FleetPersonnelView: React.FC = () => {
           {/* Fleet Composition Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Fleet Models</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Total Fleet Models</span>
               <div className="text-lg font-black text-slate-900 dark:text-white mt-0.5">{fleetVehicles.length} Vehicles</div>
-              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
                 <Globe className="w-3 h-3" />
                 <span>Synced with Website</span>
               </span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-500 block">VIP Luxury & Sedans</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-purple-500 block">VIP Luxury & Sedans</span>
               <div className="text-lg font-black text-purple-600 dark:text-purple-400 mt-0.5">{vipLuxuryCount} Models</div>
-              <span className="text-[10px] text-slate-500">V-Class, B70, K5, Changan</span>
+              <span className="text-[11px] text-slate-500">V-Class, B70, K5, Changan</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-500 block">Safari 4x4 SUVs</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500 block">Safari 4x4 SUVs</span>
               <div className="text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5">{safari4x4Count} Models</div>
-              <span className="text-[10px] text-slate-500">Land Cruiser VXR/GR</span>
+              <span className="text-[11px] text-slate-500">Land Cruiser VXR/GR</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-500 block">Family MPVs & Vans</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-500 block">Family MPVs & Vans</span>
               <div className="text-lg font-black text-blue-600 dark:text-blue-400 mt-0.5">{mpvVanCount} Models</div>
-              <span className="text-[10px] text-slate-500">Staria, Carnival, Veloz, etc.</span>
+              <span className="text-[11px] text-slate-500">Staria, Carnival, Veloz, etc.</span>
             </div>
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs col-span-2 sm:col-span-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">Buses & Coaches</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-500 block">Buses & Coaches</span>
               <div className="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5">{coachBusCount} Models</div>
-              <span className="text-[10px] text-slate-500">Coaster (22) & Coach (35)</span>
+              <span className="text-[11px] text-slate-500">Coaster (22) & Coach (35)</span>
             </div>
           </div>
 
@@ -958,7 +958,7 @@ export const FleetPersonnelView: React.FC = () => {
                   title="Card Grid View"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline text-[11px]">Cards</span>
+                  <span className="hidden sm:inline text-[12px]">Cards</span>
                 </button>
                 <button
                   type="button"
@@ -971,7 +971,7 @@ export const FleetPersonnelView: React.FC = () => {
                   title="List Table View"
                 >
                   <List className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline text-[11px]">List</span>
+                  <span className="hidden sm:inline text-[12px]">List</span>
                 </button>
               </div>
 
@@ -1012,16 +1012,16 @@ export const FleetPersonnelView: React.FC = () => {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                         <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                          <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#05161D]/80 backdrop-blur-md text-amber-400 border border-amber-400/20 shadow-xs">
+                          <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#05161D]/80 backdrop-blur-md text-amber-400 border border-amber-400/20 shadow-xs">
                             {v.category}
                           </span>
                           {v.showOnWebsite !== false ? (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/90 text-white shadow-xs flex items-center gap-1">
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/90 text-white shadow-xs flex items-center gap-1">
                               <Globe className="w-2.5 h-2.5" />
                               <span>Live on Website</span>
                             </span>
                           ) : (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 shadow-xs">
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 shadow-xs">
                               Hidden
                             </span>
                           )}
@@ -1032,7 +1032,7 @@ export const FleetPersonnelView: React.FC = () => {
                           <div className="bg-emerald-600/95 backdrop-blur-md text-white font-extrabold text-xs px-2.5 py-1 rounded-xl shadow-md">
                             {convertAmount(v.priceQAR).formatted}
                           </div>
-                          <span className="text-[9px] font-bold text-slate-300 block drop-shadow-sm mt-0.5">
+                          <span className="text-[10px] font-bold text-slate-300 block drop-shadow-sm mt-0.5">
                             {v.rateType}
                           </span>
                         </div>
@@ -1045,7 +1045,7 @@ export const FleetPersonnelView: React.FC = () => {
                             {v.name}
                           </h3>
                           {v.nameAr && (
-                            <p className="text-[11px] text-slate-400 font-medium">
+                            <p className="text-[12px] text-slate-400 font-medium">
                               {v.nameAr}
                             </p>
                           )}
@@ -1054,7 +1054,7 @@ export const FleetPersonnelView: React.FC = () => {
                           </p>
                           <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
                             <span
-                              className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
+                              className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
                                 (v.status || 'Available') === 'On Trip'
                                   ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
                                   : (v.status || 'Available') === 'Maintenance'
@@ -1067,7 +1067,7 @@ export const FleetPersonnelView: React.FC = () => {
                               {v.status || 'Available'}
                             </span>
                             {v.ownership === 'third-party' && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
                                 3rd-party
                               </span>
                             )}
@@ -1085,7 +1085,7 @@ export const FleetPersonnelView: React.FC = () => {
                             <span>{v.luggage} Bags</span>
                           </span>
                           {v.plateNumber && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-mono">
+                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-mono">
                               {v.plateNumber}
                             </span>
                           )}
@@ -1097,13 +1097,13 @@ export const FleetPersonnelView: React.FC = () => {
                             {v.features.slice(0, 3).map((feat, idx) => (
                               <span
                                 key={idx}
-                                className="text-[10px] px-2 py-0.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border border-slate-200/50 dark:border-slate-700/50"
+                                className="text-[11px] px-2 py-0.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border border-slate-200/50 dark:border-slate-700/50"
                               >
                                 {feat}
                               </span>
                             ))}
                             {v.features.length > 3 && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-400">
+                              <span className="text-[11px] px-1.5 py-0.5 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-400">
                                 +{v.features.length - 3}
                               </span>
                             )}
@@ -1113,11 +1113,11 @@ export const FleetPersonnelView: React.FC = () => {
                         {/* Assigned Driver Box */}
                         <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-xs flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center text-[10px]">
+                            <div className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center text-[11px]">
                               {assignedDriver ? assignedDriver.name.charAt(0) : '—'}
                             </div>
                             <div>
-                              <span className="text-[10px] text-slate-400 block uppercase font-bold">
+                              <span className="text-[11px] text-slate-400 block uppercase font-bold">
                                 Assigned Driver
                               </span>
                               <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">
@@ -1126,7 +1126,7 @@ export const FleetPersonnelView: React.FC = () => {
                             </div>
                           </div>
                           {assignedDriver && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">
+                            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">
                               {assignedDriver.status}
                             </span>
                           )}
@@ -1163,7 +1163,7 @@ export const FleetPersonnelView: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-slate-800/30">
+                    <tr className="border-b border-slate-100 dark:border-slate-800 text-[12px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-slate-800/30">
                       <th className="py-3 px-4">Vehicle Model</th>
                       <th className="py-3 px-4">Category</th>
                       <th className="py-3 px-4">Capacity</th>
@@ -1185,12 +1185,12 @@ export const FleetPersonnelView: React.FC = () => {
                             />
                             <div>
                               <span className="font-bold text-slate-900 dark:text-white block">{v.name}</span>
-                              <span className="text-[11px] text-slate-400">{v.idealFor}</span>
+                              <span className="text-[12px] text-slate-400">{v.idealFor}</span>
                             </div>
                           </div>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                             {v.category}
                           </span>
                         </td>
@@ -1201,23 +1201,23 @@ export const FleetPersonnelView: React.FC = () => {
                         </td>
                         <td className="py-3 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
                           {convertAmount(v.priceQAR).formatted}
-                          <span className="text-[10px] text-slate-400 block font-normal">{v.rateType}</span>
+                          <span className="text-[11px] text-slate-400 block font-normal">{v.rateType}</span>
                         </td>
                         <td className="py-3 px-4">
                           <span className="text-slate-800 dark:text-slate-200 font-bold">
                             {v.assignedDriverName || 'Pool Standby'}
                           </span>
                           {v.plateNumber && (
-                            <span className="text-[10px] text-slate-400 block font-mono">{v.plateNumber}</span>
+                            <span className="text-[11px] text-slate-400 block font-mono">{v.plateNumber}</span>
                           )}
                         </td>
                         <td className="py-3 px-4">
                           {v.showOnWebsite !== false ? (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                               Active
                             </span>
                           ) : (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                               Hidden
                             </span>
                           )}
@@ -1263,24 +1263,24 @@ export const FleetPersonnelView: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <span className="font-bold text-xs text-slate-900 dark:text-white block">{g.name}</span>
-                  {g.nameAr && <span className="text-[10px] text-slate-400">{g.nameAr}</span>}
+                  {g.nameAr && <span className="text-[11px] text-slate-400">{g.nameAr}</span>}
                 </div>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
                   {g.status}
                 </span>
               </div>
 
               <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 text-xs space-y-1">
                 <div className="text-slate-700 dark:text-slate-300 font-bold">{g.specialty}</div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[12px] text-slate-500">
                   Languages: <span className="font-medium text-slate-700 dark:text-slate-200">{g.languages.join(', ')}</span>
                 </div>
-                <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono font-bold">
+                <div className="text-[12px] text-emerald-600 dark:text-emerald-400 font-mono font-bold">
                   Accrued Commission: {convertAmount(g.totalCommissionQAR).formatted} (★ {g.rating})
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-500 font-mono">
+              <div className="text-[12px] text-slate-500 font-mono">
                 Phone: {g.phone} · Tours Today: {g.toursLedToday}
               </div>
             </div>
@@ -1383,7 +1383,7 @@ export const FleetPersonnelView: React.FC = () => {
                 )}
               </div>
 
-              <p className="text-[11px] text-slate-400 -mt-1">
+              <p className="text-[12px] text-slate-400 -mt-1">
                 A vehicle is assigned to a driver per-trip on the booking — not stored on the driver. Manage the vehicle fleet in the Vehicle Fleet tab.
               </p>
 
@@ -1630,7 +1630,7 @@ export const FleetPersonnelView: React.FC = () => {
               <div>
                 <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1 flex items-center justify-between">
                   <span>Vehicle Key Features</span>
-                  <span className="text-[10px] text-slate-400">Separate with commas</span>
+                  <span className="text-[11px] text-slate-400">Separate with commas</span>
                 </label>
                 <input
                   type="text"

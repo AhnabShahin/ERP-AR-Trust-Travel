@@ -20,6 +20,17 @@ const createSchema = z.object({
   totalQAR: z.number().nonnegative().default(0),
   paymentCurrency: z.string().default('QAR'),
   paymentMethod: z.string().min(1),
+  // Multi-currency settlement lines: [{ amount, currency, method, reference? }]
+  payments: z
+    .array(
+      z.object({
+        amount: z.number().nonnegative(),
+        currency: z.string().min(1),
+        method: z.string().min(1),
+        reference: z.string().optional(),
+      })
+    )
+    .optional(),
   qrStatus: z.string().default('pending'),
   qrCodeUrl: z.string().optional(),
   voucherSent: z.boolean().optional(),

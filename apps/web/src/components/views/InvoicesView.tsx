@@ -138,7 +138,7 @@ function InvoiceList() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-3 py-1.5 rounded-md text-[11px] font-bold capitalize transition ${
+                className={`px-3 py-1.5 rounded-md text-[12px] font-bold capitalize transition ${
                   filter === f ? 'bg-teal-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
                 }`}
               >
@@ -154,7 +154,7 @@ function InvoiceList() {
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="text-[11px] uppercase tracking-wide text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                <tr className="text-[12px] uppercase tracking-wide text-slate-400 border-b border-slate-100 dark:border-slate-800">
                   <th className="px-4 py-3 font-semibold">Invoice #</th>
                   <th className="px-4 py-3 font-semibold">Invoice To</th>
                   <th className="px-4 py-3 font-semibold">Invoice Date</th>
@@ -180,7 +180,7 @@ function InvoiceList() {
                       <td className="px-4 py-3">{fmtDate(inv.invoiceDate)}</td>
                       <td className="px-4 py-3">{inv.dueDate ? fmtDate(inv.dueDate) : '—'}</td>
                       <td className="px-4 py-3 text-right font-semibold">{money(inv.grandTotal, inv.currency)}</td>
-                      <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}`}>{st.label}</span></td>
+                      <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${st.cls}`}>{st.label}</span></td>
                       <td className="px-4 py-3 text-right text-red-500">{money(inv.balanceDue, inv.currency)}</td>
                       <td className="px-4 py-3 text-right text-emerald-600 dark:text-emerald-400">{money(inv.amountPaid, inv.currency)}</td>
                       <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
@@ -215,7 +215,7 @@ function StatCard({ icon, label, value, tone }: { icon: React.ReactNode; label: 
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex items-center gap-3">
       <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${tones} to-transparent flex items-center justify-center`}>{icon}</div>
       <div>
-        <p className="text-[11px] uppercase tracking-wide text-slate-400 font-semibold">{label}</p>
+        <p className="text-[12px] uppercase tracking-wide text-slate-400 font-semibold">{label}</p>
         <p className="text-lg font-black text-slate-900 dark:text-white">{value}</p>
       </div>
     </div>
@@ -308,7 +308,7 @@ function InvoiceDetail({ id }: { id: string }) {
         <div className="flex items-center gap-2">
           <button onClick={() => router.push('/dashboard/invoices')} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"><ArrowLeft className="w-4 h-4" /></button>
           <h1 className="text-lg font-black text-slate-900 dark:text-white">{invoice.invoiceNumber}</h1>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${STATUS_STYLE[invoiceStatus(invoice)].cls}`}>{STATUS_STYLE[invoiceStatus(invoice)].label}</span>
+          <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${STATUS_STYLE[invoiceStatus(invoice)].cls}`}>{STATUS_STYLE[invoiceStatus(invoice)].label}</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <Action icon={<Link2 className="w-4 h-4" />} label="Invoice Link" onClick={copyLink} tone="teal" />
@@ -328,17 +328,17 @@ function InvoiceDetail({ id }: { id: string }) {
         <div className="flex items-center justify-between mb-3">
           <div>
             <h2 className="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2"><CreditCard className="w-4 h-4 text-teal-500" /> Payment records</h2>
-            <p className="text-[11px] text-slate-500">Track partial and full payments against this invoice.</p>
+            <p className="text-[12px] text-slate-500">Track partial and full payments against this invoice.</p>
           </div>
           <div className="text-right">
-            <p className="text-[10px] uppercase tracking-wide text-slate-400 font-semibold">Balance Due</p>
+            <p className="text-[11px] uppercase tracking-wide text-slate-400 font-semibold">Balance Due</p>
             <p className={`text-base font-black ${invoice.balanceDue > 0 ? 'text-red-500' : 'text-emerald-600 dark:text-emerald-400'}`}>{money(invoice.balanceDue, invoice.currency)}</p>
           </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-[11px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800">
+              <tr className="text-[12px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800">
                 <th className="text-left py-2 font-semibold">Date</th>
                 <th className="text-left py-2 font-semibold">Method</th>
                 <th className="text-left py-2 font-semibold">Note</th>
@@ -620,7 +620,7 @@ function InvoiceForm({ mode, id }: { mode: 'new' | 'edit'; id?: string }) {
           <button onClick={addItem} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center gap-1"><Plus className="w-3.5 h-3.5" /> Add item</button>
         </div>
         <div className="space-y-2">
-          <div className="hidden sm:grid grid-cols-12 gap-2 text-[10px] uppercase text-slate-400 font-semibold px-1">
+          <div className="hidden sm:grid grid-cols-12 gap-2 text-[11px] uppercase text-slate-400 font-semibold px-1">
             <div className="col-span-4">Name / description</div><div className="col-span-1 text-right">Qty</div><div className="col-span-1">Unit</div>
             <div className="col-span-2 text-right">Unit cost</div><div className="col-span-1 text-right">VAT %</div><div className="col-span-2 text-right">Amount</div><div className="col-span-1" />
           </div>
@@ -631,7 +631,7 @@ function InvoiceForm({ mode, id }: { mode: 'new' | 'edit'; id?: string }) {
               <div key={i} className="grid grid-cols-12 gap-2 items-start">
                 <div className="col-span-12 sm:col-span-4 space-y-1">
                   <input value={it.name} onChange={(e) => setItem(i, { name: e.target.value })} placeholder="Item name" className={inputCls} />
-                  <input value={it.description || ''} onChange={(e) => setItem(i, { description: e.target.value })} placeholder="Description (optional)" className={inputCls + ' text-[11px]'} />
+                  <input value={it.description || ''} onChange={(e) => setItem(i, { description: e.target.value })} placeholder="Description (optional)" className={inputCls + ' text-[12px]'} />
                 </div>
                 <input type="number" step="0.01" value={it.qty} onChange={(e) => setItem(i, { qty: Number(e.target.value) })} className={inputCls + ' col-span-4 sm:col-span-1 text-right'} />
                 <input value={it.unit || ''} onChange={(e) => setItem(i, { unit: e.target.value })} placeholder="unit" className={inputCls + ' col-span-4 sm:col-span-1'} />

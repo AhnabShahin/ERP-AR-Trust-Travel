@@ -154,7 +154,7 @@ export function PaymentAccountsView() {
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="text-[11px] uppercase tracking-wide text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                <tr className="text-[12px] uppercase tracking-wide text-slate-400 border-b border-slate-100 dark:border-slate-800">
                   <th className="px-4 py-3 font-semibold">Account Title</th>
                   <th className="px-4 py-3 font-semibold">Opening Date</th>
                   <th className="px-4 py-3 font-semibold">Account Number</th>
@@ -243,7 +243,7 @@ export function PaymentAccountsView() {
                 <input type="number" step="0.01" value={editing.openingBalance ?? 0} onChange={(e) => setEditing({ ...editing, openingBalance: Number(e.target.value) })}
                   className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white" />
                 {editing.id && (
-                  <p className="text-[10px] text-slate-400 mt-1">Editing opening balance does not recompute the current balance.</p>
+                  <p className="text-[11px] text-slate-400 mt-1">Editing opening balance does not recompute the current balance.</p>
                 )}
               </div>
               <div>

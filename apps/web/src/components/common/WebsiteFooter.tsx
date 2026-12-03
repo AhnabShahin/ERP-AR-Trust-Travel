@@ -105,10 +105,10 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                   <Crown className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                   <span>Official Qatar Travel Club</span>
                   <span className="text-[#C0AB6F]/40">|</span>
-                  <span className="font-normal font-mono text-[11px] text-[#E7CF8A]">نادي قطر للسفر</span>
+                  <span className="font-normal font-mono text-[12px] text-[#E7CF8A]">نادي قطر للسفر</span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[12px] font-semibold">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -167,7 +167,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                       <h4 className="text-xs font-bold text-white group-hover:text-[#E7CF8A] transition-colors">
                         {perk.title}
                       </h4>
-                      <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                      <p className="text-[12px] text-slate-400 mt-0.5 leading-snug">
                         {perk.desc}
                       </p>
                     </div>
@@ -184,10 +184,10 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                     ))}
                   </div>
                   <span className="font-bold text-white">4.9 / 5.0</span>
-                  <span className="text-slate-400 text-[11px]">(1,420+ Verified Travelers)</span>
+                  <span className="text-slate-400 text-[12px]">(1,420+ Verified Travelers)</span>
                 </div>
                 <div className="h-3 w-px bg-white/20 hidden sm:block" />
-                <div className="text-[11px] text-slate-300 flex items-center gap-1.5">
+                <div className="text-[12px] text-slate-300 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Licensed by Qatar Tourism: #QTA-QA-8819</span>
                 </div>
@@ -204,7 +204,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] uppercase font-black tracking-widest text-[#E7CF8A] block">
+                      <span className="text-[11px] uppercase font-black tracking-widest text-[#E7CF8A] block">
                         VIP Club Pass
                       </span>
                       <h3 className="text-base font-extrabold text-white">
@@ -213,7 +213,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                     </div>
                   </div>
 
-                  <div className="px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#E7CF8A] text-[10px] font-black uppercase tracking-wider">
+                  <div className="px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#E7CF8A] text-[11px] font-black uppercase tracking-wider">
                     10% OFF VOUCHER
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
 
                     {/* Interest Preferences Selector */}
                     <div>
-                      <label className="text-[11px] uppercase font-bold text-slate-400 tracking-wider block mb-2">
+                      <label className="text-[12px] uppercase font-bold text-slate-400 tracking-wider block mb-2">
                         I am most interested in:
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -255,7 +255,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
 
                     {/* Full Name Input */}
                     <div>
-                      <label className="text-[11px] font-bold text-slate-400 tracking-wider block mb-1.5">
+                      <label className="text-[12px] font-bold text-slate-400 tracking-wider block mb-1.5">
                         Your Name (Optional)
                       </label>
                       <div className="relative">
@@ -272,7 +272,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
 
                     {/* Email Input */}
                     <div>
-                      <label className="text-[11px] font-bold text-slate-400 tracking-wider block mb-1.5">
+                      <label className="text-[12px] font-bold text-slate-400 tracking-wider block mb-1.5">
                         Your Email Address <span className="text-[#D4AF37]">*</span>
                       </label>
                       <div className="relative">
@@ -299,11 +299,11 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                     </button>
 
                     {submitError && (
-                      <p className="text-[10px] text-rose-300 text-center leading-normal">{submitError}</p>
+                      <p className="text-[11px] text-rose-300 text-center leading-normal">{submitError}</p>
                     )}
 
                     {/* Anti-spam Guarantee */}
-                    <p className="text-[10px] text-slate-400 text-center leading-normal">
+                    <p className="text-[11px] text-slate-400 text-center leading-normal">
                       🔒 Zero spam guaranteed. 1-click unsubscribe anytime. Your details are safe with Qatar Tourism licensed operator #QTA-QA-8819.
                     </p>
                   </form>
@@ -324,14 +324,14 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
 
                     {/* Digital Gold Card Display */}
                     <div className="rounded-2xl p-4 bg-gradient-to-br from-[#123E4D] via-[#092B37] to-[#051B22] border border-[#D4AF37]/60 shadow-xl space-y-3">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-[#E7CF8A]">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-[#E7CF8A]">
                         <span>MEMBER TIER: GOLD VIP</span>
                         <span>INTEREST: {selectedInterest}</span>
                       </div>
 
                       <div className="bg-[#031319]/90 border border-dashed border-[#D4AF37]/60 rounded-xl p-3 flex items-center justify-between gap-2">
                         <div>
-                          <span className="text-[9px] uppercase tracking-wider text-slate-400 block font-bold">
+                          <span className="text-[10px] uppercase tracking-wider text-slate-400 block font-bold">
                             Your 10% Discount Voucher Code
                           </span>
                           <span className="text-xl font-mono font-black text-[#E7CF8A] tracking-widest">
@@ -358,7 +358,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                         </button>
                       </div>
 
-                      <p className="text-[11px] text-slate-300 leading-relaxed">
+                      <p className="text-[12px] text-slate-300 leading-relaxed">
                         ✓ Apply <strong className="text-white">QATARVIP10</strong> at booking checkout for an instant 10% discount on any desert safari tour, transit city tour, or airport limousine transfer.
                       </p>
                     </div>
@@ -389,7 +389,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsSubscribed(false)}
-                      className="text-[11px] text-slate-400 hover:text-white transition text-center block w-full underline cursor-pointer"
+                      className="text-[12px] text-slate-400 hover:text-white transition text-center block w-full underline cursor-pointer"
                     >
                       Subscribe another email address
                     </button>
@@ -407,10 +407,10 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
           {/* Company Bio */}
           <div className="space-y-4">
             <BrandLogo size="md" variant="full" />
-            <p className="text-slate-400 leading-relaxed text-[11px]">
+            <p className="text-slate-400 leading-relaxed text-[12px]">
               {t.footer.aboutDesc}
             </p>
-            <div className="text-[11px] text-[#E7CF8A] font-mono flex items-center gap-1.5">
+            <div className="text-[12px] text-[#E7CF8A] font-mono flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>{t.common.licensedDmc}</span>
             </div>
@@ -421,7 +421,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
             <h4 className="text-white font-bold text-sm tracking-wide uppercase">
               Headquarters & Concierge
             </h4>
-            <div className="space-y-2 text-slate-400 text-[11px]">
+            <div className="space-y-2 text-slate-400 text-[12px]">
               <p className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#C0AB6F] shrink-0 mt-0.5" />
                 <span>B Ring Road, Lulu Express, Bin Dirham Plaza, 6th Floor, Unit 607, Al Mansoura, Doha, Qatar</span>
@@ -446,7 +446,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
             <h4 className="text-white font-bold text-sm tracking-wide uppercase">
               {t.footer.quickLinksTitle}
             </h4>
-            <ul className="space-y-2 text-[11px] text-slate-400">
+            <ul className="space-y-2 text-[12px] text-slate-400">
               <li>
                 <button
                   onClick={() => {
@@ -532,7 +532,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
             <h4 className="text-white font-bold text-sm tracking-wide uppercase">
               Operations & Staff
             </h4>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-[12px] text-slate-400 leading-relaxed">
               Authorized airport agents, guides, and operations staff can access the central operations console.
             </p>
             {showAuthed ? (
@@ -561,14 +561,14 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({
                 <span>Operations ERP Login</span>
               </button>
             )}
-            <p className="text-[10px] text-slate-500 font-mono text-center">
+            <p className="text-[11px] text-slate-500 font-mono text-center">
               Licensed by Qatar Tourism #QTA-QA-8819
             </p>
           </div>
         </div>
 
         {/* Bottom copyright */}
-        <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px]">
+        <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[12px]">
           <p>© 2026 AR Trust Travel & Tourism W.L.L. · All Rights Reserved.</p>
           <div className="flex gap-4">
             <button onClick={() => onNavigate('why-us')} className="hover:text-slate-400 transition cursor-pointer">

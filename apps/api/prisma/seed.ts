@@ -415,6 +415,7 @@ async function seedServices() {
         category: s.category,
         duration: s.duration,
         priceQAR: s.price,
+        priceCurrency: 'QAR',
         description: c?.description ?? s.name,
         pickupLocation: 'Doha, Qatar',
         departure: 'Daily departures',

@@ -226,7 +226,7 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
               </a>
 
               <div className="px-5 py-2.5 rounded-2xl bg-[#05161D]/80 backdrop-blur-md border border-[#C0AB6F]/40 shadow-lg">
-                <span className="text-[10px] uppercase font-bold text-[#C0AB6F] block tracking-wider">
+                <span className="text-[11px] uppercase font-bold text-[#C0AB6F] block tracking-wider">
                   Pricing Guidance
                 </span>
                 <div className="flex items-baseline gap-1 text-white">
@@ -234,7 +234,7 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
                   <span className="text-xs text-slate-300">/{service.rateType}</span>
                 </div>
                 {selectedCurrency.code !== 'QAR' && (
-                  <span className="text-[10px] text-slate-400 block mt-0.5">
+                  <span className="text-[11px] text-slate-400 block mt-0.5">
                     ≈ QAR {service.startingPriceQAR.toLocaleString()}
                   </span>
                 )}
@@ -393,7 +393,7 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
             <div id="inquiry-form" className="sticky top-28 space-y-6">
               <div className="bg-white dark:bg-[#09232C] rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-[#C0AB6F]/40 shadow-xl space-y-6">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 text-[10px] font-black uppercase tracking-wider mb-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/40 text-[11px] font-black uppercase tracking-wider mb-2">
                     <Sparkles className="w-3 h-3 text-[#D4AF37]" />
                     <span>Direct Concierge Booking</span>
                   </span>
@@ -420,13 +420,13 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-[#09232C] border border-[#C0AB6F]/30 text-center space-y-1">
-                      <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+                      <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
                         Official Inquiry Reference
                       </span>
                       <span className="text-lg font-mono font-black text-[#E7CF8A] tracking-wider block">
                         {submittedRef}
                       </span>
-                      <span className="text-[10px] text-slate-400 block">
+                      <span className="text-[11px] text-slate-400 block">
                         Status: Direct Operations Lead Dispatched
                       </span>
                     </div>
@@ -597,7 +597,7 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
                       )}
                     </button>
 
-                    <p className="text-[10px] text-center text-slate-400">
+                    <p className="text-[11px] text-center text-slate-400">
                       🔒 Your information is confidential and protected under Qatar Tourism privacy laws.
                     </p>
                   </form>
@@ -608,7 +608,7 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
               <div className="p-4 rounded-2xl bg-[#05161D] border border-[#C0AB6F]/30 flex items-center justify-between text-xs text-white">
                 <div className="space-y-0.5">
                   <span className="text-[#E7CF8A] font-bold block">Need Urgent Assistance?</span>
-                  <span className="text-[11px] text-slate-400">Direct WhatsApp Concierge</span>
+                  <span className="text-[12px] text-slate-400">Direct WhatsApp Concierge</span>
                 </div>
                 <a
                   href="https://wa.me/97455557164?text=Hello%20AR%20Trust%20Travel!%20I%20have%20an%20urgent%20service%20inquiry."
@@ -629,7 +629,7 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
       <section className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 border-t border-slate-200 dark:border-white/10">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <span className="text-[10px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
+            <span className="text-[11px] uppercase font-bold text-[#C0AB6F] tracking-wider block">
               Complete Travel Suite
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
@@ -661,7 +661,7 @@ export const SingleServicePageView: React.FC<SingleServicePageViewProps> = ({
                   <div className="w-10 h-10 rounded-xl bg-[#0D3A48] text-[#E7CF8A] flex items-center justify-center">
                     {renderIcon(item.iconName, 'w-5 h-5')}
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A]">
                     {item.badge}
                   </span>
                 </div>

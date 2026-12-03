@@ -73,7 +73,7 @@ export const EODAuditModal: React.FC = () => {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 {language === 'ar' ? 'مطابقة وإغلاق الوردية (Z-Report Audit)' : 'EOD Shift Audit & Reconciliation (Z-Report)'}
               </h3>
-              <p className="text-[11px] text-slate-500 font-mono">
+              <p className="text-[12px] text-slate-500 font-mono">
                 {currentDrawer.counterName} · Shift ID {currentDrawer.shiftId || '#HIA-S2-884'}
               </p>
             </div>
@@ -103,21 +103,21 @@ export const EODAuditModal: React.FC = () => {
             {/* Shift Summary Cards */}
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
-                <span className="text-[10px] uppercase font-bold text-slate-400">DUTY CASHIER</span>
+                <span className="text-[11px] uppercase font-bold text-slate-400">DUTY CASHIER</span>
                 <div className="font-semibold text-slate-900 dark:text-white text-xs mt-0.5">
                   {currentDrawer.agentName}
                 </div>
-                <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
                   Shift: 06:00 AM – 14:30 PM (or Active Roster)
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
-                <span className="text-[10px] uppercase font-bold text-slate-400">TOTAL TRANSACTIONS</span>
+                <span className="text-[11px] uppercase font-bold text-slate-400">TOTAL TRANSACTIONS</span>
                 <div className="font-semibold text-slate-900 dark:text-white text-xs mt-0.5 font-mono">
                   {currentDrawer.transactionsCount} Bookings Settled
                 </div>
-                <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
                   POS Slips: QAR {currentDrawer.posCardTotalQAR.toLocaleString()}
                 </div>
               </div>
@@ -125,7 +125,7 @@ export const EODAuditModal: React.FC = () => {
 
             {/* Currency Note Drawer Count inputs */}
             <div className="space-y-2.5">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+              <h4 className="text-[12px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
                 <span>Physical Cash Count by Currency</span>
                 <span className="font-mono text-blue-600 dark:text-blue-400">Input Actual Drawer Balance</span>
               </h4>
@@ -135,7 +135,7 @@ export const EODAuditModal: React.FC = () => {
                 <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-800 dark:text-slate-200">QAR (ر.ق)</label>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-400">
                       Sys: {currentDrawer.systemExpected.QAR}
                     </span>
                   </div>
@@ -145,7 +145,7 @@ export const EODAuditModal: React.FC = () => {
                     onChange={(e) => setQarCount(Number(e.target.value))}
                     className="w-full mt-1.5 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white"
                   />
-                  <div className="mt-1 text-[10px] font-mono text-right">
+                  <div className="mt-1 text-[11px] font-mono text-right">
                     Diff: <span className={diffQAR === 0 ? 'text-emerald-500' : 'text-amber-500'}>{diffQAR > 0 ? `+${diffQAR}` : diffQAR} QAR</span>
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export const EODAuditModal: React.FC = () => {
                 <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-800 dark:text-slate-200">USD ($)</label>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-400">
                       Sys: ${currentDrawer.systemExpected.USD}
                     </span>
                   </div>
@@ -164,7 +164,7 @@ export const EODAuditModal: React.FC = () => {
                     onChange={(e) => setUsdCount(Number(e.target.value))}
                     className="w-full mt-1.5 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white"
                   />
-                  <div className="mt-1 text-[10px] font-mono text-right">
+                  <div className="mt-1 text-[11px] font-mono text-right">
                     Diff: <span className={diffUSD === 0 ? 'text-emerald-500' : 'text-amber-500'}>{diffUSD > 0 ? `+$${diffUSD}` : `$${diffUSD}`}</span>
                   </div>
                 </div>
@@ -173,7 +173,7 @@ export const EODAuditModal: React.FC = () => {
                 <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-800 dark:text-slate-200">EUR (€)</label>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-400">
                       Sys: €{currentDrawer.systemExpected.EUR}
                     </span>
                   </div>
@@ -183,7 +183,7 @@ export const EODAuditModal: React.FC = () => {
                     onChange={(e) => setEurCount(Number(e.target.value))}
                     className="w-full mt-1.5 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white"
                   />
-                  <div className="mt-1 text-[10px] font-mono text-right">
+                  <div className="mt-1 text-[11px] font-mono text-right">
                     Diff: <span className={diffEUR === 0 ? 'text-emerald-500' : 'text-amber-500'}>{diffEUR > 0 ? `+€${diffEUR}` : `€${diffEUR}`}</span>
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export const EODAuditModal: React.FC = () => {
                 <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-800 dark:text-slate-200">GBP (£)</label>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-400">
                       Sys: £{currentDrawer.systemExpected.GBP}
                     </span>
                   </div>
@@ -202,7 +202,7 @@ export const EODAuditModal: React.FC = () => {
                     onChange={(e) => setGbpCount(Number(e.target.value))}
                     className="w-full mt-1.5 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white"
                   />
-                  <div className="mt-1 text-[10px] font-mono text-right">
+                  <div className="mt-1 text-[11px] font-mono text-right">
                     Diff: <span className={diffGBP === 0 ? 'text-emerald-500' : 'text-amber-500'}>{diffGBP > 0 ? `+£${diffGBP}` : `£${diffGBP}`}</span>
                   </div>
                 </div>
@@ -227,12 +227,12 @@ export const EODAuditModal: React.FC = () => {
                   <span className="font-bold text-xs">
                     {isBalanced ? 'Shift Perfectly Balanced' : 'Variance Detected'}
                   </span>
-                  <div className="text-[11px] font-mono">
+                  <div className="text-[12px] font-mono">
                     Net Discrepancy: {totalDiscrepancyQAR >= 0 ? `+${totalDiscrepancyQAR.toFixed(2)}` : totalDiscrepancyQAR.toFixed(2)} QAR
                   </div>
                 </div>
               </div>
-              <span className="text-[11px] font-bold font-mono px-2 py-0.5 rounded bg-white/80 dark:bg-slate-900/80">
+              <span className="text-[12px] font-bold font-mono px-2 py-0.5 rounded bg-white/80 dark:bg-slate-900/80">
                 {isBalanced ? 'AUDIT PASS' : 'FLAGGED FOR REVIEW'}
               </span>
             </div>

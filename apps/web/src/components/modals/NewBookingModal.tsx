@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Plane,
@@ -7,15 +7,13 @@ import {
   User,
   Phone,
   Mail,
-  CreditCard,
-  Banknote,
-  DollarSign,
-  CheckCircle2,
   Calendar,
   Clock,
+  Plus,
+  Trash2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { Currency } from '../../types';
+import { PaymentLine } from '../../types';
 
 export const NewBookingModal: React.FC = () => {
   const {
@@ -25,12 +23,16 @@ export const NewBookingModal: React.FC = () => {
     drivers,
     fleetVehicles,
     flights,
-    convertAmount,
-    currency,
     currencies,
     language,
     t,
   } = useApp();
+
+  const currencyCodes: string[] = (currencies.length
+    ? [...currencies].sort((a, b) => (a.code === 'QAR' ? -1 : b.code === 'QAR' ? 1 : a.code.localeCompare(b.code)))
+    : [{ code: 'QAR' }]
+  ).map((c) => c.code);
+  const PAYMENT_METHODS = ['POS Card', 'Cash', 'Cash + Card', 'Payment Link', 'Prepaid OTA'];
 
   const [passengerName, setPassengerName] = useState('');
   const [passengerPhone, setPassengerPhone] = useState('+974 ');
@@ -39,8 +41,15 @@ export const NewBookingModal: React.FC = () => {
   const [passportNumber, setPassportNumber] = useState('');
   const [selectedPackageId, setSelectedPackageId] = useState(packages[0]?.id || 'pkg-1');
   const [paxCount, setPaxCount] = useState(2);
-  const [paymentCurrency, setPaymentCurrency] = useState<Currency>(currency);
-  const [paymentMethod, setPaymentMethod] = useState<'Cash' | 'POS Card' | 'Payment Link' | 'Prepaid OTA'>('POS Card');
+  // Multi-currency settlement. The first line is prefilled from the selected
+  // service's own price & currency (× pax); the agent can change the amount,
+  // switch currency, or add more lines (e.g. 60 GBP cash + 15 USD cash).
+  const [payments, setPayments] = useState<PaymentLine[]>([
+    { amount: 0, currency: 'QAR', method: 'POS Card' },
+  ]);
+  // True once the agent has hand-edited a payment line, so auto-prefill from the
+  // service no longer overwrites their input.
+  const [paymentsTouched, setPaymentsTouched] = useState(false);
   const [selectedDriverId, setSelectedDriverId] = useState('');
   const [selectedVehicleId, setSelectedVehicleId] = useState('');
   const availableDrivers = drivers.filter((d) => d.status === 'Available' || d.status === 'Standby');
@@ -67,8 +76,40 @@ export const NewBookingModal: React.FC = () => {
       ? 'tour-package'
       : 'tour-service';
 
-  const totalQAR = selectedPkg.priceQAR * paxCount;
-  const convertedTotal = convertAmount(totalQAR, paymentCurrency);
+  // The service's own base price & currency, scaled by pax.
+  const baseCurrency = (selectedPkg as { priceCurrency?: string }).priceCurrency || 'QAR';
+  const baseAmount = (selectedPkg.priceQAR || 0) * paxCount;
+
+  // Prefill the first payment line from the selected service (amount × pax and
+  // its currency) until the agent edits the payment lines themselves.
+  useEffect(() => {
+    if (paymentsTouched) return;
+    setPayments([{ amount: baseAmount, currency: baseCurrency, method: 'POS Card' }]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedPackageId, paxCount, baseAmount, baseCurrency, paymentsTouched]);
+
+  const updateLine = (idx: number, patch: Partial<PaymentLine>) => {
+    setPaymentsTouched(true);
+    setPayments((lines) => lines.map((l, i) => (i === idx ? { ...l, ...patch } : l)));
+  };
+  const addLine = () => {
+    setPaymentsTouched(true);
+    setPayments((lines) => [...lines, { amount: 0, currency: baseCurrency, method: 'Cash' }]);
+  };
+  const removeLine = (idx: number) => {
+    setPaymentsTouched(true);
+    setPayments((lines) => (lines.length > 1 ? lines.filter((_, i) => i !== idx) : lines));
+  };
+
+  // Totals grouped by currency (different currencies are never summed together).
+  const totalsByCurrency = payments.reduce<Record<string, number>>((acc, l) => {
+    const cur = l.currency || 'QAR';
+    acc[cur] = (acc[cur] || 0) + (Number(l.amount) || 0);
+    return acc;
+  }, {});
+
+  // Primary line mirrors onto the legacy booking fields for back-compat.
+  const primaryLine = payments[0] || { amount: baseAmount, currency: baseCurrency, method: 'POS Card' };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,9 +133,10 @@ export const NewBookingModal: React.FC = () => {
       packageName: selectedPkg.name,
       packageNameAr: selectedPkg.nameAr,
       paxCount,
-      totalQAR,
-      paymentCurrency,
-      paymentMethod,
+      totalQAR: Number(primaryLine.amount) || 0,
+      paymentCurrency: primaryLine.currency as never,
+      paymentMethod: primaryLine.method as never,
+      payments: payments.map((l) => ({ ...l, amount: Number(l.amount) || 0 })),
       driverId: selectedDriver?.id,
       driverName: selectedDriver?.name,
       driverPhone: selectedDriver?.phone,
@@ -128,7 +170,7 @@ export const NewBookingModal: React.FC = () => {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 {language === 'ar' ? 'إنشاء حجز مكتب وكيل / استلام وفود' : 'New Agent Desk Reservation & Driver'}
               </h3>
-              <p className="text-[11px] text-slate-500 font-mono">
+              <p className="text-[12px] text-slate-500 font-mono">
                 Agent Desk Station · Doha, Qatar
               </p>
             </div>
@@ -145,7 +187,7 @@ export const NewBookingModal: React.FC = () => {
         <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1 text-xs">
           {/* Passenger Information */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <h4 className="text-[12px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-blue-500" />
               <span>Passenger & Contact Information</span>
             </h4>
@@ -214,7 +256,7 @@ export const NewBookingModal: React.FC = () => {
 
           {/* Package Selection */}
           <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <h4 className="text-[12px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5 text-emerald-500" />
               <span>Package Selection</span>
             </h4>
@@ -308,10 +350,10 @@ export const NewBookingModal: React.FC = () => {
                           {pkg.name}
                         </span>
                         <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
-                          QAR {pkg.priceQAR}
+                          {(pkg as { priceCurrency?: string }).priceCurrency || 'QAR'} {pkg.priceQAR}
                         </span>
                       </div>
-                      <span className="mt-1 inline-block text-[10px] text-slate-400 font-mono">
+                      <span className="mt-1 inline-block text-[11px] text-slate-400 font-mono">
                         {pkg.duration} · {pkg.category}
                       </span>
                     </div>
@@ -323,7 +365,7 @@ export const NewBookingModal: React.FC = () => {
 
           {/* Driver & Payment Settlement */}
           <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <h4 className="text-[12px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <Car className="w-3.5 h-3.5 text-blue-500" />
               <span>Driver Allocation & Multi-Currency Tender</span>
             </h4>
@@ -368,48 +410,77 @@ export const NewBookingModal: React.FC = () => {
 
               <div>
                 <label className="block text-slate-600 dark:text-slate-300 font-medium mb-1">
-                  Tender Currency & Method
+                  Payment Lines
+                  <span className="text-slate-400 font-normal"> — prefilled from service ({baseCurrency} {baseAmount.toLocaleString()})</span>
                 </label>
-                <div className="flex items-center gap-2">
-                  <select
-                    value={paymentCurrency}
-                    onChange={(e) => setPaymentCurrency(e.target.value as Currency)}
-                    className="w-28 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 font-mono font-bold text-slate-900 dark:text-white"
+                <div className="space-y-2">
+                  {payments.map((line, idx) => (
+                    <div key={idx} className="flex items-center gap-1.5">
+                      <input
+                        type="number"
+                        min={0}
+                        step="any"
+                        value={line.amount}
+                        onChange={(e) => updateLine(idx, { amount: Number(e.target.value) })}
+                        placeholder="Amount"
+                        className="w-24 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 font-mono font-bold text-slate-900 dark:text-white focus:outline-none"
+                      />
+                      <select
+                        value={line.currency}
+                        onChange={(e) => updateLine(idx, { currency: e.target.value })}
+                        className="w-20 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-2 font-mono font-bold text-slate-900 dark:text-white focus:outline-none"
+                      >
+                        {currencyCodes.map((c) => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
+                      </select>
+                      <select
+                        value={line.method}
+                        onChange={(e) => updateLine(idx, { method: e.target.value })}
+                        className="flex-1 min-w-0 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-2 text-slate-900 dark:text-white focus:outline-none"
+                      >
+                        {PAYMENT_METHODS.map((m) => (
+                          <option key={m} value={m}>{m}</option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => removeLine(idx)}
+                        disabled={payments.length <= 1}
+                        className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors shrink-0"
+                        title="Remove this payment line"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={addLine}
+                    className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-blue-600 hover:border-blue-400 text-[12px] font-bold transition-colors cursor-pointer"
                   >
-                    {(currencies.length ? currencies : [{ code: 'QAR', symbol: 'ر.ق' }]).map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.code} ({c.symbol})
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    value={paymentMethod}
-                    onChange={(e) => setPaymentMethod(e.target.value as any)}
-                    className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white"
-                  >
-                    <option value="POS Card">POS Card Terminal</option>
-                    <option value="Cash">Cash Drawer</option>
-                    <option value="Payment Link">Payment Link (WhatsApp)</option>
-                    <option value="Prepaid OTA">Prepaid OTA Partner</option>
-                  </select>
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add another payment line</span>
+                  </button>
                 </div>
               </div>
             </div>
 
-            {/* Price Preview Card */}
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] text-slate-500">Calculated Total Due:</span>
-                <div className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                  {convertedTotal.formatted}
+            {/* Settlement Summary — totals grouped per currency (never summed across). */}
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+              <div className="flex items-center justify-between">
+                <span className="text-[12px] text-slate-500 font-medium">Total Collected (by currency):</span>
+                <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-0.5">
+                  {Object.entries(totalsByCurrency).map(([cur, amt]) => (
+                    <span key={cur} className="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">
+                      {amt.toLocaleString()} {cur}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              <div className="text-right text-[11px] font-mono text-slate-400">
-                <div>Base: QAR {totalQAR.toLocaleString()}</div>
-                <div>Includes 0% VAT & Tourism Levy</div>
-              </div>
+              <p className="mt-1 text-[11px] text-slate-400">
+                Different currencies are listed separately — no exchange rate is applied.
+              </p>
             </div>
           </div>
 

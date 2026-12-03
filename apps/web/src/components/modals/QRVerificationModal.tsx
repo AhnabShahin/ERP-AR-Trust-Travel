@@ -126,11 +126,11 @@ export const QRVerificationModal: React.FC = () => {
                 <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
                   QR Voucher Scanner & Verification System
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30">
                   LIVE
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[12px] text-slate-500 dark:text-slate-400">
                 Official Qatar Tourism DMC #QTA-QA-8819 Verification Terminal
               </p>
             </div>
@@ -168,7 +168,7 @@ export const QRVerificationModal: React.FC = () => {
 
             {/* Quick Test Sample Voucher Buttons */}
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-[10px] text-slate-500 uppercase font-mono">Sample Codes:</span>
+              <span className="text-[11px] text-slate-500 uppercase font-mono">Sample Codes:</span>
               {bookings.slice(0, 3).map((b) => (
                 <button
                   key={b.id}
@@ -177,7 +177,7 @@ export const QRVerificationModal: React.FC = () => {
                     setScanCode(b.pnr);
                     handleVerify(b.pnr);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#E7CF8A] text-[10px] font-mono border border-slate-700 transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#E7CF8A] text-[11px] font-mono border border-slate-700 transition cursor-pointer"
                 >
                   {b.pnr} ({b.passengerName.split(' ')[0]})
                 </button>
@@ -190,7 +190,7 @@ export const QRVerificationModal: React.FC = () => {
                     setScanCode(h.confirmationCode);
                     handleVerify(h.confirmationCode);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#E7CF8A] text-[10px] font-mono border border-slate-700 transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#E7CF8A] text-[11px] font-mono border border-slate-700 transition cursor-pointer"
                 >
                   {h.confirmationCode} (Hotel)
                 </button>
@@ -240,18 +240,18 @@ export const QRVerificationModal: React.FC = () => {
                           <span className="font-extrabold text-sm text-emerald-900 dark:text-emerald-200">
                             VALID AUTHENTICATED QATAR VOUCHER
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-bold">
+                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-bold">
                             PASS-VERIFIED
                           </span>
                         </div>
-                        <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono">
+                        <span className="text-[12px] text-emerald-700 dark:text-emerald-400 font-mono">
                           Licensed Operator: AR Trust Travel & Tourism W.L.L.
                         </span>
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 uppercase font-mono block">Code Reference</span>
+                      <span className="text-[11px] text-slate-400 uppercase font-mono block">Code Reference</span>
                       <span className="font-mono font-bold text-xs text-slate-800 dark:text-white">
                         {verificationResult.type === 'tour'
                           ? verificationResult.data.pnr
@@ -263,7 +263,7 @@ export const QRVerificationModal: React.FC = () => {
                   {/* Details Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/60 dark:border-emerald-900/40 space-y-1">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
+                      <span className="text-[11px] uppercase font-bold text-slate-400 flex items-center gap-1">
                         <User className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                         <span>Passenger / Guest Name</span>
                       </span>
@@ -272,7 +272,7 @@ export const QRVerificationModal: React.FC = () => {
                           ? verificationResult.data.passengerName
                           : verificationResult.data.guestName}
                       </span>
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-mono">
+                      <span className="text-[12px] text-slate-500 dark:text-slate-400 block font-mono">
                         {verificationResult.type === 'tour'
                           ? `${verificationResult.data.nationality} · ${verificationResult.data.paxCount} PAX`
                           : `${verificationResult.data.guestNationality} · ${verificationResult.data.paxAdults} Adults`}
@@ -280,7 +280,7 @@ export const QRVerificationModal: React.FC = () => {
                     </div>
 
                     <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/60 dark:border-emerald-900/40 space-y-1">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
+                      <span className="text-[11px] uppercase font-bold text-slate-400 flex items-center gap-1">
                         {verificationResult.type === 'tour' ? (
                           <Compass className="w-3 h-3 text-blue-500" />
                         ) : (
@@ -293,7 +293,7 @@ export const QRVerificationModal: React.FC = () => {
                           ? verificationResult.data.packageName
                           : `${verificationResult.data.hotelName} (${verificationResult.data.roomType})`}
                       </span>
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-mono">
+                      <span className="text-[12px] text-slate-500 dark:text-slate-400 block font-mono">
                         {verificationResult.type === 'tour'
                           ? `Driver: ${verificationResult.data.driverName || 'Airport Desk Dispatch'}`
                           : `Check-in: ${verificationResult.data.checkInDate} to ${verificationResult.data.checkOutDate}`}

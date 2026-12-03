@@ -140,7 +140,7 @@ export const PayrollCommissionView: React.FC = () => {
           <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left rtl:text-right border-collapse text-xs font-mono">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[12px] font-semibold text-slate-400 uppercase">
                 <th className="py-3 px-4">Employee Name</th>
                 <th className="py-3 px-4">Role & Department</th>
                 <th className="py-3 px-4 text-right rtl:text-left">Fixed Monthly Base</th>
@@ -156,7 +156,7 @@ export const PayrollCommissionView: React.FC = () => {
                   <td className="py-3 px-4 font-sans font-bold text-slate-900 dark:text-white">
                     {s.employeeName}
                   </td>
-                  <td className="py-3 px-4 font-sans text-slate-500 text-[11px]">
+                  <td className="py-3 px-4 font-sans text-slate-500 text-[12px]">
                     {s.roleTitle} · <span className="font-semibold text-slate-700 dark:text-slate-300">{s.department}</span>
                   </td>
                   <td className="py-3 px-4 text-right rtl:text-left font-semibold text-slate-800 dark:text-slate-200">
@@ -170,7 +170,7 @@ export const PayrollCommissionView: React.FC = () => {
                   </td>
                   <td className="py-3 px-4 text-center">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         s.payoutStatus === 'Approved for Payroll'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                           : s.payoutStatus === 'Paid'
@@ -189,7 +189,7 @@ export const PayrollCommissionView: React.FC = () => {
                           s.payoutStatus === 'Approved for Payroll' ? 'Paid' : 'Approved for Payroll'
                         )
                       }
-                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-medium"
+                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-[12px] font-medium"
                     >
                       {s.payoutStatus === 'Approved for Payroll' ? 'Mark Paid' : 'Authorize'}
                     </button>
@@ -216,8 +216,8 @@ export const PayrollCommissionView: React.FC = () => {
                 className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-slate-400">{rule.id}</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                  <span className="font-mono text-[11px] font-bold text-slate-400">{rule.id}</span>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                     {rule.targetRole}
                   </span>
                 </div>
@@ -241,7 +241,7 @@ export const PayrollCommissionView: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-[10px] text-slate-400 font-mono">
+                <p className="text-[11px] text-slate-400 font-mono">
                   Scope: {rule.appliesTo}
                 </p>
               </div>
@@ -266,7 +266,7 @@ export const PayrollCommissionView: React.FC = () => {
           <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left rtl:text-right border-collapse text-xs font-mono">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-400 uppercase">
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[12px] font-semibold text-slate-400 uppercase">
                 <th className="py-3 px-4">Date / Time</th>
                 <th className="py-3 px-4">Expense Category</th>
                 <th className="py-3 px-4">Description & Merchant</th>
@@ -288,11 +288,11 @@ export const PayrollCommissionView: React.FC = () => {
                   <td className="py-3 px-4 text-right rtl:text-left font-black text-rose-600 dark:text-rose-400">
                     {convertAmount(e.amountQAR).formatted}
                   </td>
-                  <td className="py-3 px-4 font-sans text-slate-500 text-[11px]">
+                  <td className="py-3 px-4 font-sans text-slate-500 text-[12px]">
                     {e.paymentMethod}
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
                       {e.status}
                     </span>
                   </td>
