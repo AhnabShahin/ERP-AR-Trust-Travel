@@ -13,7 +13,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { SystemAuditLog } from '../../data/mockData';
+import { SystemAuditLog } from '../../types';
 
 export const AuditLogsView: React.FC = () => {
   const { systemLogs, rates, updateRates, language, t } = useApp();
@@ -48,7 +48,7 @@ export const AuditLogsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 pb-8 select-none">
+    <div className="space-y-5 pb-8">
       {/* Super Admin Top Control Bar */}
       <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
         <div>

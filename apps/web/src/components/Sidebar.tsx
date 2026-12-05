@@ -39,6 +39,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { imgSrc } from '../../lib/uploads';
 import { BrandLogo } from './common/BrandLogo';
+import { isTabAllowed } from '../config/tabAccess';
 
 export const Sidebar: React.FC = () => {
   const {
@@ -362,31 +363,10 @@ export const Sidebar: React.FC = () => {
     },
   ];
 
-  // Helper to determine if an item is permitted for current role
-  const isItemAllowed = (itemId: string) => {
-    // Hotel Vendor & Partner should only access their dedicated Partner Dashboard & My Account (no Booking & Hospitality features)
-    if (currentRole === 'vendor-partner') {
-      return itemId === 'dashboard' || itemId === 'my-account';
-    }
-    if (itemId === 'my-account') return true;
-    return (
-      roleConfig.allowedTabs.includes(itemId) ||
-      ((currentRole === 'super-admin' || currentRole === 'admin' || currentRole === 'operations-manager') &&
-        (itemId === 'reports-center' ||
-          itemId === 'audit-logs' ||
-          itemId === 'services' ||
-          itemId === 'employees' ||
-          itemId === 'guests' ||
-          itemId === 'expenses' ||
-          itemId === 'invoices' ||
-          itemId === 'payment-accounts' ||
-          itemId === 'platforms' ||
-          itemId === 'vendors' ||
-          itemId === 'hotel-bookings' ||
-          itemId === 'vendor-portal' ||
-          itemId === 'accounts'))
-    );
-  };
+  // Helper to determine if an item is permitted for current role. Shares the
+  // same rule as the route guard (config/tabAccess) so the menu and the
+  // reachable URLs can never drift apart.
+  const isItemAllowed = (itemId: string) => isTabAllowed(currentRole, roleConfig, itemId);
 
   // Filter categories to only include permitted items, and exclude empty categories
   const visibleCategories = categories

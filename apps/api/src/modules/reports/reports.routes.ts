@@ -9,3 +9,7 @@ export const reportsRouter = Router();
 reportsRouter.use(authenticate);
 
 reportsRouter.get('/overview', asyncHandler(controller.overview));
+
+// Row-level operational reports (filter server-side; export CSV / XLSX).
+reportsRouter.get('/tour', asyncHandler(controller.tourReport));
+reportsRouter.get('/transfer', asyncHandler(controller.transferReport));

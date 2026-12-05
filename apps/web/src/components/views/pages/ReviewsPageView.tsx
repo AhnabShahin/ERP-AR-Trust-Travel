@@ -10,9 +10,9 @@ import {
   MapPin,
   Calendar,
 } from 'lucide-react';
-import { ReviewItem } from '../../../data/websiteData';
 import { useReviews } from '../../../hooks/useReviews';
 import { imgSrc } from '../../../../lib/uploads';
+import { api } from '../../../../lib/api';
 import { useWebsiteLanguage } from '../../../context/WebsiteLanguageContext';
 
 interface ReviewsPageViewProps {
@@ -29,6 +29,8 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
   const [filterTour, setFilterTour] = useState<string>('All');
   const [showReviewModal, setShowReviewModal] = useState<boolean>(false);
   const [submittedReview, setSubmittedReview] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string>('');
 
   // Form states
   const [reviewerName, setReviewerName] = useState('');
@@ -37,69 +39,42 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
   const [reviewerTour, setReviewerTour] = useState('Doha Desert Safari');
   const [reviewerComment, setReviewerComment] = useState('');
 
-  const expandedReviews: ReviewItem[] = [
-    ...reviews,
-    {
-      id: 'rev-5',
-      author: 'Jean-Luc Dubois',
-      country: 'France 🇫🇷',
-      rating: 5,
-      date: 'March 2026',
-      tour: 'Luxury Boat Cruise Doha Skyline View',
-      comment:
-        'The private yacht cruise along Lusail Marina and The Pearl was the highlight of our Qatar holiday. Flawless boat condition, courteous captain, and delicious local refreshments. Five stars all the way!',
-      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80',
-    },
-    {
-      id: 'rev-6',
-      author: 'Amira & Tariq Mansour',
-      country: 'United Arab Emirates 🇦🇪',
-      rating: 5,
-      date: 'February 2026',
-      tour: 'Mercedes-Benz V-Class Airport Transfer',
-      comment:
-        'استقبال ممتاز في مطار حمد الدولي وسيارة مرسيدس في-كلاس فخمة ونظيفة جداً مع مقاعد جلدية وسائق في قمة الاحترام. تم التوصيل للفندق بكل راحة وسرعة. شكراً جزيلاً لفريق إيه آر ترست.',
-      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80',
-    },
-    {
-      id: 'rev-7',
-      author: 'Robert MacIntyre',
-      country: 'Australia 🇦🇺',
-      rating: 5,
-      date: 'January 2026',
-      tour: 'Half-Day Desert Safari with Khor Al Adaid Sunset',
-      comment:
-        'Driving over dunes that literally drop right into the ocean at the Inland Sea is unlike anything else in the world. Safe, exciting, and our guide knew the best photo angles. Unmissable experience in Qatar!',
-      avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=150&q=80',
-    },
-    {
-      id: 'rev-8',
-      author: 'Kavita & Rajesh Patel',
-      country: 'India 🇮🇳',
-      rating: 5,
-      date: 'December 2025',
-      tour: 'Transit Doha City Tour Experience',
-      comment:
-        'We had a 6-hour layover at Hamad Airport. AR Trust took care of our luggage, showed us Katara and Souq Waqif, and got us back through security with plenty of time. Highly professional and dependable!',
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
-    },
-  ];
-
-  const filteredReviews = expandedReviews.filter((rev) => {
+  // Only real, approved reviews from the database are shown here.
+  const filteredReviews = reviews.filter((rev) => {
     if (filterTour === 'All') return true;
-    return rev.tour.toLowerCase().includes(filterTour.toLowerCase());
+    return (rev.tour || '').toLowerCase().includes(filterTour.toLowerCase());
   });
 
-  const handleSubmitReview = (e: React.FormEvent) => {
+  const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmittedReview(true);
-    setTimeout(() => {
-      setShowReviewModal(false);
-      setSubmittedReview(false);
-      setReviewerName('');
-      setReviewerCountry('');
-      setReviewerComment('');
-    }, 2000);
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const now = new Date();
+      await api.post('/api/reviews', {
+        author: reviewerName.trim(),
+        country: reviewerCountry.trim() || undefined,
+        rating: reviewerRating,
+        tour: reviewerTour.trim() || undefined,
+        comment: reviewerComment.trim(),
+        date: now.toLocaleString('en-US', { month: 'long', year: 'numeric' }),
+        // Pending moderation — an admin approves it in the Reviews dashboard.
+        showOnWebsite: false,
+      });
+      setSubmittedReview(true);
+      setTimeout(() => {
+        setShowReviewModal(false);
+        setSubmittedReview(false);
+        setReviewerName('');
+        setReviewerCountry('');
+        setReviewerComment('');
+      }, 2500);
+    } catch {
+      setSubmitError('Sorry, your review could not be submitted right now. Please try again shortly.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -187,7 +162,7 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
       <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex items-center justify-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {[
-            { id: 'All', label: 'All Reviews (8)' },
+            { id: 'All', label: `All Reviews (${reviews.length})` },
             { id: 'Desert Safari', label: 'Desert Safaris' },
             { id: 'City Tour', label: 'City Tours' },
             { id: 'Airport', label: 'Airport Transfers' },
@@ -338,6 +313,9 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
                   />
                 </div>
 
+                {submitError && (
+                  <p className="text-[12px] text-rose-400 font-medium">{submitError}</p>
+                )}
                 <div className="flex items-center justify-end gap-3 pt-3">
                   <button
                     type="button"
@@ -348,9 +326,10 @@ export const ReviewsPageView: React.FC<ReviewsPageViewProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C0AB6F] text-[#05161D] font-bold text-xs shadow-md"
+                    disabled={submitting}
+                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C0AB6F] text-[#05161D] font-bold text-xs shadow-md disabled:opacity-60"
                   >
-                    Submit Review
+                    {submitting ? 'Submitting…' : 'Submit Review'}
                   </button>
                 </div>
               </form>

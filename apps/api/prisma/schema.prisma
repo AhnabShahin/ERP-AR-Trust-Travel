@@ -263,14 +263,24 @@ model TourBooking {
   hotelName  String
   // Head count — positive integer.
   totalPax   Int      @default(1)
+  // Whether this booking is for a catalogue Tour Package, a Tour Service, or a
+  // free-form Custom tour. Drives the New Reservation chooser + info carry-over.
+  serviceKind String? @default("Tour Service") // Tour Service | Tour Package | Custom
+  // Catalogue item (tour_packages) this booking was created from, when any.
+  packageId   String?
+  packageName String?
   // Tour type = ServiceCategory where serviceType = "Tour Service".
   tourTypeId String?
   tourType   String
   // Duration in HOURS as a decimal (e.g. 2.5 = 2 h 30 m). The UI edits it with
   // an hours input + a 0–59 minute select and shows it as "2:30 hr".
   duration   Float?
-  // Money.
-  amount     Float    @default(0)
+  // Money. totalAmount = serviceAmount (base) + addonsAmount (booked add-ons);
+  // Completed requires payments + discount == totalAmount (falls back to amount).
+  amount        Float @default(0)
+  serviceAmount Float @default(0) // base tour-service price (before add-ons)
+  addonsAmount  Float @default(0) // sum of booked tour-service add-ons
+  totalAmount   Float @default(0) // serviceAmount + addonsAmount
   currency   String   @default("QAR") // plain code: QAR | USD | BDT | … (no FK)
   payments   Json? // PaymentLine[]: [{ method, amount }] — multi-method split
   discount   Float    @default(0)
@@ -287,6 +297,29 @@ model TourBooking {
   // "Completed" is gated: sum(payments.amount) + discount must equal amount.
   status     String   @default("Pending")
   notes      String?  @db.Text
+  // ---- Operational / unified-booking layer (absorbed from the retired
+  // `bookings` table so the Unified screen, POS, QR voucher, fleet dispatch
+  // and reporting all work off this one table) --------------------------------
+  pnr            String?  @unique // booking reference (ART-QA-####); null for legacy rows
+  passengerPhone String?
+  passengerEmail String?
+  nationality    String?
+  flightNumber   String?
+  paymentMethod  String? // Cash | POS Card | Payment Link | Prepaid OTA | Website Online Gateway
+  qrStatus       String?  @default("pending") // pending | confirmed | driver-assigned | checked-in | completed | cancelled
+  qrCodeUrl      String?  @db.Text
+  voucherSent    Boolean  @default(false)
+  vehicleId      String?
+  vehicleName    String?
+  vehiclePlate   String?
+  guideId        String?
+  guideName      String?
+  // Channel the booking came through (Agent Desk / Website Direct Lead / …).
+  source         String?  @default("Agent Desk")
+  leadType       String? // tour | package | fleet | service
+  deskId         String?
+  deskCode       String?
+  invoiceId      String? // set when an invoice is generated from this booking
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
@@ -300,6 +333,8 @@ model TourBooking {
   @@index([bookingSource])
   @@index([currency])
   @@index([createdAt])
+  @@index([source])
+  @@index([qrStatus])
   @@map("tour_bookings")
 }
 
@@ -313,9 +348,11 @@ model TourBooking {
 model TransferBooking {
   id             String   @id @default(cuid())
   refNo          String? // reference number
-  startAt        DateTime // pickup date & time
-  endAt          DateTime? // auto-set when Completed; read-only in the UI
-  status         String   @default("Pending")
+  startAt         DateTime // pickup date & time
+  endAt           DateTime? // auto-set when Completed; read-only in the UI
+  pickupLocation  String?
+  dropoffLocation String?
+  status          String   @default("Pending")
   // Transfer Service Category (ServiceCategory, serviceType = "Transfer Service").
   transferTypeId String?
   transferType   String?
@@ -330,7 +367,7 @@ model TransferBooking {
   phone          String? // passenger contact number
   pax            Int?
   luggage        Int?
-  // Vehicle (FleetVehicle) + driver (Driver).
+  // Vehicle (VehicleService) + driver (Driver).
   vehicleId      String?
   vehicleName    String?
   driverId       String?
@@ -339,12 +376,35 @@ model TransferBooking {
   bookingSource  String?
   srcId          String?
   srcName        String?
-  // Money.
+  // Money. totalAmount = amount (base fare) + addonsAmount (booked add-ons);
+  // Completed requires payments + discount == totalAmount.
   amount         Float    @default(0)
+  addonsAmount   Float    @default(0)
+  totalAmount    Float    @default(0)
   currency       String   @default("QAR")
   payments       Json? // PaymentLine[]: [{ method, amount }]
   discount       Float    @default(0)
   notes          String?  @db.Text
+  // Whether this transfer came from a catalogue Transfer Service / vehicle
+  // service, or is a free-form Custom transfer.
+  serviceKind    String?  @default("Transfer Service") // Transfer Service | Custom
+  // ---- Operational / unified-booking layer (absorbed from the retired
+  // `bookings` table) ---------------------------------------------------------
+  pnr            String?  @unique // booking reference; null for legacy rows
+  passengerEmail String?
+  nationality    String?
+  paymentMethod  String?
+  qrStatus       String?  @default("pending")
+  qrCodeUrl      String?  @db.Text
+  voucherSent    Boolean  @default(false)
+  guideId        String?
+  guideName      String?
+  vehiclePlate   String?
+  source         String?  @default("Agent Desk")
+  leadType       String?  @default("fleet") // tour | package | fleet | service
+  deskId         String?
+  deskCode       String?
+  invoiceId      String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
@@ -358,14 +418,41 @@ model TransferBooking {
   @@index([bookingSource])
   @@index([currency])
   @@index([createdAt])
+  @@index([source])
+  @@index([qrStatus])
   @@map("transfer_bookings")
+}
+
+// One booked add-on line for a transfer booking. Created (one row per selected
+// add-on) when a transfer booking is saved; its amounts roll up into the
+// parent booking's addonsAmount / totalAmount.
+model TransferAddonBooking {
+  id                   String   @id @default(cuid())
+  transferBookingId    String
+  vehicleServiceAddonId String? // the catalogue add-on it was taken from
+  name                 String
+  description          String?  @db.Text
+  amount               Float    @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  // Audit: who created / last modified this row (user id + display name).
+  createdBy     String?
+  createdByName String?
+  updatedBy     String?
+  updatedByName String?
+
+  @@index([transferBookingId])
+  @@map("transfer_addon_bookings")
 }
 
 // ---------------------------------------------------------------------
 // Fleet & field personnel
 // ---------------------------------------------------------------------
 
-model FleetVehicle {
+// Vehicle services — the fleet catalogue (table renamed from fleet_vehicles).
+// Each entry can have one or more VehicleServiceAddon rows.
+model VehicleService {
   id                 String   @id @default(cuid())
   name               String
   nameAr             String?
@@ -398,7 +485,73 @@ model FleetVehicle {
   updatedBy     String?
   updatedByName String?
 
-  @@map("fleet_vehicles")
+  @@map("vehicle_services")
+}
+
+// Add-on offered against a vehicle service (fleet vehicle). The transfer booking
+// form shows the add-ons of the chosen vehicle for multi-select.
+model VehicleServiceAddon {
+  id               String   @id @default(cuid())
+  vehicleServiceId String // = VehicleService.id
+  name             String
+  description      String?  @db.Text
+  amount           Float    @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Audit: who created / last modified this row (user id + display name).
+  createdBy     String?
+  createdByName String?
+  updatedBy     String?
+  updatedByName String?
+
+  @@index([vehicleServiceId])
+  @@map("vehicle_service_addons")
+}
+
+// Add-on offered against a tour service (TourPackage). Mirrors
+// VehicleServiceAddon — the tour booking & website flow show the add-ons of the
+// chosen tour service for multi-select.
+model TourServiceAddon {
+  id            String   @id @default(cuid())
+  tourPackageId String // = TourPackage.id
+  name          String
+  description   String?  @db.Text
+  amount        Float    @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Audit: who created / last modified this row (user id + display name).
+  createdBy     String?
+  createdByName String?
+  updatedBy     String?
+  updatedByName String?
+
+  @@index([tourPackageId])
+  @@map("tour_service_addons")
+}
+
+// One booked add-on line for a tour booking (mirrors TransferAddonBooking).
+// Created one row per selected add-on when a tour booking is saved; amounts
+// roll up into the parent booking's addonsAmount / totalAmount.
+model TourServiceAddonBooking {
+  id                 String   @id @default(cuid())
+  tourBookingId      String // = TourBooking.id
+  tourServiceAddonId String? // the catalogue add-on it was taken from
+  name               String
+  description        String?  @db.Text
+  amount             Float    @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  // Audit: who created / last modified this row (user id + display name).
+  createdBy     String?
+  createdByName String?
+  updatedBy     String?
+  updatedByName String?
+
+  @@index([tourBookingId])
+  @@map("tour_service_addon_bookings")
 }
 
 model Driver {

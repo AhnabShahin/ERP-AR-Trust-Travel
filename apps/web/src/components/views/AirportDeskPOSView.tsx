@@ -39,7 +39,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { Currency, TourPackage, AirportDesk, Employee, DeskAssignmentRecord, ServiceMainType, Location } from '../../types';
 import { MoneyInput } from '../common/MoneyInput';
-import { getServiceTypeForCategory } from '../../data/mockData';
+import { getServiceTypeForCategory } from '../../config/appDefaults';
 import { DateFilterBar } from '../common/DateFilterBar';
 import { matchesDateFilter } from '../../utils/dateFilter';
 
@@ -431,7 +431,14 @@ export const AirportDeskPOSView: React.FC = () => {
     const driver = drivers.find((d) => d.id === selectedDriverId) || drivers[0];
     const flight = flights.find((f) => f.flightNumber === flightNumber) || flights[0];
 
+    // Route the POS sale into the correct table via its catalogue service type.
+    const pkgType = selectedPkg.serviceType || categoryServiceMap[selectedPkg.category] || getServiceTypeForCategory(selectedPkg.category, selectedPkg.isMultiDay);
+    const posServiceTypeTag: 'tour-service' | 'tour-package' | 'transfer' =
+      pkgType === 'Transfer Service' ? 'transfer' : pkgType === 'Tour Package' ? 'tour-package' : 'tour-service';
+
     const newBooking = addBooking({
+      serviceType: posServiceTypeTag,
+      leadType: posServiceTypeTag === 'transfer' ? 'fleet' : posServiceTypeTag === 'tour-package' ? 'package' : 'tour',
       pnr,
       passengerName,
       passengerPhone,

@@ -32,9 +32,10 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { TourPackage, ServiceMainType } from '../../types';
-import { DEFAULT_SERVICE_TYPE_CATEGORIES, getServiceTypeForCategory } from '../../data/mockData';
+import { DEFAULT_SERVICE_TYPE_CATEGORIES, getServiceTypeForCategory } from '../../config/appDefaults';
 import { DatabaseOfflineNotice } from '../common/DatabaseOfflineNotice';
 import { ImageUploadField } from '../common/ImageUploadField';
+import { TourServiceAddonsManager } from './TourServiceAddonsManager';
 import { imgSrc } from '../../../lib/uploads';
 
 export const ServicesManagementView: React.FC = () => {
@@ -1692,6 +1693,12 @@ export const ServicesManagementView: React.FC = () => {
                   </div>
                 )}
               </div>
+
+              {/* Tour service add-ons (only for tour services/packages). Transfers
+                  use the fleet vehicle's own add-ons. Needs a saved row first. */}
+              {selectedServiceType !== 'Transfer Service' && (
+                <TourServiceAddonsManager tourPackageId={editingPkgId || ''} currency={priceCurrency} />
+              )}
 
               <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
                 <button

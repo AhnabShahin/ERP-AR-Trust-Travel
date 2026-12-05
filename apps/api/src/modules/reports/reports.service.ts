@@ -45,18 +45,48 @@ interface PaymentRow {
 }
 
 export async function overview(range: DateRange) {
-  const [invoices, bookings, expenses, salaryRecords, accounts] = await Promise.all([
+  const [invoices, tourBk, transferBk, expenses, salaryRecords, accounts] = await Promise.all([
     prisma.invoice.findMany({
       select: {
         invoiceNumber: true, invoiceDate: true, grandTotal: true, amountPaid: true,
         balanceDue: true, status: true, customerName: true, currency: true, payments: true,
       },
     }),
-    prisma.booking.findMany({ select: { totalQAR: true, source: true, packageName: true, paymentMethod: true, paxCount: true, createdAt: true, serviceType: true, tripStatus: true, driverName: true, vehicleName: true } }),
+    prisma.tourBooking.findMany({ select: { amount: true, source: true, packageName: true, tourType: true, paymentMethod: true, totalPax: true, createdAt: true, serviceKind: true, status: true, driverName: true, vehicleName: true } }),
+    prisma.transferBooking.findMany({ select: { amount: true, totalAmount: true, source: true, transferType: true, paymentMethod: true, pax: true, createdAt: true, status: true, driverName: true, vehicleName: true } }),
     prisma.financeExpense.findMany({ select: { amountQAR: true, category: true, status: true, date: true } }),
     prisma.salaryRecord.findMany({ select: { fixedBaseMonthlyQAR: true, accruedCommissionQAR: true, netPayableQAR: true } }),
     prisma.paymentAccount.findMany({ select: { title: true, currentBalance: true, currency: true } }),
   ]);
+
+  // The "unified bookings" stream is now the union of tour + transfer bookings
+  // (the old `bookings` table is retired). Normalise both into one shape.
+  const bookings = [
+    ...tourBk.map((b) => ({
+      totalQAR: b.amount || 0,
+      source: b.source || 'Agent Desk',
+      packageName: b.packageName || b.tourType || 'Tour',
+      paymentMethod: b.paymentMethod || 'Cash',
+      paxCount: b.totalPax || 0,
+      createdAt: b.createdAt,
+      serviceType: b.serviceKind === 'Tour Package' ? 'tour-package' : 'tour-service',
+      tripStatus: b.status || 'Scheduled',
+      driverName: b.driverName || null,
+      vehicleName: b.vehicleName || null,
+    })),
+    ...transferBk.map((b) => ({
+      totalQAR: b.totalAmount || b.amount || 0,
+      source: b.source || 'Agent Desk',
+      packageName: b.transferType || 'Transfer',
+      paymentMethod: b.paymentMethod || 'Cash',
+      paxCount: b.pax || 0,
+      createdAt: b.createdAt,
+      serviceType: 'transfer',
+      tripStatus: b.status || 'Scheduled',
+      driverName: b.driverName || null,
+      vehicleName: b.vehicleName || null,
+    })),
+  ];
 
   // ---- invoices in range (by invoice date) --------------------------
   const invInRange = invoices.filter((i) => inRange(dayOf(i.invoiceDate), range));

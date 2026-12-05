@@ -3,36 +3,15 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { tabFromPath, adminPath } from '../config/adminTabs';
+import { ROLE_CONFIGS } from '../config/roles';
 import {
-  INITIAL_AIRPORT_DESKS,
-  INITIAL_BOOKINGS,
-  INITIAL_COMMISSION_RULES,
-  INITIAL_DESK_ASSIGNMENT_HISTORY,
-  INITIAL_DRIVERS,
-  INITIAL_FLEET_VEHICLES,
-  INITIAL_EMPLOYEES,
-  INITIAL_FINANCE_EXPENSES,
-  INITIAL_FLIGHTS,
-  INITIAL_CUSTOMER_TIERS,
-  INITIAL_NOTIFICATIONS,
   INITIAL_PACKAGE_CATEGORIES,
-  DEFAULT_SERVICE_TYPE_CATEGORIES,
   INITIAL_CATEGORY_SERVICE_MAP,
   getServiceTypeForCategory,
   INITIAL_RATES,
-  INITIAL_SALARY_RECORDS,
   INITIAL_SHIFT_DRAWER,
-  INITIAL_SYSTEM_LOGS,
-  INITIAL_TOUR_GUIDES,
-  INITIAL_HOTEL_VENDORS,
-  INITIAL_HOTEL_BOOKINGS,
-  INITIAL_CURRENCIES,
-  INITIAL_CURRENCY_HISTORY,
-  INITIAL_USER_ACCOUNTS,
-  ROLE_CONFIGS,
-  TOUR_PACKAGES,
-  SystemAuditLog,
-} from '../data/mockData';
+} from '../config/appDefaults';
+import type { SystemAuditLog } from '../types';
 import { api, authApi, ApiError } from '../../lib/api';
 import { useResourceSync, useSettingSync } from '../../lib/data';
 import { useRealtimeRefresh } from '../../lib/realtime';
@@ -65,11 +44,125 @@ import {
   Theme,
   TourGuide,
   TourPackage,
+  TourBooking,
+  TransferBooking,
   ServiceMainType,
   UserRole,
   UserAccount,
 } from '../types';
 import { DateFilterState, DEFAULT_DATE_FILTER } from '../utils/dateFilter';
+
+// ---------------------------------------------------------------------------
+// The Unified Bookings stream is a merge of tour_bookings + transfer_bookings
+// (the standalone `bookings` table is retired). These mappers project a row
+// from either table into the unified `Booking` view-model the dashboard, POS,
+// EOD, payroll and reporting views already consume. `origin` records which
+// table a row came from so edits/transitions route back to the right resource.
+// ---------------------------------------------------------------------------
+const tourStatusToQr: Record<string, string> = {
+  Pending: 'pending', Confirmed: 'confirmed', 'On Trip': 'checked-in',
+  Completed: 'completed', Cancelled: 'cancelled',
+};
+const tourStatusToTrip: Record<string, string> = {
+  Pending: 'Scheduled', Confirmed: 'Scheduled', 'On Trip': 'On Trip',
+  Completed: 'Completed', Cancelled: 'Cancelled',
+};
+
+export function mapTourToBooking(t: TourBooking): Booking {
+  return {
+    id: t.id,
+    origin: 'tour',
+    pnr: t.pnr || t.refName || t.id,
+    passengerName: t.customerName || t.refName || 'Guest',
+    passengerPhone: t.passengerPhone || '',
+    passengerEmail: t.passengerEmail || '',
+    nationality: t.nationality || '',
+    flightNumber: t.flightNumber || '',
+    arrivalAirport: '',
+    arrivalTime: '',
+    terminalGate: '',
+    pickupBay: '',
+    packageId: t.packageId || t.tourTypeId || '',
+    packageName: t.packageName || t.tourType || 'Tour',
+    packageNameAr: '',
+    paxCount: t.totalPax || 1,
+    totalQAR: t.amount || 0,
+    paymentCurrency: (t.currency || 'QAR') as Currency,
+    paymentMethod: (t.paymentMethod as Booking['paymentMethod']) || 'Cash',
+    payments: (t.payments || []).map((p) => ({ amount: p.amount, currency: t.currency || 'QAR', method: p.method })),
+    driverId: t.driverId || '',
+    driverName: t.driverName || '',
+    driverPhone: '',
+    guideId: t.guideId,
+    guideName: t.guideName,
+    qrStatus: (t.qrStatus as Booking['qrStatus']) || (tourStatusToQr[t.status] as Booking['qrStatus']) || 'pending',
+    qrCodeUrl: t.qrCodeUrl || '',
+    voucherSent: Boolean(t.voucherSent),
+    bookingDate: t.startAt ? String(t.startAt).slice(0, 10) : undefined,
+    bookingTime: t.startAt ? String(t.startAt).slice(11, 16) : undefined,
+    notes: t.notes,
+    deskId: t.deskId,
+    deskCode: t.deskCode || t.srcName || undefined,
+    createdAt: t.createdAt || new Date().toISOString(),
+    source: (t.source as Booking['source']) || 'Agent Desk',
+    leadType: (t.leadType as Booking['leadType']) || (t.serviceKind === 'Tour Package' ? 'package' : 'tour'),
+    serviceType: t.serviceKind === 'Tour Package' ? 'tour-package' : 'tour-service',
+    customerId: t.customerId,
+    vehicleId: t.vehicleId,
+    vehicleName: t.vehicleName,
+    vehiclePlate: t.vehiclePlate,
+    tripStatus: (tourStatusToTrip[t.status] as Booking['tripStatus']) || 'Scheduled',
+    invoiceId: t.invoiceId,
+  };
+}
+
+export function mapTransferToBooking(t: TransferBooking): Booking {
+  return {
+    id: t.id,
+    origin: 'transfer',
+    pnr: t.pnr || t.refNo || t.id,
+    passengerName: t.customerName || t.refNo || 'Guest',
+    passengerPhone: t.phone || '',
+    passengerEmail: t.passengerEmail || '',
+    nationality: t.nationality || '',
+    flightNumber: t.flightNo || '',
+    arrivalAirport: '',
+    arrivalTime: '',
+    terminalGate: '',
+    pickupBay: t.pickupLocation || '',
+    packageId: t.transferTypeId || '',
+    packageName: t.transferType || 'Transfer',
+    packageNameAr: '',
+    paxCount: t.pax || 1,
+    totalQAR: t.totalAmount || t.amount || 0,
+    paymentCurrency: (t.currency || 'QAR') as Currency,
+    paymentMethod: (t.paymentMethod as Booking['paymentMethod']) || 'Cash',
+    payments: (t.payments || []).map((p) => ({ amount: p.amount, currency: t.currency || 'QAR', method: p.method })),
+    driverId: t.driverId || '',
+    driverName: t.driverName || '',
+    driverPhone: '',
+    guideId: t.guideId,
+    guideName: t.guideName,
+    qrStatus: (t.qrStatus as Booking['qrStatus']) || (tourStatusToQr[t.status] as Booking['qrStatus']) || 'pending',
+    qrCodeUrl: t.qrCodeUrl || '',
+    voucherSent: Boolean(t.voucherSent),
+    bookingDate: t.startAt ? String(t.startAt).slice(0, 10) : undefined,
+    bookingTime: t.startAt ? String(t.startAt).slice(11, 16) : undefined,
+    notes: t.notes,
+    deskId: t.deskId,
+    deskCode: t.deskCode || t.srcName || undefined,
+    createdAt: t.createdAt || new Date().toISOString(),
+    source: (t.source as Booking['source']) || 'Agent Desk',
+    leadType: (t.leadType as Booking['leadType']) || 'fleet',
+    serviceType: 'transfer',
+    customerId: t.customerId,
+    vehicleId: t.vehicleId,
+    vehicleName: t.vehicleName,
+    vehiclePlate: t.vehiclePlate,
+    tripStatus: (tourStatusToTrip[t.status] as Booking['tripStatus']) || 'Scheduled',
+    invoiceId: t.invoiceId,
+  };
+}
 
 interface AppContextType {
   // Authentication & User Accounts
@@ -144,7 +237,6 @@ interface AppContextType {
   addFleetVehicle: (vehicle: Omit<FleetVehicle, 'id'>) => { success: boolean; error?: string; vehicle?: FleetVehicle };
   updateFleetVehicle: (id: string, updated: Partial<FleetVehicle>) => { success: boolean; error?: string };
   deleteFleetVehicle: (id: string) => { success: boolean; error?: string };
-  syncWebsiteFleet: () => { success: boolean; count: number; error?: string };
 
   // Tour Guides & Scheduling
   tourGuides: import('../types').TourGuide[];
@@ -203,7 +295,6 @@ interface AppContextType {
   assignEmployeeToDesk: (deskId: string, employeeId: string, shiftTiming?: string, notes?: string) => { success: boolean; error?: string };
   addDeskAssignmentRecord: (record: Omit<DeskAssignmentRecord, 'id'>) => { success: boolean; error?: string; record?: DeskAssignmentRecord };
   deleteDeskAssignmentRecord: (id: string) => { success: boolean; error?: string };
-  resetAllDataToDefault: () => void;
 
   // Employees, Staff & Performance Salary Engine
   employees: Employee[];
@@ -463,7 +554,7 @@ export const AppProvider: React.FC<{
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [drivers, setDrivers] = useState<Driver[]>([]);
   const [fleetVehicles, setFleetVehicles] = useState<FleetVehicle[]>(initialCatalog?.fleetVehicles ?? []);
-  const [flights] = useState<FlightInfo[]>(INITIAL_FLIGHTS); // live flight board — no DB table
+  const [flights] = useState<FlightInfo[]>([]); // flight board — no DB table yet
   const [shiftDrawer, setShiftDrawer] = useState<ShiftDrawer>(INITIAL_SHIFT_DRAWER); // hydrated from settings
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [latestToastNotification, setLatestToastNotification] = useState<NotificationItem | null>(null);
@@ -611,9 +702,20 @@ export const AppProvider: React.FC<{
       const q = '?take=200';
       const load = <T,>(p: string) => api.get<T[]>(`/api/${p}${q}`).catch(() => null);
       try {
+        const loadBookings = async (): Promise<Booking[] | null> => {
+          const [tb, xb] = await Promise.all([
+            api.get<TourBooking[]>('/api/tour-bookings?take=500').catch(() => null),
+            api.get<TransferBooking[]>('/api/transfer-bookings?take=500').catch(() => null),
+          ]);
+          if (tb === null && xb === null) return null;
+          return [
+            ...(tb || []).map(mapTourToBooking),
+            ...(xb || []).map(mapTransferToBooking),
+          ].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+        };
         const [bk, dr, fl, tg, ct, hv, hb, emp, exp, cur, ch, pkg, ad, loc, da, notif] =
           await Promise.all([
-            load<Booking>('bookings'),
+            loadBookings(),
             load<Driver>('drivers'),
             load<FleetVehicle>('fleet'),
             load<TourGuide>('tour-guides'),
@@ -752,7 +854,10 @@ export const AppProvider: React.FC<{
   // Persist user-account CRUD (create / activate / role change / delete) to the
   // API so accounts, and especially activation, are the DB's source of truth.
   useResourceSync('users', userAccounts as never, dataHydrated, notifySyncError, remoteEpoch);
-  useResourceSync('bookings', bookings as never, dataHydrated, notifySyncError, remoteEpoch);
+  // NOTE: `bookings` is NOT write-through synced — the standalone `bookings`
+  // table is retired. The unified stream is a read-only merge of
+  // tour_bookings + transfer_bookings; every mutation writes directly to those
+  // resources (see addBooking / updateBooking / assignTrip / transitionTrip).
   // NOTE: drivers are NOT synced as a resource — they are user accounts (role
   // driver-guide). The driver mutators below persist to /api/users directly.
   useResourceSync('fleet', fleetVehicles as never, dataHydrated, notifySyncError, remoteEpoch);
@@ -842,11 +947,20 @@ export const AppProvider: React.FC<{
     const q = '?take=200';
     const load = <T,>(p: string) => api.get<T[]>(`/api/${p}${q}`).catch(() => null);
     try {
+      const loadMergedBookings = async (): Promise<Booking[] | null> => {
+        const [tb, xb] = await Promise.all([
+          api.get<TourBooking[]>('/api/tour-bookings?take=500').catch(() => null),
+          api.get<TransferBooking[]>('/api/transfer-bookings?take=500').catch(() => null),
+        ]);
+        if (tb === null && xb === null) return null;
+        return [...(tb || []).map(mapTourToBooking), ...(xb || []).map(mapTransferToBooking)]
+          .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      };
       const [
         bk, dr, fl, tg, ct, hv, hb, emp, exp, cur, ch, pkg, ad, loc, da,
         usr, sal, com, logs, rol, notif,
       ] = await Promise.all([
-        load<Booking>('bookings'),
+        loadMergedBookings(),
         load<Driver>('drivers'),
         load<FleetVehicle>('fleet'),
         load<TourGuide>('tour-guides'),
@@ -1529,14 +1643,126 @@ export const AppProvider: React.FC<{
     return { success: true };
   };
 
+  // Reload the unified stream (merge of tour_bookings + transfer_bookings).
+  const reloadBookings = async () => {
+    try {
+      const [tb, xb] = await Promise.all([
+        api.get<TourBooking[]>('/api/tour-bookings?take=500').catch(() => null),
+        api.get<TransferBooking[]>('/api/transfer-bookings?take=500').catch(() => null),
+      ]);
+      if (tb === null && xb === null) return;
+      const merged = [
+        ...(tb || []).map(mapTourToBooking),
+        ...(xb || []).map(mapTransferToBooking),
+      ].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      setBookings(merged);
+    } catch {
+      /* keep current stream on failure */
+    }
+  };
+
+  // Which resource a unified row writes back to.
+  const bookingResourcePath = (b: Pick<Booking, 'origin' | 'serviceType' | 'leadType'>): 'tour-bookings' | 'transfer-bookings' =>
+    b.origin === 'transfer' || (!b.origin && (b.serviceType === 'transfer' || b.leadType === 'fleet'))
+      ? 'transfer-bookings'
+      : 'tour-bookings';
+
+  // Auto-generate an invoice for a freshly created booking row (user setting:
+  // invoice on create). Best-effort — never blocks the booking itself.
+  const autoInvoiceForRow = async (path: string, rowId: string, b: Booking) => {
+    const amount = Number(b.totalQAR) || 0;
+    if (!rowId || amount <= 0) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const pax = b.paxCount && b.paxCount > 0 ? b.paxCount : 1;
+    try {
+      const inv = await api.post<{ id: string; invoiceNumber: string }>('/api/invoices', {
+        customerName: b.passengerName,
+        customerPhone: b.passengerPhone,
+        customerEmail: b.passengerEmail,
+        invoiceDate: today,
+        currency: b.paymentCurrency || 'QAR',
+        items: [{ name: b.packageName || 'Booking', description: `PNR ${b.pnr}`, qty: pax, unit: 'pax', unitCost: Math.round((amount / pax) * 100) / 100, vatPercent: 0 }],
+        source: 'Booking',
+        bookingPnr: b.pnr,
+        notes: `Auto-generated on booking ${b.pnr}.`,
+      });
+      await api.post(`/api/invoices/${inv.id}/payments`, { date: today, method: b.paymentMethod || 'Cash', amount, note: `Collected at booking (${b.pnr})` }).catch(() => {});
+      await api.patch(`/api/${path}/${rowId}`, { invoiceId: inv.id }).catch(() => {});
+      addAuditLog('Invoice Generated', 'FINANCE', `Invoice ${inv.invoiceNumber} auto-created from booking ${b.pnr} (${amount} ${b.paymentCurrency || 'QAR'})`);
+    } catch {
+      /* invoicing is best-effort */
+    }
+  };
+
+  // Persist a unified booking into the correct real table (tour / transfer),
+  // then auto-invoice and refresh the stream.
+  const persistNewBooking = async (b: Booking) => {
+    const path = bookingResourcePath(b);
+    const start = (() => {
+      const d = b.bookingDate || new Date().toISOString().slice(0, 10);
+      const t = b.bookingTime || '12:00';
+      const dt = new Date(`${d}T${t}:00`);
+      return Number.isNaN(dt.getTime()) ? new Date() : dt;
+    })();
+    const paymentsLines = (b.payments && b.payments.length)
+      ? b.payments.map((p) => ({ method: p.method, amount: p.amount }))
+      : (Number(b.totalQAR) > 0 ? [{ method: b.paymentMethod || 'Cash', amount: b.totalQAR }] : []);
+    try {
+      let rowId = '';
+      if (path === 'transfer-bookings') {
+        const created = await api.post<{ id: string }>('/api/transfer-bookings', {
+          refNo: b.pnr, startAt: start.toISOString(), pickupLocation: b.pickupBay || undefined,
+          status: 'Confirmed', transferType: b.packageName, flightNo: b.flightNumber || undefined,
+          customerId: b.customerId || undefined, customerName: b.passengerName, phone: b.passengerPhone || undefined,
+          pax: b.paxCount, vehicleId: b.vehicleId || undefined, vehicleName: b.vehicleName || undefined,
+          driverId: b.driverId || undefined, driverName: b.driverName || undefined,
+          amount: b.totalQAR, totalAmount: b.totalQAR, currency: b.paymentCurrency, payments: paymentsLines,
+          notes: b.notes || undefined, serviceKind: 'Transfer Service', pnr: b.pnr,
+          passengerEmail: b.passengerEmail || undefined, nationality: b.nationality || undefined,
+          paymentMethod: b.paymentMethod, qrStatus: b.qrStatus, qrCodeUrl: b.qrCodeUrl || undefined,
+          voucherSent: b.voucherSent, source: b.source, leadType: 'fleet',
+          deskId: b.deskId || undefined, deskCode: b.deskCode || undefined,
+        });
+        rowId = created.id;
+      } else {
+        const durationH = 1;
+        const end = new Date(start.getTime() + durationH * 3_600_000);
+        const created = await api.post<{ id: string }>('/api/tour-bookings', {
+          customerId: b.customerId || undefined, customerName: b.passengerName,
+          refName: b.passengerName || b.pnr, startAt: start.toISOString(), endAt: end.toISOString(),
+          hotelName: '—', totalPax: b.paxCount,
+          serviceKind: b.serviceType === 'tour-package' ? 'Tour Package' : 'Tour Service',
+          packageId: b.packageId || undefined, packageName: b.packageName, tourType: b.packageName,
+          duration: durationH, amount: b.totalQAR, currency: b.paymentCurrency, payments: paymentsLines,
+          status: 'Confirmed', driverId: b.driverId || undefined, driverName: b.driverName || undefined,
+          notes: b.notes || undefined, pnr: b.pnr, passengerPhone: b.passengerPhone || undefined,
+          passengerEmail: b.passengerEmail || undefined, nationality: b.nationality || undefined,
+          flightNumber: b.flightNumber || undefined, paymentMethod: b.paymentMethod, qrStatus: b.qrStatus,
+          qrCodeUrl: b.qrCodeUrl || undefined, voucherSent: b.voucherSent, vehicleId: b.vehicleId || undefined,
+          vehicleName: b.vehicleName || undefined, guideId: b.guideId || undefined, guideName: b.guideName || undefined,
+          source: b.source, leadType: b.leadType || (b.serviceType === 'tour-package' ? 'package' : 'tour'),
+          deskId: b.deskId || undefined, deskCode: b.deskCode || undefined,
+        });
+        rowId = created.id;
+      }
+      await autoInvoiceForRow(path, rowId, b);
+      await reloadBookings();
+    } catch {
+      /* keep the optimistic row; a later refresh reconciles */
+    }
+  };
+
   const addBooking = (bookingData: Omit<Booking, 'id' | 'createdAt'>): Booking => {
-    const bookingDateStr = `Oct 09, 2026, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    const bookingDateStr = new Date().toISOString();
     const newBooking: Booking = {
       ...bookingData,
       id: `bkg-${Date.now()}`,
+      origin: bookingResourcePath(bookingData) === 'transfer-bookings' ? 'transfer' : 'tour',
       createdAt: bookingDateStr,
     };
     setBookings((prev) => [newBooking, ...prev]);
+    // Persist to the real table (+ auto-invoice) in the background.
+    void persistNewBooking(newBooking);
 
     // 1. Synchronize Shift Drawer
     if (bookingData.paymentMethod === 'Cash') {
@@ -1683,17 +1909,43 @@ export const AppProvider: React.FC<{
     return newBooking;
   };
 
+  // Translate the common editable unified fields into the right table's payload.
+  // Date/time (startAt) is intentionally omitted here — it's recomputed with the
+  // duration guard only in the dedicated Tour/Transfer booking views.
+  const tablePayload = (path: 'tour-bookings' | 'transfer-bookings', m: Booking): Record<string, unknown> => {
+    const common = {
+      passengerEmail: m.passengerEmail || undefined, nationality: m.nationality || undefined,
+      driverId: m.driverId || undefined, driverName: m.driverName || undefined,
+      guideId: m.guideId || undefined, guideName: m.guideName || undefined,
+      vehicleId: m.vehicleId || undefined, vehicleName: m.vehicleName || undefined,
+      paymentMethod: m.paymentMethod, qrStatus: m.qrStatus, notes: m.notes,
+      voucherSent: m.voucherSent, invoiceId: m.invoiceId || undefined,
+    };
+    return path === 'transfer-bookings'
+      ? { ...common, customerName: m.passengerName, phone: m.passengerPhone || undefined, pax: m.paxCount, amount: m.totalQAR, totalAmount: m.totalQAR, currency: m.paymentCurrency }
+      : { ...common, customerName: m.passengerName, passengerPhone: m.passengerPhone || undefined, totalPax: m.paxCount, amount: m.totalQAR, currency: m.paymentCurrency, packageName: m.packageName };
+  };
+
   const updateBooking = (id: string, updated: Partial<Booking>): { success: boolean; error?: string } => {
-    setBookings((prev) =>
-      prev.map((b) => (b.id === id ? { ...b, ...updated } : b))
-    );
-    addAuditLog('Booking Updated', 'POS', `Updated booking #${id} (${updated.passengerName || ''})`);
+    const current = bookings.find((b) => b.id === id);
+    const merged = current ? { ...current, ...updated } : undefined;
+    setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, ...updated } : b)));
+    addAuditLog('Booking Updated', 'POS', `Updated booking ${current?.pnr || id} (${updated.passengerName || current?.passengerName || ''})`);
+    if (merged && !id.startsWith('bkg-')) {
+      const path = bookingResourcePath(merged);
+      void api.patch(`/api/${path}/${id}`, tablePayload(path, merged)).then(reloadBookings).catch(() => {});
+    }
     return { success: true };
   };
 
   const deleteBooking = (id: string): { success: boolean; error?: string } => {
+    const current = bookings.find((b) => b.id === id);
     setBookings((prev) => prev.filter((b) => b.id !== id));
-    addAuditLog('Booking Cancelled/Deleted', 'POS', `Deleted booking #${id}`);
+    addAuditLog('Booking Cancelled/Deleted', 'POS', `Deleted booking ${current?.pnr || id}`);
+    if (current && !id.startsWith('bkg-')) {
+      const path = bookingResourcePath(current);
+      void api.delete(`/api/${path}/${id}`).catch(() => {});
+    }
     return { success: true };
   };
 
@@ -1702,6 +1954,10 @@ export const AppProvider: React.FC<{
     setBookings((prev) =>
       prev.map((b) => (b.id === id ? { ...b, qrStatus: status } : b))
     );
+    if (target && !id.startsWith('bkg-')) {
+      const path = bookingResourcePath(target);
+      void api.patch(`/api/${path}/${id}`, { qrStatus: status }).catch(() => {});
+    }
 
     // Sync Driver & Fleet status
     if (target && target.driverId) {
@@ -1845,64 +2101,6 @@ export const AppProvider: React.FC<{
     return { success: true };
   };
 
-  const syncWebsiteFleet = (): { success: boolean; count: number; error?: string } => {
-    try {
-      const existingMap = new Map(fleetVehicles.map((v) => [v.id, v]));
-
-      // Merge initial/website fleet specifications with any local updates
-      const merged = INITIAL_FLEET_VEHICLES.map((initialV) => {
-        const existing = existingMap.get(initialV.id);
-        if (existing) {
-          return {
-            ...initialV,
-            ...existing,
-            image: initialV.image || existing.image,
-            category: existing.category || initialV.category,
-            name: existing.name || initialV.name,
-            nameAr: existing.nameAr || initialV.nameAr,
-            priceQAR: existing.priceQAR || initialV.priceQAR,
-            features: existing.features && existing.features.length > 0 ? existing.features : initialV.features,
-            plateNumber: existing.plateNumber || initialV.plateNumber,
-            assignedDriverId: existing.assignedDriverId || initialV.assignedDriverId,
-            assignedDriverName: existing.assignedDriverName || initialV.assignedDriverName,
-            showOnWebsite: existing.showOnWebsite !== undefined ? existing.showOnWebsite : true,
-          };
-        }
-        return initialV;
-      });
-
-      // Keep any user-created custom vehicles (not in INITIAL_FLEET_VEHICLES)
-      const initialIds = new Set(INITIAL_FLEET_VEHICLES.map((v) => v.id));
-      const customVehicles = fleetVehicles.filter((v) => !initialIds.has(v.id));
-      const fullList = [...merged, ...customVehicles];
-
-      setFleetVehicles(fullList);
-      try {
-        localStorage.setItem('artrust_fleet_vehicles', JSON.stringify(fullList));
-      } catch {}
-
-      addAuditLog(
-        'Fleet & Website Catalog Synced',
-        'DISPATCH',
-        `${roleConfig.title} imported and synchronized ${fullList.length} vehicles with public website catalog`
-      );
-
-      addNotification({
-        title: 'Fleet & Website Catalog Synced',
-        titleAr: 'تمت مزامنة أسطول المركبات مع الموقع',
-        message: `Successfully synchronized ${fullList.length} fleet vehicles & field operations across operations dashboard and public website.`,
-        messageAr: `تمت مزامنة ${fullList.length} مركبة بنجاح عبر لوحة العمليات والموقع الإلكتروني العام.`,
-        type: 'driver',
-        read: false,
-        time: 'Just now',
-      });
-
-      return { success: true, count: fullList.length };
-    } catch (err: any) {
-      return { success: false, count: 0, error: err?.message || 'Sync failed' };
-    }
-  };
-
   const assignDriverAndGuide = (bookingId: string, driverId: string, guideId?: string) => {
     const drv = drivers.find((d) => d.id === driverId);
     const gd = tourGuides.find((g) => g.id === guideId);
@@ -1950,26 +2148,31 @@ export const AppProvider: React.FC<{
     bookingId: string,
     assignment: { driverId?: string; vehicleId?: string; guideId?: string }
   ): Promise<{ success: boolean; error?: string }> => {
+    const current = bookings.find((b) => b.id === bookingId);
+    if (!current) return { success: false, error: 'Booking not found.' };
     const drv = assignment.driverId ? drivers.find((d) => d.id === assignment.driverId) : undefined;
     const veh = assignment.vehicleId ? fleetVehicles.find((v) => v.id === assignment.vehicleId) : undefined;
     const gd = assignment.guideId ? tourGuides.find((g) => g.id === assignment.guideId) : undefined;
+    const patch = {
+      driverId: drv?.id || undefined, driverName: drv?.name || undefined,
+      vehicleId: veh?.id || undefined, vehicleName: veh?.name || undefined,
+      vehiclePlate: veh?.plateNumber || undefined,
+      guideId: gd?.id || undefined, guideName: gd?.name || undefined,
+    };
+    setBookings((prev) => prev.map((b) => (b.id === bookingId ? { ...b, ...patch, driverId: patch.driverId || '', driverName: patch.driverName || '' } : b)));
+    const path = bookingResourcePath(current);
     try {
-      const updated = await api.post<Booking>(`/api/bookings/${bookingId}/assign`, {
-        driverId: drv?.id ?? null,
-        driverName: drv?.name ?? null,
-        driverPhone: drv?.phone ?? null,
-        vehicleId: veh?.id ?? null,
-        vehicleName: veh?.name ?? null,
-        vehiclePlate: veh?.plateNumber ?? null,
-        guideId: gd?.id ?? null,
-        guideName: gd?.name ?? null,
-      });
-      setBookings((prev) => prev.map((b) => (b.id === bookingId ? { ...b, ...updated } : b)));
-      addAuditLog('Trip Assignment Updated', 'DISPATCH', `Assigned ${drv?.name || 'no driver'} + ${veh?.name || 'no vehicle'} to booking ${updated.pnr}`);
+      if (!bookingId.startsWith('bkg-')) await api.patch(`/api/${path}/${bookingId}`, patch);
+      addAuditLog('Trip Assignment Updated', 'DISPATCH', `Assigned ${drv?.name || 'no driver'} + ${veh?.name || 'no vehicle'} to booking ${current.pnr}`);
       return { success: true };
     } catch (e) {
       return { success: false, error: (e as Error).message || 'Assignment failed.' };
     }
+  };
+
+  // Map the unified trip lifecycle onto the tour/transfer `status` column.
+  const tripToTableStatus: Record<string, string> = {
+    Scheduled: 'Confirmed', 'On Trip': 'On Trip', Completed: 'Completed', Cancelled: 'Cancelled', 'No Show': 'Cancelled',
   };
 
   // Move a booking through its trip lifecycle; the API flips driver + vehicle
@@ -1980,9 +2183,15 @@ export const AppProvider: React.FC<{
     note?: string
   ): Promise<{ success: boolean; error?: string; booking?: Booking }> => {
     const prevBooking = bookings.find((b) => b.id === bookingId);
+    if (!prevBooking) return { success: false, error: 'Booking not found.' };
+    const path = bookingResourcePath(prevBooking);
+    const tableStatus = tripToTableStatus[status] || 'Confirmed';
     try {
-      const updated = await api.post<Booking>(`/api/bookings/${bookingId}/transition`, { status, note });
-      setBookings((prev) => prev.map((b) => (b.id === bookingId ? { ...b, ...updated } : b)));
+      if (!bookingId.startsWith('bkg-')) {
+        await api.patch(`/api/${path}/${bookingId}`, { status: tableStatus });
+      }
+      const updated: Booking = { ...prevBooking, tripStatus: status };
+      setBookings((prev) => prev.map((b) => (b.id === bookingId ? { ...b, tripStatus: status } : b)));
       const dId = updated.driverId || prevBooking?.driverId;
       const vId = updated.vehicleId || prevBooking?.vehicleId;
       const released = status === 'Completed' || status === 'Cancelled' || status === 'No Show';
@@ -2066,6 +2275,7 @@ export const AppProvider: React.FC<{
   };
 
   const approveBooking = (bookingId: string) => {
+    const current = bookings.find((b) => b.id === bookingId);
     setBookings((prev) =>
       prev.map((b) =>
         b.id === bookingId
@@ -2081,6 +2291,10 @@ export const AppProvider: React.FC<{
           : b
       )
     );
+    if (current && !bookingId.startsWith('bkg-')) {
+      const path = bookingResourcePath(current);
+      void api.patch(`/api/${path}/${bookingId}`, { qrStatus: 'confirmed', voucherSent: true, status: 'Confirmed' }).catch(() => {});
+    }
     addAuditLog('Web Booking Lead Approved', 'DISPATCH', `Website API booking lead ${bookingId} approved & digital voucher issued by admin`);
     addNotification({
       title: 'Web Booking Lead Approved',
@@ -2551,41 +2765,6 @@ export const AppProvider: React.FC<{
     setDeskAssignmentHistory((prev) => prev.filter((r) => r.id !== id));
     addAuditLog('Desk Assignment Record Removed', 'DISPATCH', `Deleted desk assignment history record #${id}`);
     return { success: true };
-  };
-
-  const resetAllDataToDefault = () => {
-    try {
-      localStorage.removeItem('artrust_bookings');
-      localStorage.removeItem('artrust_airport_desks');
-      localStorage.removeItem('artrust_desk_assignments');
-      localStorage.removeItem('artrust_employees');
-      localStorage.removeItem('artrust_expenses');
-      localStorage.removeItem('artrust_packages');
-      localStorage.removeItem('artrust_package_categories');
-      localStorage.removeItem('artrust_drivers');
-      localStorage.removeItem('artrust_fleet_vehicles');
-      localStorage.removeItem('artrust_salary_records');
-      localStorage.removeItem('artrust_shift_drawer');
-      localStorage.removeItem('artrust_system_logs');
-      localStorage.removeItem('artrust_hotel_vendors');
-      localStorage.removeItem('artrust_hotel_bookings');
-    } catch {}
-    setBookings(INITIAL_BOOKINGS);
-    setAirportDesks(INITIAL_AIRPORT_DESKS);
-    setDeskAssignmentHistory(INITIAL_DESK_ASSIGNMENT_HISTORY);
-    setEmployees(INITIAL_EMPLOYEES);
-    setCustomerTiers(INITIAL_CUSTOMER_TIERS);
-    setHotelVendors(INITIAL_HOTEL_VENDORS);
-    setHotelBookings(INITIAL_HOTEL_BOOKINGS);
-    setExpenses(INITIAL_FINANCE_EXPENSES);
-    setPackages(TOUR_PACKAGES);
-    setPackageCategories(INITIAL_PACKAGE_CATEGORIES);
-    setDrivers(INITIAL_DRIVERS);
-    setFleetVehicles(INITIAL_FLEET_VEHICLES);
-    setSalaryRecords(INITIAL_SALARY_RECORDS);
-    setShiftDrawer(INITIAL_SHIFT_DRAWER);
-    setSystemLogs(INITIAL_SYSTEM_LOGS);
-    addAuditLog('System Reset', 'SYSTEM', 'All application datasets restored to initial factory database state.');
   };
 
   // Employees Management
@@ -3132,7 +3311,6 @@ export const AppProvider: React.FC<{
         addFleetVehicle,
         updateFleetVehicle,
         deleteFleetVehicle,
-        syncWebsiteFleet,
         tourGuides,
         assignDriverAndGuide,
         assignTrip,
@@ -3166,7 +3344,6 @@ export const AppProvider: React.FC<{
         assignEmployeeToDesk,
         addDeskAssignmentRecord,
         deleteDeskAssignmentRecord,
-        resetAllDataToDefault,
         employees,
         addEmployee,
         updateEmployee,

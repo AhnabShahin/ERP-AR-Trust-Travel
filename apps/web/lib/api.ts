@@ -118,9 +118,47 @@ async function getPage<T>(path: string): Promise<{ data: T[]; meta: ListMeta }> 
   };
 }
 
+/**
+ * Download a file from an authenticated endpoint (e.g. an XLSX/CSV report).
+ * Sends the bearer token, reads the response as a Blob and triggers a browser
+ * download using the server's Content-Disposition filename when present.
+ */
+async function download(path: string, fallbackName = 'download'): Promise<void> {
+  const token = getToken();
+  const res = await fetch(`${BASE_URL}${path}`, {
+    headers: {
+      'X-Client-Id': CLIENT_ID,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+  if (!res.ok) {
+    let message = `Download failed (${res.status})`;
+    try {
+      const body = (await res.json()) as { error?: string };
+      if (body?.error) message = body.error;
+    } catch {
+      /* non-JSON error */
+    }
+    throw new ApiError(res.status, message);
+  }
+  const blob = await res.blob();
+  const disp = res.headers.get('Content-Disposition') || '';
+  const match = /filename="?([^"]+)"?/.exec(disp);
+  const name = match ? match[1] : fallbackName;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 export const api = {
   get: <T>(path: string) => request<T>(path),
   getPage,
+  download,
   post: <T>(path: string, data?: unknown) =>
     request<T>(path, { method: 'POST', body: JSON.stringify(data ?? {}) }),
   patch: <T>(path: string, data?: unknown) =>

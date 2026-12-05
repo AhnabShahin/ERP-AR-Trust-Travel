@@ -390,7 +390,7 @@ export const EmployeesView: React.FC = () => {
   const uniqueAirports = Array.from(new Set(airportDesks.map((d) => d.airportName)));
 
   return (
-    <div className="space-y-6 pb-12 select-none">
+    <div className="space-y-6 pb-12">
       {/* Toast Feedback */}
       {feedbackSuccess && (
         <div className="fixed top-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 font-medium text-xs animate-in fade-in slide-in-from-top-4">

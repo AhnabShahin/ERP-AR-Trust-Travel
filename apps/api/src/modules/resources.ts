@@ -67,11 +67,32 @@ function completionGate(rec: Record<string, unknown>) {
   const lines = Array.isArray(rec.payments) ? (rec.payments as Array<{ amount?: unknown }>) : [];
   const paid = lines.reduce((sum, l) => sum + (Number(l?.amount) || 0), 0);
   const discount = Number(rec.discount) || 0;
-  const amount = Number(rec.amount) || 0;
+  // Reconcile against the booking TOTAL (service + add-ons) when present,
+  // falling back to the base amount for rows with no breakdown.
+  const amount = Number(rec.totalAmount) || Number(rec.amount) || 0;
   if (Math.abs(paid + discount - amount) > 0.009) {
     throw new HttpError(
       400,
       `Cannot mark Completed: payments (${paid}) + discount (${discount}) must equal amount (${amount}).`
+    );
+  }
+}
+
+/**
+ * Transfer completion gate: like completionGate, but reconciles against the
+ * booking TOTAL (base amount + booked add-ons), falling back to amount when no
+ * total is set (e.g. partner quick entries).
+ */
+function transferCompletionGate(rec: Record<string, unknown>) {
+  if (rec.status !== 'Completed') return;
+  const lines = Array.isArray(rec.payments) ? (rec.payments as Array<{ amount?: unknown }>) : [];
+  const paid = lines.reduce((sum, l) => sum + (Number(l?.amount) || 0), 0);
+  const discount = Number(rec.discount) || 0;
+  const total = Number(rec.totalAmount) || Number(rec.amount) || 0;
+  if (Math.abs(paid + discount - total) > 0.009) {
+    throw new HttpError(
+      400,
+      `Cannot mark Completed: payments (${paid}) + discount (${discount}) must equal total (${total}).`
     );
   }
 }
@@ -82,7 +103,7 @@ const resources: ResourceDef[] = [
   {
     path: 'fleet',
     name: 'Fleet vehicle',
-    delegate: prisma.fleetVehicle,
+    delegate: prisma.vehicleService,
     publicRead: true,
     searchFields: ['name', 'category', 'plateNumber'],
     filterFields: ['category', 'status', 'ownership'],
@@ -343,8 +364,11 @@ const resources: ResourceDef[] = [
     path: 'tour-bookings',
     name: 'Tour booking',
     delegate: prisma.tourBooking,
-    searchFields: ['refName', 'hotelName', 'tourType', 'driverName', 'srcName'],
-    filterFields: ['status', 'currency', 'tourType', 'bookingSource', 'srcName'],
+    // Public website booking leads create here (unauthenticated); reads,
+    // updates & deletes still require a token.
+    publicCreate: true,
+    searchFields: ['refName', 'hotelName', 'tourType', 'driverName', 'srcName', 'pnr', 'packageName'],
+    filterFields: ['status', 'currency', 'tourType', 'bookingSource', 'srcName', 'source', 'qrStatus', 'serviceKind'],
     defaultOrderBy: { createdAt: 'desc' },
     validate: (rec) => { tourTimeGuard(rec); completionGate(rec); },
     shape: {
@@ -356,10 +380,16 @@ const resources: ResourceDef[] = [
       hotelId: str.optional(),
       hotelName: str,
       totalPax: num.int(),
+      serviceKind: str.optional(),
+      packageId: str.optional(),
+      packageName: str.optional(),
       tourTypeId: str.optional(),
       tourType: str,
       duration: num,
       amount: num,
+      serviceAmount: num.optional(),
+      addonsAmount: num.optional(),
+      totalAmount: num.optional(),
       currency: str,
       payments: json.optional(),
       discount: num.optional(),
@@ -370,6 +400,26 @@ const resources: ResourceDef[] = [
       srcName: str.optional(),
       status: str.optional(),
       notes: str.optional(),
+      // Operational / unified-booking layer.
+      pnr: str.optional(),
+      passengerPhone: str.optional(),
+      passengerEmail: str.optional(),
+      nationality: str.optional(),
+      flightNumber: str.optional(),
+      paymentMethod: str.optional(),
+      qrStatus: str.optional(),
+      qrCodeUrl: str.optional(),
+      voucherSent: bool.optional(),
+      vehicleId: str.optional(),
+      vehicleName: str.optional(),
+      vehiclePlate: str.optional(),
+      guideId: str.optional(),
+      guideName: str.optional(),
+      source: str.optional(),
+      leadType: str.optional(),
+      deskId: str.optional(),
+      deskCode: str.optional(),
+      invoiceId: str.optional(),
     },
   },
   {
@@ -380,14 +430,18 @@ const resources: ResourceDef[] = [
     path: 'transfer-bookings',
     name: 'Transfer booking',
     delegate: prisma.transferBooking,
-    searchFields: ['refNo', 'hotelName', 'transferType', 'driverName', 'srcName', 'flightNo', 'passportNo', 'customerName'],
-    filterFields: ['status', 'currency', 'transferType', 'bookingSource', 'srcName'],
+    // Public website transfer leads create here (unauthenticated).
+    publicCreate: true,
+    searchFields: ['refNo', 'hotelName', 'transferType', 'driverName', 'srcName', 'flightNo', 'passportNo', 'customerName', 'pnr'],
+    filterFields: ['status', 'currency', 'transferType', 'bookingSource', 'srcName', 'source', 'qrStatus', 'serviceKind'],
     defaultOrderBy: { createdAt: 'desc' },
-    validate: (rec) => completionGate(rec),
+    validate: (rec) => transferCompletionGate(rec),
     shape: {
       refNo: str.optional(),
       startAt: str, // ISO datetime string; Prisma coerces to DateTime
       endAt: str.optional(),
+      pickupLocation: str.optional(),
+      dropoffLocation: str.optional(),
       status: str.optional(),
       transferTypeId: str.optional(),
       transferType: str.optional(),
@@ -408,10 +462,96 @@ const resources: ResourceDef[] = [
       srcId: str.optional(),
       srcName: str.optional(),
       amount: num.optional(),
+      addonsAmount: num.optional(),
+      totalAmount: num.optional(),
       currency: str.optional(),
       payments: json.optional(),
       discount: num.optional(),
       notes: str.optional(),
+      serviceKind: str.optional(),
+      // Operational / unified-booking layer.
+      pnr: str.optional(),
+      passengerEmail: str.optional(),
+      nationality: str.optional(),
+      paymentMethod: str.optional(),
+      qrStatus: str.optional(),
+      qrCodeUrl: str.optional(),
+      voucherSent: bool.optional(),
+      guideId: str.optional(),
+      guideName: str.optional(),
+      vehiclePlate: str.optional(),
+      source: str.optional(),
+      leadType: str.optional(),
+      deskId: str.optional(),
+      deskCode: str.optional(),
+      invoiceId: str.optional(),
+    },
+  },
+  {
+    // Catalogue add-ons offered against a vehicle service (fleet vehicle).
+    path: 'vehicle-service-addons',
+    name: 'Vehicle service add-on',
+    delegate: prisma.vehicleServiceAddon,
+    searchFields: ['name', 'description'],
+    filterFields: ['vehicleServiceId'],
+    defaultOrderBy: { createdAt: 'asc' },
+    shape: {
+      vehicleServiceId: str,
+      name: str,
+      description: str.optional(),
+      amount: num.optional(),
+    },
+  },
+  {
+    // Booked add-on lines belonging to a transfer booking.
+    path: 'transfer-addon-bookings',
+    name: 'Transfer add-on booking',
+    delegate: prisma.transferAddonBooking,
+    publicCreate: true,
+    searchFields: ['name', 'description'],
+    filterFields: ['transferBookingId'],
+    defaultOrderBy: { createdAt: 'asc' },
+    shape: {
+      transferBookingId: str,
+      vehicleServiceAddonId: str.optional(),
+      name: str,
+      description: str.optional(),
+      amount: num.optional(),
+    },
+  },
+  {
+    // Catalogue add-ons offered against a tour service (TourPackage).
+    // publicRead so the website booking flow can list them without a token.
+    path: 'tour-service-addons',
+    name: 'Tour service add-on',
+    delegate: prisma.tourServiceAddon,
+    publicRead: true,
+    searchFields: ['name', 'description'],
+    filterFields: ['tourPackageId'],
+    defaultOrderBy: { createdAt: 'asc' },
+    shape: {
+      tourPackageId: str,
+      name: str,
+      description: str.optional(),
+      amount: num.optional(),
+    },
+  },
+  {
+    // Booked add-on lines belonging to a tour booking.
+    // publicCreate so the website flow can attach add-ons to a public booking.
+    path: 'tour-service-addon-bookings',
+    name: 'Tour add-on booking',
+    delegate: prisma.tourServiceAddonBooking,
+    publicCreate: true,
+    searchFields: ['name', 'description'],
+    filterFields: ['tourBookingId'],
+    defaultOrderBy: { createdAt: 'asc' },
+    shape: {
+      tourBookingId: str,
+      tourServiceAddonId: str.optional(),
+      name: str,
+      description: str.optional(),
+      amount: num.optional(),
     },
   },
   {
@@ -608,8 +748,20 @@ const resources: ResourceDef[] = [
     name: 'Review',
     delegate: prisma.review,
     publicRead: true,
+    // Public website visitors can submit a review ("Write a Guest Review").
+    // Public submissions are forced to showOnWebsite=false (pending moderation)
+    // below; an admin approves them in the Reviews manager.
+    publicCreate: true,
+    audit: false,
     defaultOrderBy: { sortOrder: 'asc' },
     searchFields: ['author', 'country', 'tour', 'comment'],
+    validate: (rec, ctx) => {
+      // On create, default unseen submissions to hidden unless an authenticated
+      // admin explicitly set the flag (the dashboard sends showOnWebsite).
+      if (ctx.kind === 'create' && rec.showOnWebsite === undefined) {
+        rec.showOnWebsite = false;
+      }
+    },
     shape: {
       author: str,
       country: str.optional(),

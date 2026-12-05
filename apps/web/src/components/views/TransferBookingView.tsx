@@ -15,18 +15,20 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Car, Plus, Pencil, Trash2, Save, Loader2, X, Search, ArrowLeft, Check,
+  Car, Plus, Pencil, Trash2, Save, Loader2, X, Search, ArrowLeft, Check, ReceiptText,
   Hotel as HotelIcon, Tag, Wallet, Building2, AlertTriangle, UserRound, Share2,
   Plane, Users as UsersIcon,
 } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { useRealtimeRefresh } from '../../../lib/realtime';
 import { useApp } from '../../context/AppContext';
+import { autoInvoiceForBooking } from './TourBookingView';
 import {
   TRANSFER_BOOKING_STATUSES,
   type TransferBooking,
   type TransferBookingStatus,
   type TourPaymentLine,
+  type VehicleServiceAddon,
 } from '../../types';
 
 const PAYMENT_METHODS = ['Cash', 'POS Card', 'Payment Link', 'Prepaid OTA', 'Website Online Gateway'] as const;
@@ -38,6 +40,7 @@ const SRC_TYPES = [
   { value: 'airport', label: 'Airport' },
   { value: 'hotel', label: 'Hotel' },
   { value: 'online-platform', label: 'Transfer partner' },
+  { value: 'self-website', label: 'Self Website' },
 ] as const;
 const srcTypeLabel = (v?: string) => SRC_TYPES.find((s) => s.value === v)?.label || '';
 const srcLabel = (r: TransferBooking) => r.srcName || '';
@@ -72,11 +75,12 @@ const STATUS_STYLE: Record<TransferBookingStatus, string> = {
 
 const blankForm = (): Partial<TransferBooking> => ({
   customerId: '', customerName: '', refNo: '', startAt: '', endAt: '',
+  pickupLocation: '', dropoffLocation: '',
   transferTypeId: '', transferType: '', flightNo: '', passportNo: '',
   hotelId: '', hotelName: '', phone: '', pax: 1, luggage: 0,
   vehicleId: '', vehicleName: '', driverId: '', driverName: '',
   bookingSource: '', srcId: '', srcName: '',
-  amount: 0, currency: 'QAR', payments: [], discount: 0, status: 'Pending', notes: '',
+  amount: 0, addonsAmount: 0, totalAmount: 0, currency: 'QAR', payments: [], discount: 0, status: 'Pending', notes: '',
 });
 
 export function TransferBookingView() {
@@ -112,6 +116,9 @@ export function TransferBookingView() {
   const [form, setForm] = useState<Partial<TransferBooking>>(blankForm());
   const [saving, setSaving] = useState(false);
   const [formErr, setFormErr] = useState('');
+  // Add-ons: catalogue for the chosen vehicle + the ids selected on this booking.
+  const [addons, setAddons] = useState<VehicleServiceAddon[]>([]);
+  const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
 
   // partner quick-entry state (date is date-only; a 00:00 time is added on save)
   const [pForm, setPForm] = useState<{ srcId: string; srcName: string; date: string; amount: number; currency: string; status: TransferBookingStatus; payments: TourPaymentLine[] }>(
@@ -199,9 +206,21 @@ export function TransferBookingView() {
     const cu = currentUser as unknown as { deskId?: string; deskCode?: string; assignedDeskId?: string } | null;
     const mine = desks.find((d) => d.id === (cu?.deskId || cu?.assignedDeskId));
     if (mine) { f.bookingSource = 'airport'; f.srcId = mine.id; f.srcName = mine.deskCode; }
+    setAddons([]); setSelectedAddonIds([]);
     setForm(f); setFormErr(''); setScreen('form');
   };
-  const openEdit = (r: TransferBooking) => { setForm({ ...r, payments: r.payments || [] }); setFormErr(''); setScreen('form'); };
+  const openEdit = async (r: TransferBooking) => {
+    setForm({ ...r, payments: r.payments || [] }); setFormErr(''); setScreen('form');
+    // Load the vehicle's add-on catalogue, then preselect the ones already booked.
+    const catalogue = await loadAddonsForVehicle(r.vehicleId);
+    try {
+      const booked = await api.get<Array<{ vehicleServiceAddonId?: string }>>(`/api/transfer-addon-bookings?transferBookingId=${encodeURIComponent(r.id)}&take=200`);
+      const ids = (Array.isArray(booked) ? booked : [])
+        .map((b) => b.vehicleServiceAddonId || '')
+        .filter((id) => id && catalogue.some((a) => a.id === id));
+      setSelectedAddonIds(ids);
+    } catch { setSelectedAddonIds([]); }
+  };
   const openPartner = () => { setPForm({ srcId: '', srcName: '', date: '', amount: 0, currency: 'QAR', status: 'Pending', payments: [] }); setPErr(''); setScreen('partner'); };
 
   const remove = async (id: string) => {
@@ -221,11 +240,36 @@ export function TransferBookingView() {
     ...f, payments: (f.payments || []).map((p) => (p.method === method ? { ...p, amount } : p)),
   }));
 
+  // Add-on selection + money roll-up: total = base amount + selected add-ons.
+  const selectedAddons = addons.filter((a) => selectedAddonIds.includes(a.id));
+  const addonsAmount = selectedAddons.reduce((s, a) => s + (Number(a.amount) || 0), 0);
   const formPaid = paidTotal(form.payments);
   const formDiscount = Number(form.discount) || 0;
   const formAmount = Number(form.amount) || 0;
-  const balanced = Math.abs(formPaid + formDiscount - formAmount) < 0.009;
-  const remaining = formAmount - formPaid - formDiscount;
+  const formTotal = formAmount + addonsAmount;
+  const balanced = Math.abs(formPaid + formDiscount - formTotal) < 0.009;
+  const remaining = formTotal - formPaid - formDiscount;
+
+  const toggleAddon = (id: string, on: boolean) =>
+    setSelectedAddonIds((ids) => (on ? [...ids.filter((x) => x !== id), id] : ids.filter((x) => x !== id)));
+
+  // Load the add-on catalogue for a vehicle (empty when none selected).
+  const loadAddonsForVehicle = async (vehicleId?: string): Promise<VehicleServiceAddon[]> => {
+    if (!vehicleId) { setAddons([]); return []; }
+    try {
+      const data = await api.get<VehicleServiceAddon[]>(`/api/vehicle-service-addons?vehicleServiceId=${encodeURIComponent(vehicleId)}&take=200`);
+      const list = Array.isArray(data) ? data : [];
+      setAddons(list);
+      return list;
+    } catch { setAddons([]); return []; }
+  };
+
+  const onVehicleChange = (vehicleId: string) => {
+    const v = vehicles.find((x) => x.id === vehicleId);
+    setForm((f) => ({ ...f, vehicleId, vehicleName: v?.name || '' }));
+    setSelectedAddonIds([]);
+    void loadAddonsForVehicle(vehicleId);
+  };
 
   // Status change — Completed auto-stamps endAt (read-only), else clears it.
   const onStatusChange = (v: TransferBookingStatus) => {
@@ -240,7 +284,7 @@ export function TransferBookingView() {
     if (!form.startAt) return setFormErr('Pickup date & time is required.');
     if (!form.amount || form.amount <= 0) return setFormErr('Amount must be greater than 0.');
     if (!form.currency) return setFormErr('Currency is required.');
-    if (form.status === 'Completed' && !balanced) return setFormErr('Cannot mark Completed — payments + discount must equal the amount.');
+    if (form.status === 'Completed' && !balanced) return setFormErr('Cannot mark Completed — payments + discount must equal the total (amount + add-ons).');
 
     const payload = {
       customerId: form.customerId || undefined,
@@ -248,6 +292,8 @@ export function TransferBookingView() {
       refNo: form.refNo?.trim() || undefined,
       startAt: form.startAt,
       endAt: form.status === 'Completed' ? (form.endAt || new Date().toISOString()) : undefined,
+      pickupLocation: form.pickupLocation?.trim() || undefined,
+      dropoffLocation: form.dropoffLocation?.trim() || undefined,
       transferTypeId: form.transferTypeId || undefined,
       transferType: form.transferType?.trim() || undefined,
       flightNo: form.flightNo?.trim() || undefined,
@@ -265,6 +311,8 @@ export function TransferBookingView() {
       srcId: form.bookingSource ? (form.srcId || undefined) : undefined,
       srcName: form.bookingSource ? (form.srcName || undefined) : undefined,
       amount: Number(form.amount),
+      addonsAmount: addonsAmount,
+      totalAmount: formTotal,
       currency: form.currency,
       payments: (form.payments || []).filter((p) => p.method),
       discount: Number(form.discount) || 0,
@@ -273,8 +321,41 @@ export function TransferBookingView() {
     };
     setSaving(true);
     try {
-      if (form.id) await api.patch(`/api/transfer-bookings/${form.id}`, payload);
-      else await api.post('/api/transfer-bookings', payload);
+      // 1) Save the booking (create or update) and get its id.
+      let bookingId = form.id;
+      if (form.id) {
+        await api.patch(`/api/transfer-bookings/${form.id}`, payload);
+      } else {
+        const created = await api.post<{ id: string }>('/api/transfer-bookings', payload);
+        bookingId = created.id;
+      }
+      // 2) Reconcile add-on bookings: replace all existing with the current
+      //    selection (one transfer_addon_bookings row per selected add-on).
+      if (bookingId) {
+        try {
+          const existing = await api.get<Array<{ id: string }>>(`/api/transfer-addon-bookings?transferBookingId=${encodeURIComponent(bookingId)}&take=200`);
+          for (const ex of Array.isArray(existing) ? existing : []) {
+            await api.delete(`/api/transfer-addon-bookings/${ex.id}`);
+          }
+        } catch { /* best-effort cleanup */ }
+        for (const a of selectedAddons) {
+          await api.post('/api/transfer-addon-bookings', {
+            transferBookingId: bookingId,
+            vehicleServiceAddonId: a.id,
+            name: a.name,
+            description: a.description || undefined,
+            amount: Number(a.amount) || 0,
+          });
+        }
+      }
+      // 3) Auto-generate an invoice on create (collected amount recorded paid).
+      if (!form.id && bookingId) {
+        await autoInvoiceForBooking('transfer-bookings', bookingId, {
+          pnr: form.refNo, name: payload.customerName, phone: form.phone, email: form.passengerEmail,
+          itemName: payload.transferType || 'Transfer', pax: payload.pax,
+          amount: payload.totalAmount || payload.amount, currency: payload.currency, method: form.paymentMethod,
+        });
+      }
       await loadList();
       setScreen('list');
     } catch (e) { setFormErr(`Save failed: ${(e as Error).message}`); }
@@ -308,7 +389,8 @@ export function TransferBookingView() {
       await api.post('/api/transfer-bookings', {
         bookingSource: 'online-platform', srcId: pForm.srcId, srcName: pForm.srcName,
         startAt: new Date(`${pForm.date}T00:00:00`).toISOString(),
-        amount: Number(pForm.amount), currency: pForm.currency,
+        amount: Number(pForm.amount), addonsAmount: 0, totalAmount: Number(pForm.amount),
+        currency: pForm.currency,
         status: pForm.status, payments: (pForm.payments || []).filter((p) => p.method),
       });
       await loadList();
@@ -476,6 +558,8 @@ export function TransferBookingView() {
                 </div>
                 <Text label="Reference no" value={form.refNo || ''} onChange={(v) => setForm({ ...form, refNo: v })} placeholder="e.g. TRF-10294" />
                 <DateTime label="Pickup date & time *" value={toLocalInput(form.startAt)} onChange={(v) => setForm({ ...form, startAt: fromLocalInput(v) })} />
+                <Text label="Pickup location" value={form.pickupLocation || ''} onChange={(v) => setForm({ ...form, pickupLocation: v })} placeholder="e.g. HIA Terminal 1" />
+                <Text label="Drop-off location" value={form.dropoffLocation || ''} onChange={(v) => setForm({ ...form, dropoffLocation: v })} placeholder="e.g. Marsa Malaz Hotel" />
                 <AddSelect label="Transfer type" icon={<Tag className="w-3.5 h-3.5" />} value={form.transferTypeId || ''}
                   options={types.map((t) => ({ value: t.id, label: t.name }))}
                   onSelect={(val) => { const t = types.find((x) => x.id === val); setForm({ ...form, transferTypeId: val, transferType: t?.name || '' }); }}
@@ -490,9 +574,9 @@ export function TransferBookingView() {
                 <Num label="Pax" value={form.pax ?? 1} min={1} step={1} onChange={(v) => setForm({ ...form, pax: Math.max(1, Math.floor(v)) })} />
                 <Num label="Luggage" value={form.luggage ?? 0} min={0} step={1} onChange={(v) => setForm({ ...form, luggage: Math.max(0, Math.floor(v)) })} />
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5"><UsersIcon className="w-3.5 h-3.5" /> Vehicle</label>
-                  <select value={form.vehicleId || ''} onChange={(e) => { const v = vehicles.find((x) => x.id === e.target.value); setForm({ ...form, vehicleId: e.target.value, vehicleName: v?.name || '' }); }} className={selCls}>
-                    <option value="">— Select vehicle —</option>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5"><UsersIcon className="w-3.5 h-3.5" /> Vehicle service</label>
+                  <select value={form.vehicleId || ''} onChange={(e) => onVehicleChange(e.target.value)} className={selCls}>
+                    <option value="">— Select vehicle service —</option>
                     {vehicles.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
                   </select>
                 </div>
@@ -504,10 +588,13 @@ export function TransferBookingView() {
                 {/* Booking source */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5" /> Booking source</label>
-                  <select value={form.bookingSource || ''} onChange={(e) => setForm({ ...form, bookingSource: e.target.value, srcId: '', srcName: '' })} className={selCls}>
+                  <select value={form.bookingSource || ''} onChange={(e) => setForm({ ...form, bookingSource: e.target.value, srcId: '', srcName: e.target.value === 'self-website' ? 'Self Website' : '' })} className={selCls}>
                     <option value="">— Select source —</option>
                     {SRC_TYPES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                   </select>
+                  {form.bookingSource === 'self-website' && (
+                    <p className="mt-1 text-[11px] text-slate-400">Self Website booking — no source id.</p>
+                  )}
                 </div>
                 {form.bookingSource === 'airport' && (
                   <div>
@@ -533,8 +620,36 @@ export function TransferBookingView() {
               </div>
             </Card>
 
+            {form.vehicleId && (
+              <Card title="Vehicle service add-ons" icon={<Plus className="w-4 h-4 text-sky-500" />}>
+                {addons.length === 0 ? (
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">No add-ons configured for this vehicle service. Add them from Fleet &amp; Field Ops.</p>
+                ) : (
+                  <>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Select none, one or more add-ons — each is booked against this transfer and added to the total.</p>
+                    <div className="space-y-2">
+                      {addons.map((a) => {
+                        const on = selectedAddonIds.includes(a.id);
+                        return (
+                          <label key={a.id} className={`flex items-center gap-3 p-2.5 rounded-xl border cursor-pointer ${on ? 'border-sky-300 dark:border-sky-500/40 bg-sky-50/50 dark:bg-sky-500/5' : 'border-slate-200 dark:border-slate-700'}`}>
+                            <input type="checkbox" checked={on} onChange={(e) => toggleAddon(a.id, e.target.checked)} className="accent-sky-600" />
+                            <div className="flex-1 min-w-0">
+                              <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">{a.name}</div>
+                              {a.description && <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{a.description}</div>}
+                            </div>
+                            <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">{(Number(a.amount) || 0).toFixed(2)} <span className="text-slate-400">{form.currency}</span></div>
+                          </label>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-2 text-[11px] font-bold text-sky-600 dark:text-sky-400">Add-ons total: {addonsAmount.toFixed(2)} {form.currency}</div>
+                  </>
+                )}
+              </Card>
+            )}
+
             <Card title="Payments" icon={<Wallet className="w-4 h-4 text-sky-500" />}>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Tick each method used and enter how much was paid. Payments + discount must equal the amount before a booking can be <b>Completed</b>.</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Tick each method used and enter how much was paid. Payments + discount must equal the <b>total</b> (amount + add-ons) before a booking can be <b>Completed</b>.</p>
               <div className="space-y-2">
                 {PAYMENT_METHODS.map((m) => {
                   const line = payFor(m); const on = !!line;
@@ -567,7 +682,9 @@ export function TransferBookingView() {
                 <Num label="Discount" value={form.discount ?? 0} min={0} step={0.01} onChange={(v) => setForm({ ...form, discount: Math.max(0, v) })} />
 
                 <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-xs space-y-1.5">
-                  <Row k="Amount" v={`${formAmount.toFixed(2)} ${form.currency}`} />
+                  <Row k="Amount (base)" v={`${formAmount.toFixed(2)} ${form.currency}`} />
+                  {addonsAmount > 0 && <Row k="Add-ons" v={`${addonsAmount.toFixed(2)} ${form.currency}`} />}
+                  <Row k="Total" v={`${formTotal.toFixed(2)} ${form.currency}`} />
                   <Row k="Paid (all methods)" v={`${formPaid.toFixed(2)} ${form.currency}`} />
                   <Row k="Discount" v={`${formDiscount.toFixed(2)} ${form.currency}`} />
                   <div className="border-t border-slate-200 dark:border-slate-700 my-1" />
@@ -684,13 +801,15 @@ export function TransferBookingView() {
                   <th className="px-4 py-3 font-semibold text-right">Paid</th>
                   <th className="px-4 py-3 font-semibold">Source</th>
                   <th className="px-4 py-3 font-semibold">Status</th>
+                  <th className="px-4 py-3 font-semibold text-center">Invoice</th>
                   <th className="px-4 py-3 font-semibold text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {pageRows.map((r) => {
+                  const rowTotal = Number(r.totalAmount) || Number(r.amount) || 0;
                   const paid = paidTotal(r.payments) + (Number(r.discount) || 0);
-                  const settled = Math.abs(paid - (Number(r.amount) || 0)) < 0.009;
+                  const settled = Math.abs(paid - rowTotal) < 0.009;
                   return (
                     <tr key={r.id} className="border-b border-slate-50 dark:border-slate-800/60 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
                       <td className="px-4 py-3">
@@ -708,7 +827,7 @@ export function TransferBookingView() {
                       </td>
                       <td className="px-4 py-3">{r.hotelName || '—'}</td>
                       <td className="px-4 py-3 text-center font-mono">{r.pax ?? '—'}{typeof r.luggage === 'number' ? <span className="text-slate-400"> / {r.luggage}</span> : ''}</td>
-                      <td className="px-4 py-3 text-right font-mono font-semibold">{(Number(r.amount) || 0).toFixed(2)} <span className="text-slate-400">{r.currency}</span></td>
+                      <td className="px-4 py-3 text-right font-mono font-semibold">{rowTotal.toFixed(2)} <span className="text-slate-400">{r.currency}</span>{(Number(r.addonsAmount) || 0) > 0 && <div className="text-[10px] text-slate-400 font-normal">incl. {(Number(r.addonsAmount) || 0).toFixed(2)} add-ons</div>}</td>
                       <td className="px-4 py-3 text-right font-mono"><span className={settled ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>{paid.toFixed(2)}</span></td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         {srcLabel(r) ? (
@@ -716,6 +835,13 @@ export function TransferBookingView() {
                         ) : '—'}
                       </td>
                       <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${STATUS_STYLE[r.status] || ''}`}>{r.status}</span></td>
+                      <td className="px-4 py-3 text-center">
+                        {r.invoiceId ? (
+                          <a href={`/dashboard/invoices/${r.invoiceId}`} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-teal-300 hover:bg-teal-100 text-[11px] font-semibold" title="View invoice"><ReceiptText className="w-3.5 h-3.5" /> View</a>
+                        ) : (
+                          <span className="text-[11px] text-slate-400">—</span>
+                        )}
+                      </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1.5">
                           <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-600 hover:bg-amber-100" title="Edit"><Pencil className="w-3.5 h-3.5" /></button>
@@ -725,7 +851,7 @@ export function TransferBookingView() {
                     </tr>
                   );
                 })}
-                {pageRows.length === 0 && <tr><td colSpan={10} className="px-4 py-12 text-center text-sm text-slate-500">No transfer bookings{rows.length ? ' match these filters' : ' yet'}.</td></tr>}
+                {pageRows.length === 0 && <tr><td colSpan={11} className="px-4 py-12 text-center text-sm text-slate-500">No transfer bookings{rows.length ? ' match these filters' : ' yet'}.</td></tr>}
               </tbody>
             </table>
           </div>

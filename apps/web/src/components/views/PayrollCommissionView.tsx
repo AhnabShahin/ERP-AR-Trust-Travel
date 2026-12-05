@@ -59,7 +59,7 @@ export const PayrollCommissionView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 pb-8 select-none">
+    <div className="space-y-5 pb-8">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
         <div>
@@ -306,7 +306,7 @@ export const PayrollCommissionView: React.FC = () => {
 
       {/* New Expense Modal */}
       {showExpenseModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs select-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
           <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
             <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-800/80">
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">

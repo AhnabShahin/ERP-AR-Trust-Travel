@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { useApp } from './AppContext';
 import { CurrencyItem } from '../types';
-import { INITIAL_CURRENCIES } from '../data/mockData';
+import { INITIAL_CURRENCIES } from '../config/appDefaults';
 
 interface WebsiteCurrencyContextType {
   selectedCurrencyCode: string;

@@ -14,10 +14,22 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PaymentLine } from '../../types';
+import { getServiceTypeForCategory } from '../../config/appDefaults';
+
+// The five reservation kinds the agent chooses first.
+type BookingKind = 'package' | 'tour-service' | 'transfer-service' | 'custom-tour' | 'custom-transfer';
+const BOOKING_KINDS: { id: BookingKind; label: string; hint: string }[] = [
+  { id: 'package', label: 'Package Booking', hint: 'Multi-day holiday package' },
+  { id: 'tour-service', label: 'Tour Service Booking', hint: 'Day tour / safari / activity' },
+  { id: 'transfer-service', label: 'Transfer Service Booking', hint: 'Airport / city transfer' },
+  { id: 'custom-tour', label: 'Custom Tour Booking', hint: 'Free-form tour (no catalogue item)' },
+  { id: 'custom-transfer', label: 'Custom Transfer Booking', hint: 'Free-form transfer' },
+];
 
 export const NewBookingModal: React.FC = () => {
   const {
     packages,
+    categoryServiceMap,
     closeModal,
     addBooking,
     drivers,
@@ -57,23 +69,44 @@ export const NewBookingModal: React.FC = () => {
   const [bookingDate, setBookingDate] = useState('2026-10-15');
   const [bookingTime, setBookingTime] = useState('14:30');
   const [notes, setNotes] = useState('Agent Desk Counter walk-in passenger');
+  const [bookingKind, setBookingKind] = useState<BookingKind>('tour-service');
+  const [customName, setCustomName] = useState('');
 
-  const selectedPkg = packages.find((p) => p.id === selectedPackageId) || packages[0] || {
+  const isCustom = bookingKind === 'custom-tour' || bookingKind === 'custom-transfer';
+
+  // The catalogue service-type label a booking kind maps to.
+  const kindToCatalogueType = (k: BookingKind): string =>
+    k === 'package' ? 'Tour Package' : k === 'transfer-service' ? 'Transfer Service' : 'Tour Service';
+
+  // Service-type of a catalogue package (explicit field, then category map).
+  const pkgServiceType = (p: (typeof packages)[number]): string =>
+    (p as { serviceType?: string }).serviceType ||
+    categoryServiceMap[p.category] ||
+    getServiceTypeForCategory(p.category, (p as { isMultiDay?: boolean }).isMultiDay);
+
+  // Catalogue items shown for the chosen kind (empty for custom kinds).
+  const filteredPackages = isCustom
+    ? []
+    : packages.filter((p) => pkgServiceType(p) === kindToCatalogueType(bookingKind));
+
+  const selectedPkg = (!isCustom && (filteredPackages.find((p) => p.id === selectedPackageId) || filteredPackages[0])) || {
     id: 'pkg-fallback',
-    name: 'Desert Safari Tour',
-    nameAr: 'رحلة سفاري',
-    priceQAR: 480,
+    name: customName || 'Custom Service',
+    nameAr: '',
+    priceQAR: 0,
+    duration: '',
+    category: '',
   };
   const selectedDriver = drivers.find((d) => d.id === selectedDriverId);
   const selectedVehicle = fleetVehicles.find((v) => v.id === selectedVehicleId);
   const flightObj = flights[0];
 
-  // Map the chosen package's catalogue service type to the booking's serviceType.
+  // Map the chosen booking kind to the stored booking serviceType.
   const bookingServiceType: 'tour-service' | 'tour-package' | 'transfer' =
-    (selectedPkg as { serviceType?: string }).serviceType === 'Transfer Service'
-      ? 'transfer'
-      : (selectedPkg as { serviceType?: string }).serviceType === 'Tour Package'
+    bookingKind === 'package'
       ? 'tour-package'
+      : bookingKind === 'transfer-service' || bookingKind === 'custom-transfer'
+      ? 'transfer'
       : 'tour-service';
 
   // The service's own base price & currency, scaled by pax.
@@ -129,8 +162,8 @@ export const NewBookingModal: React.FC = () => {
       arrivalTime: flightObj.estimatedArrival,
       terminalGate: `Gate ${flightObj.gate} / Belt ${flightObj.carousel}`,
       pickupBay: 'Pickup Bay 3',
-      packageId: selectedPkg.id,
-      packageName: selectedPkg.name,
+      packageId: isCustom ? '' : selectedPkg.id,
+      packageName: isCustom ? (customName || 'Custom Service') : selectedPkg.name,
       packageNameAr: selectedPkg.nameAr,
       paxCount,
       totalQAR: Number(primaryLine.amount) || 0,
@@ -144,6 +177,7 @@ export const NewBookingModal: React.FC = () => {
       vehicleName: selectedVehicle?.name,
       vehiclePlate: selectedVehicle?.plateNumber,
       serviceType: bookingServiceType,
+      leadType: bookingServiceType === 'transfer' ? 'fleet' : bookingServiceType === 'tour-package' ? 'package' : 'tour',
       tripStatus: 'Scheduled',
       qrStatus: 'checked-in',
       qrCodeUrl: `https://artrust.qa/voucher/${pnr}`,
@@ -158,7 +192,7 @@ export const NewBookingModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs select-none">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
       <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
         {/* Header */}
         <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800">
@@ -185,6 +219,34 @@ export const NewBookingModal: React.FC = () => {
 
         {/* Scrollable Form Content */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1 text-xs">
+          {/* Booking Type Chooser */}
+          <div className="space-y-2">
+            <h4 className="text-[12px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <Package className="w-3.5 h-3.5 text-emerald-500" />
+              <span>Booking Type</span>
+            </h4>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {BOOKING_KINDS.map((k) => {
+                const active = bookingKind === k.id;
+                return (
+                  <button
+                    key={k.id}
+                    type="button"
+                    onClick={() => { setBookingKind(k.id); setSelectedPackageId(''); setPaymentsTouched(false); }}
+                    className={`text-left p-2.5 rounded-xl border transition-all ${
+                      active
+                        ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30 shadow-xs'
+                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="font-bold text-slate-900 dark:text-white leading-tight">{k.label}</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">{k.hint}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Passenger Information */}
           <div className="space-y-3">
             <h4 className="text-[12px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -328,13 +390,32 @@ export const NewBookingModal: React.FC = () => {
               </div>
             </div>
 
+            {isCustom ? (
+              <div>
+                <label className="block text-slate-600 dark:text-slate-300 font-medium mb-1">
+                  {bookingKind === 'custom-transfer' ? 'Custom Transfer Description *' : 'Custom Tour Description *'}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={customName}
+                  onChange={(e) => setCustomName(e.target.value)}
+                  placeholder={bookingKind === 'custom-transfer' ? 'e.g. Private night transfer HIA → Lusail' : 'e.g. Bespoke private desert experience'}
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                />
+                <p className="mt-1 text-[11px] text-slate-400">Enter the collected amount in the payment lines below.</p>
+              </div>
+            ) : (
             <div>
               <label className="block text-slate-600 dark:text-slate-300 font-medium mb-1">
-                Select Tour / Driver Service
+                Select {kindToCatalogueType(bookingKind)}
               </label>
+              {filteredPackages.length === 0 && (
+                <p className="text-[12px] text-amber-600 dark:text-amber-400 mb-1">No catalogue items for this type — use a Custom booking instead.</p>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
-                {packages.map((pkg) => {
-                  const isSelected = selectedPackageId === pkg.id;
+                {filteredPackages.map((pkg) => {
+                  const isSelected = selectedPkg.id === pkg.id;
                   return (
                     <div
                       key={pkg.id}
@@ -361,6 +442,7 @@ export const NewBookingModal: React.FC = () => {
                 })}
               </div>
             </div>
+            )}
           </div>
 
           {/* Driver & Payment Settlement */}

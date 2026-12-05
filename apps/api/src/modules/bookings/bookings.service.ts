@@ -165,7 +165,7 @@ export async function transition(id: string, toStatus: string, actor: Actor, not
         await tx.user.updateMany({ where: { id: booking.driverId }, data: { staffStatus: 'On Trip' } });
       }
       if (booking.vehicleId) {
-        await tx.fleetVehicle.updateMany({ where: { id: booking.vehicleId }, data: { status: 'On Trip' } });
+        await tx.vehicleService.updateMany({ where: { id: booking.vehicleId }, data: { status: 'On Trip' } });
       }
     } else if (toStatus === 'Completed' || toStatus === 'Cancelled' || toStatus === 'No Show') {
       // Release the driver / vehicle unless still busy on another active trip.
@@ -173,7 +173,7 @@ export async function transition(id: string, toStatus: string, actor: Actor, not
         await tx.user.updateMany({ where: { id: booking.driverId }, data: { staffStatus: 'Available' } });
       }
       if (booking.vehicleId && !(await vehicleBusy(tx, booking.vehicleId, id))) {
-        await tx.fleetVehicle.updateMany({ where: { id: booking.vehicleId }, data: { status: 'Available' } });
+        await tx.vehicleService.updateMany({ where: { id: booking.vehicleId }, data: { status: 'Available' } });
       }
     }
   });

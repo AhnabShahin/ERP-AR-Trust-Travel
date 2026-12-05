@@ -113,7 +113,7 @@ async function wipeDatabase() {
     ['employees', () => prisma.employee.deleteMany({})],
     ['tour_guides', () => prisma.tourGuide.deleteMany({})],
     ['drivers', () => prisma.driver.deleteMany({})],
-    ['fleet_vehicles', () => prisma.fleetVehicle.deleteMany({})],
+    ['vehicle_services', () => prisma.vehicleService.deleteMany({})],
     ['users', () => prisma.user.deleteMany({})],
   ];
   for (const [name, run] of steps) {
@@ -326,7 +326,7 @@ async function seedFleet(userIdByName: Map<string, string>): Promise<Map<string,
   for (const v of VEHICLES) {
     const image = FLEET_MEDIA[v.model] ?? '/media/mercedes-v-class.jpg';
     const driverId = v.driver ? userIdByName.get(v.driver) : undefined;
-    const row = await prisma.fleetVehicle.create({
+    const row = await prisma.vehicleService.create({
       data: {
         name: v.name,
         category: v.category,

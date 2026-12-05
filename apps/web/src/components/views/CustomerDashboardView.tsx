@@ -129,7 +129,7 @@ export const CustomerDashboardView: React.FC = () => {
   }, [myHotelBookings, searchQuery]);
 
   return (
-    <div className="space-y-6 pb-12 select-none">
+    <div className="space-y-6 pb-12">
       {/* 1. Hero Welcome Header Card */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#05161D] via-[#092834] to-[#0A3D4D] text-white p-6 sm:p-8 border border-[#C0AB6F]/30 shadow-xl">
         {/* Background decorative watermark */}

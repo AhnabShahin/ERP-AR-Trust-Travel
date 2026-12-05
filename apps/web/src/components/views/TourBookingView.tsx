@@ -16,20 +16,47 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MapPin, Plus, Pencil, Trash2, Save, Loader2, X, Search, ArrowLeft,
-  Check, Hotel as HotelIcon, Car, Tag, Wallet, Building2, AlertTriangle, UserRound, Share2,
+  Check, Hotel as HotelIcon, Car, Tag, Wallet, Building2, AlertTriangle, UserRound, Share2, ReceiptText,
 } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { useRealtimeRefresh } from '../../../lib/realtime';
 import { useApp } from '../../context/AppContext';
+import { getServiceTypeForCategory } from '../../config/appDefaults';
 import {
   TOUR_BOOKING_STATUSES,
   type TourBooking,
   type TourBookingStatus,
   type TourPaymentLine,
+  type TourServiceAddon,
 } from '../../types';
 
 // Fixed payment methods (mirrors the unified Booking paymentMethod union).
 const PAYMENT_METHODS = ['Cash', 'POS Card', 'Payment Link', 'Prepaid OTA', 'Website Online Gateway'] as const;
+
+// Auto-generate an invoice for a freshly created booking row and link it back.
+// Best-effort — a failure never blocks the booking itself.
+export async function autoInvoiceForBooking(
+  path: 'tour-bookings' | 'transfer-bookings',
+  rowId: string,
+  b: { pnr?: string; name?: string; phone?: string; email?: string; itemName?: string; pax?: number; amount?: number; currency?: string; method?: string }
+) {
+  const amount = Number(b.amount) || 0;
+  if (!rowId || amount <= 0) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const pax = b.pax && b.pax > 0 ? b.pax : 1;
+  try {
+    const inv = await api.post<{ id: string; invoiceNumber: string }>('/api/invoices', {
+      customerName: b.name || 'Guest', customerPhone: b.phone, customerEmail: b.email,
+      invoiceDate: today, currency: b.currency || 'QAR',
+      items: [{ name: b.itemName || 'Booking', description: b.pnr ? `Ref ${b.pnr}` : undefined, qty: pax, unit: 'pax', unitCost: Math.round((amount / pax) * 100) / 100, vatPercent: 0 }],
+      source: 'Booking', bookingPnr: b.pnr, notes: `Auto-generated on booking${b.pnr ? ` ${b.pnr}` : ''}.`,
+    });
+    await api.post(`/api/invoices/${inv.id}/payments`, { date: today, method: b.method || 'Cash', amount, note: 'Collected at booking' }).catch(() => {});
+    await api.patch(`/api/${path}/${rowId}`, { invoiceId: inv.id }).catch(() => {});
+  } catch {
+    /* invoicing is best-effort */
+  }
+}
 
 const PAGE_SIZE = 10;
 
@@ -80,6 +107,7 @@ const SRC_TYPES = [
   { value: 'airport', label: 'Airport' },
   { value: 'hotel', label: 'Hotel' },
   { value: 'online-platform', label: 'Online platform' },
+  { value: 'self-website', label: 'Self Website' },
 ] as const;
 const srcTypeLabel = (v?: string) => SRC_TYPES.find((s) => s.value === v)?.label || '';
 // Booking-source display label — the chosen source's name, whatever its type.
@@ -102,6 +130,9 @@ const blankForm = (): Partial<TourBooking> => ({
   hotelId: '',
   hotelName: '',
   totalPax: 1,
+  serviceKind: 'Tour Service',
+  packageId: '',
+  packageName: '',
   tourTypeId: '',
   tourType: '',
   duration: undefined,
@@ -119,8 +150,16 @@ const blankForm = (): Partial<TourBooking> => ({
 });
 
 export function TourBookingView() {
-  const { currentUser, currentRole } = useApp();
+  const { currentUser, currentRole, packages, categoryServiceMap } = useApp();
   const canManage = currentRole !== 'customer'; // all roles that see this tab can CRUD
+
+  // Catalogue items (tour_packages) for the chosen kind, so picking one carries
+  // its name, price, currency & duration straight into the booking form.
+  const catalogueFor = (kind: string) =>
+    (packages || []).filter((p) => {
+      const st = (p as { serviceType?: string }).serviceType || categoryServiceMap[p.category] || getServiceTypeForCategory(p.category, (p as { isMultiDay?: boolean }).isMultiDay);
+      return kind === 'Tour Package' ? st === 'Tour Package' : st === 'Tour Service';
+    });
 
   const [screen, setScreen] = useState<'list' | 'form'>('list');
 
@@ -150,6 +189,21 @@ export function TourBookingView() {
   const [form, setForm] = useState<Partial<TourBooking>>(blankForm());
   const [saving, setSaving] = useState(false);
   const [formErr, setFormErr] = useState('');
+  // Add-ons for the selected tour service (tour_service_addons) + selection.
+  const [tourAddons, setTourAddons] = useState<TourServiceAddon[]>([]);
+  const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
+
+  const loadAddonsForPackage = async (packageId?: string): Promise<TourServiceAddon[]> => {
+    if (!packageId) { setTourAddons([]); return []; }
+    try {
+      const data = await api.get<TourServiceAddon[]>(`/api/tour-service-addons?tourPackageId=${encodeURIComponent(packageId)}&take=200`);
+      const list = Array.isArray(data) ? data : [];
+      setTourAddons(list);
+      return list;
+    } catch { setTourAddons([]); return []; }
+  };
+  const toggleAddon = (id: string, on: boolean) =>
+    setSelectedAddonIds((ids) => (on ? [...ids.filter((x) => x !== id), id] : ids.filter((x) => x !== id)));
 
   const loadList = async (silent = false) => {
     if (!silent) setLoading(true);
@@ -231,13 +285,27 @@ export function TourBookingView() {
     const mine = desks.find((d) => d.id === (cu?.deskId || cu?.assignedDeskId));
     if (mine) { f.bookingSource = 'airport'; f.srcId = mine.id; f.srcName = mine.deskCode; }
     setForm(f);
+    setTourAddons([]); setSelectedAddonIds([]);
     setFormErr('');
     setScreen('form');
   };
-  const openEdit = (r: TourBooking) => {
+  const openEdit = async (r: TourBooking) => {
     setForm({ ...r, payments: r.payments || [] });
     setFormErr('');
     setScreen('form');
+    // Load the add-on catalogue for this booking's tour service and preselect
+    // whatever add-ons were already booked against it.
+    setTourAddons([]); setSelectedAddonIds([]);
+    if (r.packageId && r.serviceKind !== 'Custom') {
+      const catalogue = await loadAddonsForPackage(r.packageId);
+      try {
+        const booked = await api.get<Array<{ tourServiceAddonId?: string; name: string }>>(`/api/tour-service-addon-bookings?tourBookingId=${encodeURIComponent(r.id)}&take=200`);
+        const ids = (Array.isArray(booked) ? booked : [])
+          .map((b) => b.tourServiceAddonId || catalogue.find((c) => c.name === b.name)?.id)
+          .filter((x): x is string => Boolean(x));
+        setSelectedAddonIds(ids);
+      } catch { /* no booked add-ons */ }
+    }
   };
 
   const remove = async (id: string) => {
@@ -305,8 +373,12 @@ export function TourBookingView() {
   const formPaid = paidTotal(form.payments);
   const formDiscount = Number(form.discount) || 0;
   const formAmount = Number(form.amount) || 0;
-  const balanced = Math.abs(formPaid + formDiscount - formAmount) < 0.009;
-  const remaining = formAmount - formPaid - formDiscount;
+  // Add-on roll-up: total = base service amount + selected add-ons.
+  const selectedAddons = tourAddons.filter((a) => selectedAddonIds.includes(a.id));
+  const addonsAmount = selectedAddons.reduce((s, a) => s + (Number(a.amount) || 0), 0);
+  const formTotal = formAmount + addonsAmount;
+  const balanced = Math.abs(formPaid + formDiscount - formTotal) < 0.009;
+  const remaining = formTotal - formPaid - formDiscount;
 
   // ---- save -------------------------------------------------------------
   const save = async () => {
@@ -334,10 +406,16 @@ export function TourBookingView() {
       hotelId: form.hotelId || undefined,
       hotelName: form.hotelName.trim(),
       totalPax: Number(form.totalPax),
+      serviceKind: form.serviceKind || 'Tour Service',
+      packageId: form.packageId || undefined,
+      packageName: form.packageName || undefined,
       tourTypeId: form.tourTypeId || undefined,
       tourType: form.tourType.trim(),
       duration: typeof form.duration === 'number' && form.duration > 0 ? form.duration : undefined,
       amount: Number(form.amount),
+      serviceAmount: Number(form.amount),
+      addonsAmount,
+      totalAmount: formTotal,
       currency: form.currency,
       payments: (form.payments || []).filter((p) => p.method),
       discount: Number(form.discount) || 0,
@@ -352,8 +430,40 @@ export function TourBookingView() {
 
     setSaving(true);
     try {
-      if (form.id) await api.patch(`/api/tour-bookings/${form.id}`, payload);
-      else await api.post('/api/tour-bookings', payload);
+      let bookingId = form.id;
+      let createdPnr: string | undefined;
+      if (form.id) {
+        await api.patch(`/api/tour-bookings/${form.id}`, payload);
+      } else {
+        const created = await api.post<{ id: string; pnr?: string }>('/api/tour-bookings', payload);
+        bookingId = created.id;
+        createdPnr = created.pnr;
+      }
+      // Reconcile booked add-on lines: replace all existing with the current
+      // selection (one tour_service_addon_bookings row per selected add-on).
+      if (bookingId) {
+        try {
+          const existing = await api.get<Array<{ id: string }>>(`/api/tour-service-addon-bookings?tourBookingId=${encodeURIComponent(bookingId)}&take=200`);
+          for (const ex of Array.isArray(existing) ? existing : []) {
+            await api.delete(`/api/tour-service-addon-bookings/${ex.id}`);
+          }
+        } catch { /* best-effort cleanup */ }
+        for (const a of selectedAddons) {
+          await api.post('/api/tour-service-addon-bookings', {
+            tourBookingId: bookingId, tourServiceAddonId: a.id,
+            name: a.name, description: a.description || undefined, amount: Number(a.amount) || 0,
+          });
+        }
+      }
+      // Auto-generate an invoice on create (total collected recorded as paid).
+      if (!form.id && bookingId) {
+        await autoInvoiceForBooking('tour-bookings', bookingId, {
+          pnr: createdPnr, name: payload.customerName || payload.refName,
+          phone: form.passengerPhone, email: form.passengerEmail,
+          itemName: payload.packageName || payload.tourType, pax: payload.totalPax,
+          amount: formTotal, currency: payload.currency, method: form.paymentMethod,
+        });
+      }
       await loadList();
       setScreen('list');
     } catch (e) {
@@ -483,6 +593,69 @@ export function TourBookingView() {
                   onSelect={(val) => { const h = hotels.find((x) => x.id === val); setForm({ ...form, hotelId: val, hotelName: h?.name || '' }); }}
                   onCreate={createHotel} addLabel="hotel name"
                 />
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5"><Tag className="w-3.5 h-3.5" /> Service vs Package *</label>
+                  <select
+                    value={form.serviceKind || 'Tour Service'}
+                    onChange={(e) => { setForm({ ...form, serviceKind: e.target.value as TourBooking['serviceKind'], packageId: '', packageName: '' }); setTourAddons([]); setSelectedAddonIds([]); }}
+                    className={selCls}
+                  >
+                    <option value="Tour Service">Tour Service</option>
+                    <option value="Tour Package">Tour Package</option>
+                    <option value="Custom">Custom (no catalogue item)</option>
+                  </select>
+                </div>
+                {form.serviceKind !== 'Custom' && (
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> {form.serviceKind === 'Tour Package' ? 'Pick package' : 'Pick tour service'}</label>
+                    <select
+                      value={form.packageId || ''}
+                      onChange={(e) => {
+                        const p = catalogueFor(form.serviceKind || 'Tour Service').find((x) => x.id === e.target.value);
+                        if (!p) { setForm({ ...form, packageId: '', packageName: '' }); setTourAddons([]); setSelectedAddonIds([]); return; }
+                        // Carry the catalogue item's details into the booking.
+                        setForm({
+                          ...form,
+                          packageId: p.id,
+                          packageName: p.name,
+                          tourType: form.tourType || p.category || p.name,
+                          amount: p.priceQAR || form.amount,
+                          currency: (p as { priceCurrency?: string }).priceCurrency || form.currency,
+                        });
+                        setSelectedAddonIds([]);
+                        void loadAddonsForPackage(p.id);
+                      }}
+                      className={selCls}
+                    >
+                      <option value="">— Select {form.serviceKind === 'Tour Package' ? 'package' : 'tour service'} —</option>
+                      {catalogueFor(form.serviceKind || 'Tour Service').map((p) => (
+                        <option key={p.id} value={p.id}>{p.name} · {(p as { priceCurrency?: string }).priceCurrency || 'QAR'} {p.priceQAR}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                {form.serviceKind !== 'Custom' && form.packageId && (
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5"><Tag className="w-3.5 h-3.5" /> Tour service add-ons</label>
+                    {tourAddons.length === 0 ? (
+                      <p className="text-[11px] text-slate-400">No add-ons for this tour service.</p>
+                    ) : (
+                      <div className="space-y-1.5">
+                        {tourAddons.map((a) => {
+                          const on = selectedAddonIds.includes(a.id);
+                          return (
+                            <label key={a.id} className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer transition ${on ? 'border-teal-400 bg-teal-50/60 dark:bg-teal-500/10' : 'border-slate-200 dark:border-slate-700'}`}>
+                              <input type="checkbox" checked={on} onChange={(e) => toggleAddon(a.id, e.target.checked)} className="rounded text-teal-600" />
+                              <span className="flex-1 min-w-0 text-xs text-slate-700 dark:text-slate-200 truncate">{a.name}{a.description ? <span className="text-slate-400"> · {a.description}</span> : null}</span>
+                              <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">{(Number(a.amount) || 0).toFixed(2)} <span className="text-slate-400">{form.currency}</span></span>
+                            </label>
+                          );
+                        })}
+                        <div className="text-[11px] font-bold text-teal-600 dark:text-teal-400">Add-ons total: {addonsAmount.toFixed(2)} {form.currency} · Grand total: {formTotal.toFixed(2)} {form.currency}</div>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <AddSelect
                   label="Tour type *" icon={<Tag className="w-3.5 h-3.5" />}
                   value={form.tourTypeId || ''}
@@ -500,10 +673,13 @@ export function TourBookingView() {
                 />
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5" /> Booking source</label>
-                  <select value={form.bookingSource || ''} onChange={(e) => setForm({ ...form, bookingSource: e.target.value, srcId: '', srcName: '' })} className={selCls}>
+                  <select value={form.bookingSource || ''} onChange={(e) => setForm({ ...form, bookingSource: e.target.value, srcId: '', srcName: e.target.value === 'self-website' ? 'Self Website' : '' })} className={selCls}>
                     <option value="">— Select source —</option>
                     {SRC_TYPES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                   </select>
+                  {form.bookingSource === 'self-website' && (
+                    <p className="mt-1 text-[11px] text-slate-400">Self Website booking — no source id.</p>
+                  )}
                 </div>
                 {form.bookingSource === 'airport' && (
                   <div>
@@ -693,6 +869,7 @@ export function TourBookingView() {
                   <th className="px-4 py-3 font-semibold text-right">Paid</th>
                   <th className="px-4 py-3 font-semibold">Source</th>
                   <th className="px-4 py-3 font-semibold">Status</th>
+                  <th className="px-4 py-3 font-semibold text-center">Invoice</th>
                   <th className="px-4 py-3 font-semibold text-right">Action</th>
                 </tr>
               </thead>
@@ -727,6 +904,13 @@ export function TourBookingView() {
                         ) : '—'}
                       </td>
                       <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${STATUS_STYLE[r.status] || ''}`}>{r.status}</span></td>
+                      <td className="px-4 py-3 text-center">
+                        {r.invoiceId ? (
+                          <a href={`/dashboard/invoices/${r.invoiceId}`} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-teal-300 hover:bg-teal-100 text-[11px] font-semibold" title="View invoice"><ReceiptText className="w-3.5 h-3.5" /> View</a>
+                        ) : (
+                          <span className="text-[11px] text-slate-400">—</span>
+                        )}
+                      </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1.5">
                           <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-600 hover:bg-amber-100" title="Edit"><Pencil className="w-3.5 h-3.5" /></button>
@@ -737,7 +921,7 @@ export function TourBookingView() {
                   );
                 })}
                 {pageRows.length === 0 && (
-                  <tr><td colSpan={10} className="px-4 py-12 text-center text-sm text-slate-500">No tour bookings{rows.length ? ' match these filters' : ' yet'}.</td></tr>
+                  <tr><td colSpan={11} className="px-4 py-12 text-center text-sm text-slate-500">No tour bookings{rows.length ? ' match these filters' : ' yet'}.</td></tr>
                 )}
               </tbody>
             </table>

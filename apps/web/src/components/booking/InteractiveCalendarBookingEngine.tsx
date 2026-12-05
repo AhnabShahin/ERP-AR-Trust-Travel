@@ -19,8 +19,6 @@ import {
   Compass,
 } from 'lucide-react';
 import {
-  WEBSITE_TOURS,
-  WEBSITE_FLEET,
   findExperienceItem,
   getAllExperienceItems,
   ExperienceItem,
@@ -28,6 +26,12 @@ import {
 import { useApp } from '../../context/AppContext';
 import { imgSrc } from '../../../lib/uploads';
 import { useWebsiteCurrency } from '../../context/WebsiteCurrencyContext';
+import { api } from '../../../lib/api';
+import type { TourServiceAddon, VehicleServiceAddon } from '../../types';
+
+// A normalised add-on row (works for both tour-service and vehicle-service
+// add-ons) used by the website booking flow.
+interface FlowAddon { id: string; name: string; description?: string; amount: number }
 
 interface InteractiveCalendarBookingEngineProps {
   initialTourId?: string;
@@ -40,15 +44,21 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
   onBookingSuccess,
   className = '',
 }) => {
-  const { addBooking, packages, fleetVehicles } = useApp();
+  const { packages, fleetVehicles } = useApp();
   const { formatPrice, selectedCurrency } = useWebsiteCurrency();
 
   // Booking Flow Steps: 1: Experience & Date, 2: Guests & Addons, 3: Details & Confirm, 4: Success
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
 
-  // Selected tour or service (can be any tour, vehicle, package)
-  const [selectedTourId, setSelectedTourId] = useState<string>(initialTourId || WEBSITE_TOURS[1].id);
+  // Selected tour or service (can be any tour, vehicle, package). Defaults to
+  // the first live experience item once the catalogue loads (no demo seed).
+  const [selectedTourId, setSelectedTourId] = useState<string>(initialTourId || '');
   const [showItemPicker, setShowItemPicker] = useState<boolean>(false);
+
+  const allExperienceItems = useMemo(
+    () => getAllExperienceItems(packages, fleetVehicles),
+    [packages, fleetVehicles]
+  );
 
   useEffect(() => {
     if (initialTourId) {
@@ -56,12 +66,42 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
     }
   }, [initialTourId]);
 
+  // Pick the first available item once the live catalogue arrives.
+  useEffect(() => {
+    if (!selectedTourId && allExperienceItems.length) {
+      setSelectedTourId(allExperienceItems[0].id);
+    }
+  }, [allExperienceItems, selectedTourId]);
+
   const selectedExperience = useMemo(
     () => findExperienceItem(selectedTourId, packages, fleetVehicles),
     [selectedTourId, packages, fleetVehicles]
   );
   // Alias for compatibility with rest of component
   const selectedTour = selectedExperience;
+
+  // Load the catalogue add-ons for the currently-selected experience. Tours
+  // read tour_service_addons; fleet items read vehicle_service_addons.
+  const isFleetItem = (selectedTour.type || 'tour') === 'fleet';
+  useEffect(() => {
+    let cancelled = false;
+    setSelectedAddonIds([]);
+    const id = selectedTourId;
+    if (!id) { setAvailableAddons([]); return; }
+    (async () => {
+      try {
+        const rows = isFleetItem
+          ? await api.get<VehicleServiceAddon[]>(`/api/vehicle-service-addons?vehicleServiceId=${encodeURIComponent(id)}&take=200`)
+          : await api.get<TourServiceAddon[]>(`/api/tour-service-addons?tourPackageId=${encodeURIComponent(id)}&take=200`);
+        if (cancelled) return;
+        setAvailableAddons((Array.isArray(rows) ? rows : []).map((a) => ({ id: a.id, name: a.name, description: a.description, amount: Number(a.amount) || 0 })));
+      } catch {
+        if (!cancelled) setAvailableAddons([]);
+      }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTourId, isFleetItem]);
 
   // Calendar State (Current visible month/year)
   const today = new Date();
@@ -75,20 +115,15 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
     return nextDay.toISOString().split('T')[0];
   });
 
-  // Time Slot Selection
-  const [selectedSlot, setSelectedSlot] = useState<string>('02:30 PM (Sunset Special)');
-
   // Guest counts
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(0);
   const [isPrivateVehicle, setIsPrivateVehicle] = useState<boolean>(false);
 
-  // Add-ons
-  const [addons, setAddons] = useState<{ [key: string]: boolean }>({
-    camelTrek: false,
-    falconryPhoto: false,
-    bbqDinner: false,
-  });
+  // Add-ons — loaded live from the catalogue for the selected experience
+  // (tour_service_addons for a tour, vehicle_service_addons for a fleet item).
+  const [availableAddons, setAvailableAddons] = useState<FlowAddon[]>([]);
+  const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
 
   // Guest Details
   const [guestName, setGuestName] = useState<string>('');
@@ -134,20 +169,21 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
   const adultPrice = selectedTour.priceQAR;
   const childPrice = Math.round(selectedTour.priceQAR * 0.6);
   const privateFee = isPrivateVehicle ? 350 : 0;
-  const camelFee = addons.camelTrek ? 60 * (adults + children) : 0;
-  const falconFee = addons.falconryPhoto ? 45 * adults : 0;
-  const bbqFee = addons.bbqDinner ? 120 * (adults + children) : 0;
 
-  const totalQAR =
-    adults * adultPrice +
-    children * childPrice +
-    privateFee +
-    camelFee +
-    falconFee +
-    bbqFee;
+  // Base service amount (before catalogue add-ons).
+  const serviceAmount = adults * adultPrice + children * childPrice + privateFee;
+  // Selected catalogue add-ons (flat amount each).
+  const selectedAddons = availableAddons.filter((a) => selectedAddonIds.includes(a.id));
+  const addonsAmount = selectedAddons.reduce((s, a) => s + (Number(a.amount) || 0), 0);
+  const totalQAR = serviceAmount + addonsAmount;
 
-  // Handle final booking submission
-  const handleFinalSubmit = (e: React.FormEvent) => {
+  const toggleAddon = (id: string) =>
+    setSelectedAddonIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+  // Handle final booking submission — persist as a PENDING "Self Website" lead
+  // directly into tour_bookings / transfer_bookings, then attach the selected
+  // add-ons as booking rows. (Endpoints allow public create for website leads.)
+  const handleFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
@@ -155,81 +191,71 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
     setBookingRef(generatedRef);
 
     const expType: 'tour' | 'package' | 'fleet' | 'service' = selectedTour.type || 'tour';
+    const typeTag = expType === 'fleet' ? '[🚗 Self Website Transfer Lead]' : expType === 'package' ? '[🏖️ Self Website Package Lead]' : '[🧭 Self Website Tour Lead]';
+    const compiledNotes = `${typeTag} Category: ${selectedTour.category || 'General'}. Adults: ${adults}, Children: ${children}. Private Option: ${isPrivateVehicle ? 'Yes' : 'No'}. Add-ons: ${selectedAddons.map((a) => a.name).join(', ') || 'None'}. Special Notes: ${specialNotes || 'None'}`;
 
-    // Tailor vehicle, package naming & notes based on experience classification
-    let driverVehicleName = isPrivateVehicle ? 'Mercedes V-Class VIP' : 'Toyota Land Cruiser 4x4';
-    let typeTag = '[🧭 Website Tour Service Lead]';
-    let fullPackageName = selectedTour.title;
+    const start = new Date(`${selectedDate}T12:00:00`);
+    const startIso = Number.isNaN(start.getTime()) ? new Date().toISOString() : start.toISOString();
 
-    if (expType === 'fleet') {
-      driverVehicleName = selectedTour.title;
-      typeTag = '[🚗 Website Fleet Driver Lead]';
-      fullPackageName = `${selectedTour.title} (${selectedTour.category || 'Driver Transfer'})`;
-    } else if (expType === 'package') {
-      driverVehicleName = 'Dedicated Tour Guide & Driver';
-      typeTag = '[🏖️ Website Holiday Package Lead]';
-      fullPackageName = `${selectedTour.title} (${selectedTour.duration || 'Holiday Package'})`;
-    } else if (expType === 'service') {
-      typeTag = '[⚡ Website Concierge Service Lead]';
-    }
-
-    const compiledNotes = `${typeTag} Category: ${selectedTour.category || 'General'}. Time Slot: ${selectedSlot}. Adults: ${adults}, Children: ${children}. Private Option: ${isPrivateVehicle ? 'Yes' : 'No'}. Add-ons: ${Object.entries(addons).filter(([_, v]) => v).map(([k]) => k).join(', ') || 'None'}. Special Notes: ${specialNotes || 'None'}`;
-
-    // Save directly into ERP state so it appears in the Central Dashboard, Bookings list & Notifications
     try {
-      if (addBooking) {
-        addBooking({
-          pnr: generatedRef,
-          passengerName: guestName || 'Online Booking Lead',
-          passengerPhone: guestPhone,
-          passengerEmail: guestEmail,
-          nationality: 'International / Qatar',
-          flightNumber: flightNumber || 'QR Transit',
-          arrivalAirport: 'Hamad International (DOH)',
-          arrivalTime: selectedSlot.split(' ')[0],
-          terminalGate: 'Arrivals Bay 4',
-          pickupBay: pickupLocation,
-          packageId: selectedTour.id,
-          packageName: fullPackageName,
-          packageNameAr: selectedTour.titleAr || fullPackageName,
-          paxCount: adults + children,
-          totalQAR: totalQAR,
-          paymentCurrency: 'QAR',
-          paymentMethod: 'Website Online Gateway',
-          driverId: 'drv-pending',
-          driverName: 'Awaiting Operations Approval',
-          driverVehicle: driverVehicleName,
-          driverPhone: '+974 5555 7164',
-          qrStatus: 'pending',
-          qrCodeUrl: `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${generatedRef}`,
-          voucherSent: false,
-          bookingDate: selectedDate,
-          bookingTime: selectedSlot.split(' ')[0],
-          notes: compiledNotes,
-          source: 'Website Direct Lead',
-          leadType: expType,
+      let bookingId = '';
+      let addonPath: 'tour-service-addon-bookings' | 'transfer-addon-bookings' = 'tour-service-addon-bookings';
+      let addonKey: 'tourBookingId' | 'transferBookingId' = 'tourBookingId';
+      let catalogueKey: 'tourServiceAddonId' | 'vehicleServiceAddonId' = 'tourServiceAddonId';
+
+      if (expType === 'fleet') {
+        // Website transfer lead.
+        const created = await api.post<{ id: string }>('/api/transfer-bookings', {
+          refNo: generatedRef, startAt: startIso, status: 'Pending',
+          transferType: selectedTour.title, pickupLocation,
+          customerName: guestName || 'Website Lead', phone: guestPhone, passengerEmail: guestEmail,
+          nationality: 'International / Qatar', flightNo: flightNumber || undefined,
+          pax: adults + children, vehicleName: selectedTour.title,
+          amount: serviceAmount, addonsAmount, totalAmount: totalQAR, currency: 'QAR',
+          serviceKind: 'Transfer Service', pnr: generatedRef, qrStatus: 'pending', voucherSent: false,
+          paymentMethod: 'Website Online Gateway', source: 'Self Website', leadType: 'fleet',
+          bookingSource: 'self-website', srcName: 'Self Website', notes: compiledNotes,
         });
+        bookingId = created.id; addonPath = 'transfer-addon-bookings'; addonKey = 'transferBookingId'; catalogueKey = 'vehicleServiceAddonId';
+      } else {
+        // Website tour / package lead. duration = 1h so the server's time guard
+        // is satisfied (end = start + duration).
+        const end = new Date(start.getTime() + 3_600_000);
+        const created = await api.post<{ id: string }>('/api/tour-bookings', {
+          refName: guestName || 'Website Lead', customerName: guestName || 'Website Lead',
+          startAt: startIso, endAt: (Number.isNaN(end.getTime()) ? new Date(Date.now() + 3_600_000) : end).toISOString(),
+          hotelName: pickupLocation || '—', totalPax: adults + children,
+          serviceKind: expType === 'package' ? 'Tour Package' : 'Tour Service',
+          packageId: selectedTour.id, packageName: selectedTour.title, tourType: selectedTour.category || selectedTour.title,
+          duration: 1, amount: serviceAmount, serviceAmount, addonsAmount, totalAmount: totalQAR, currency: 'QAR',
+          status: 'Pending', pnr: generatedRef, passengerPhone: guestPhone, passengerEmail: guestEmail,
+          nationality: 'International / Qatar', flightNumber: flightNumber || undefined, qrStatus: 'pending', voucherSent: false,
+          paymentMethod: 'Website Online Gateway', source: 'Self Website', leadType: expType,
+          bookingSource: 'self-website', srcName: 'Self Website', notes: compiledNotes,
+        });
+        bookingId = created.id;
+      }
+
+      // Attach each selected add-on as a booking row.
+      for (const a of selectedAddons) {
+        await api.post(`/api/${addonPath}`, {
+          [addonKey]: bookingId, [catalogueKey]: a.id,
+          name: a.name, description: a.description || undefined, amount: Number(a.amount) || 0,
+        }).catch(() => {});
       }
     } catch (err) {
-      console.warn('Booking sync notice:', err);
+      console.warn('Website booking submit notice:', err);
     }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setCurrentStep(4);
-      if (onBookingSuccess) {
-        onBookingSuccess({
-          ref: generatedRef,
-          tour: selectedTour.title,
-          date: selectedDate,
-          total: totalQAR,
-        });
-      }
-    }, 700);
+    setIsSubmitting(false);
+    setCurrentStep(4);
+    if (onBookingSuccess) {
+      onBookingSuccess({ ref: generatedRef, tour: selectedTour.title, date: selectedDate, total: totalQAR });
+    }
   };
 
   const whatsappConfirmLink = encodeURIComponent(
-    `Hello AR Trust Travel! I just submitted an online booking.\nReference: ${bookingRef}\nTour: ${selectedTour.title}\nDate: ${selectedDate} (${selectedSlot})\nGuests: ${adults} Adults, ${children} Children\nTotal: QAR ${totalQAR}\nName: ${guestName}`
+    `Hello AR Trust Travel! I just submitted an online booking.\nReference: ${bookingRef}\nTour: ${selectedTour.title}\nDate: ${selectedDate}\nGuests: ${adults} Adults, ${children} Children\nTotal: QAR ${totalQAR}\nName: ${guestName}`
   );
 
   return (
@@ -258,7 +284,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
           {/* Stepper Indicator */}
           <div className="flex items-center gap-1.5 text-xs font-semibold">
             {[
-              { num: 1, label: 'Date & Slot' },
+              { num: 1, label: 'Experience & Date' },
               { num: 2, label: 'Guests & Addons' },
               { num: 3, label: 'Contact' },
             ].map((st) => (
@@ -355,7 +381,12 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
                   Select another package or vehicle:
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
-                  {getAllExperienceItems().map((item) => (
+                  {allExperienceItems.length === 0 && (
+                    <div className="col-span-full py-4 text-center text-[11px] text-slate-400">
+                      No other packages or vehicles are published yet.
+                    </div>
+                  )}
+                  {allExperienceItems.map((item) => (
                     <button
                       key={item.id}
                       type="button"
@@ -491,78 +522,6 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
               <span className="text-[#E7CF8A] font-mono">
                 Date: <strong className="text-white">{selectedDate}</strong>
               </span>
-            </div>
-          </div>
-
-          {/* 3. Select Departure Slot (Placed directly BELOW calendar) */}
-          <div className="bg-[#05161D]/90 p-5 sm:p-6 rounded-3xl border border-[#C0AB6F]/25 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-[#D4AF37]" />
-                <h4 className="text-sm sm:text-base font-bold text-[#E7CF8A] uppercase tracking-wider">
-                  Select Departure Slot
-                </h4>
-              </div>
-              <span className="text-[12px] text-slate-400 font-mono hidden sm:inline">
-                Departing on: {selectedDate}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {[
-                {
-                  slot: '08:30 AM (Morning Safari)',
-                  desc: 'Cool desert breeze & soft golden morning light',
-                  badge: 'Cool Weather',
-                },
-                {
-                  slot: '02:30 PM (Sunset Special)',
-                  desc: 'Most popular! Spectacular golden hour & sunset dunes',
-                  badge: 'Top Rated',
-                },
-                {
-                  slot: '07:00 PM (Night Stargazing)',
-                  desc: 'Bedouin Majlis bonfire, Arabian BBQ & night stars',
-                  badge: 'Dinner Option',
-                },
-              ].map((s) => {
-                const isSelected = selectedSlot.startsWith(s.slot.split(' ')[0]);
-                return (
-                  <button
-                    key={s.slot}
-                    type="button"
-                    onClick={() => setSelectedSlot(s.slot)}
-                    className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${
-                      isSelected
-                        ? 'bg-[#0D3A48] border-[#D4AF37] ring-2 ring-[#C0AB6F]/40 text-white shadow-lg shadow-[#D4AF37]/15'
-                        : 'bg-[#05161D] border-white/10 hover:border-[#C0AB6F]/40 text-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#C0AB6F]/20 text-[#E7CF8A] border border-[#C0AB6F]/30 font-semibold inline-block mb-1.5">
-                          {s.badge}
-                        </span>
-                        <div className="text-xs sm:text-sm font-bold text-white leading-tight">
-                          {s.slot}
-                        </div>
-                      </div>
-                      <div
-                        className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
-                          isSelected
-                            ? 'bg-[#D4AF37] border-[#D4AF37] text-[#05161D]'
-                            : 'border-slate-600'
-                        }`}
-                      >
-                        {isSelected && '✓'}
-                      </div>
-                    </div>
-                    <div className="text-[12px] text-slate-400 leading-relaxed border-t border-white/5 pt-2">
-                      {s.desc}
-                    </div>
-                  </button>
-                );
-              })}
             </div>
           </div>
 
@@ -704,61 +663,44 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
               </label>
             </div>
 
-            {/* Experience Add-ons */}
+            {/* Experience Add-ons — live from the selected service's catalogue */}
             <div className="space-y-3 bg-[#05161D]/80 p-5 rounded-3xl border border-[#C0AB6F]/25">
               <h5 className="text-sm font-bold text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                <span>Optional Arabian Add-ons</span>
+                <span>Optional Add-ons for {selectedTour.title}</span>
               </h5>
 
-              {[
-                {
-                  id: 'camelTrek',
-                  name: 'Extended Camel Safari & Photo Stop',
-                  price: 60,
-                  desc: 'Ride through towering dunes on purebred Arabian camels (+QAR 60/pax)',
-                },
-                {
-                  id: 'falconryPhoto',
-                  name: 'Royal Falcon Hand Photo Experience',
-                  price: 45,
-                  desc: 'Hold a trained hunting falcon with Arabian traditional headdress (+QAR 45/pax)',
-                },
-                {
-                  id: 'bbqDinner',
-                  name: 'Bedouin Majlis Live BBQ Dinner',
-                  price: 120,
-                  desc: 'Freshly grilled lamb kebabs, shish taouk, hummus, salads & soft drinks (+QAR 120/pax)',
-                },
-              ].map((addon) => {
-                const checked = addons[addon.id];
-                return (
-                  <label
-                    key={addon.id}
-                    className={`flex items-start gap-3 p-3 rounded-2xl border transition cursor-pointer ${
-                      checked
-                        ? 'bg-[#0D3A48] border-[#D4AF37]'
-                        : 'bg-[#0D3A48]/30 border-white/5 hover:border-white/20'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={(e) =>
-                        setAddons((prev) => ({ ...prev, [addon.id]: e.target.checked }))
-                      }
-                      className="rounded border-[#C0AB6F] text-[#D4AF37] focus:ring-0 mt-1 cursor-pointer"
-                    />
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between text-xs font-bold text-white">
-                        <span>{addon.name}</span>
-                        <span className="text-[#E7CF8A] font-mono">+{formatPrice(addon.price)}</span>
+              {availableAddons.length === 0 ? (
+                <p className="text-[12px] text-slate-400">No optional add-ons are available for this service.</p>
+              ) : (
+                availableAddons.map((addon) => {
+                  const checked = selectedAddonIds.includes(addon.id);
+                  return (
+                    <label
+                      key={addon.id}
+                      className={`flex items-start gap-3 p-3 rounded-2xl border transition cursor-pointer ${
+                        checked
+                          ? 'bg-[#0D3A48] border-[#D4AF37]'
+                          : 'bg-[#0D3A48]/30 border-white/5 hover:border-white/20'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleAddon(addon.id)}
+                        className="rounded border-[#C0AB6F] text-[#D4AF37] focus:ring-0 mt-1 cursor-pointer"
+                      />
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between text-xs font-bold text-white">
+                          <span>{addon.name}</span>
+                          <span className="text-[#E7CF8A] font-mono">+{formatPrice(addon.amount)}</span>
+                        </div>
+                        {addon.description && <p className="text-[12px] text-slate-400 mt-0.5">{addon.description}</p>}
                       </div>
-                      <p className="text-[12px] text-slate-400 mt-0.5">{addon.desc}</p>
-                    </div>
-                  </label>
-                );
-              })}
+                    </label>
+                  );
+                })
+              )}
             </div>
           </div>
 
@@ -1000,9 +942,9 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
               <span className="text-white font-bold">{selectedTour.title}</span>
             </div>
             <div className="flex justify-between border-b border-white/10 pb-2">
-              <span className="text-slate-400">Date & Slot:</span>
+              <span className="text-slate-400">Date:</span>
               <span className="text-[#E7CF8A] font-bold">
-                {selectedDate} ({selectedSlot.split(' ')[0]})
+                {selectedDate}
               </span>
             </div>
             <div className="flex justify-between border-b border-white/10 pb-2">

@@ -32,7 +32,7 @@ export const DriverPortalView: React.FC = () => {
   const activeTrip = assignedBookings[0] || bookings[0];
 
   return (
-    <div className="max-w-2xl mx-auto space-y-4 pb-12 select-none">
+    <div className="max-w-2xl mx-auto space-y-4 pb-12">
       {/* Mobile-Friendly Driver Status Banner */}
       <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border border-slate-800 rounded-3xl p-5 text-white shadow-xl">
         <div className="flex items-center justify-between">

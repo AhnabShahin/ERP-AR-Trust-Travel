@@ -10,17 +10,23 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3, Loader2, Download, Printer, RefreshCw, TrendingUp, TrendingDown,
-  FileText, CreditCard, Wallet, Receipt, Users, Compass, CalendarRange,
+  FileText, CreditCard, Wallet, Receipt, Users, Compass, CalendarRange, MapPin, Car,
 } from 'lucide-react';
 import { api } from '../../../lib/api';
 import type { ReportOverview } from '../../types';
 import { GroupedBars, Donut, HBars, PALETTE } from '../reports/charts';
+import { OperationalReport } from '../reports/OperationalReport';
 
 const money = (n: number | undefined) =>
   `QAR ${(Number(n) || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 type Preset = 'month' | 'year' | '30d' | 'all' | 'custom';
-type Tab = 'overview' | 'sales' | 'fleet' | 'receivables' | 'collections' | 'expenses' | 'bookings';
+type Tab = 'overview' | 'sales' | 'fleet' | 'receivables' | 'collections' | 'expenses' | 'bookings' | 'tour-report' | 'transfer-report';
+
+// The two row-level operational reports manage their own date filters and
+// exports, so the shared date-range bar and header export buttons are hidden
+// for them.
+const REPORT_TABS: Tab[] = ['tour-report', 'transfer-report'];
 
 function rangeFor(preset: Preset, custom: { from: string; to: string }): { from?: string; to?: string } {
   const now = new Date();
@@ -112,7 +118,11 @@ export function ReportsCenterView() {
     { id: 'collections', label: 'Collections', icon: <CreditCard className="w-3.5 h-3.5" /> },
     { id: 'expenses', label: 'Expenses', icon: <Receipt className="w-3.5 h-3.5" /> },
     { id: 'bookings', label: 'Bookings', icon: <Compass className="w-3.5 h-3.5" /> },
+    { id: 'tour-report', label: 'Tour Report', icon: <MapPin className="w-3.5 h-3.5" /> },
+    { id: 'transfer-report', label: 'Transfer Report', icon: <Car className="w-3.5 h-3.5" /> },
   ];
+
+  const isReportTab = REPORT_TABS.includes(tab);
 
   return (
     <div className="space-y-5 pb-10">
@@ -126,12 +136,17 @@ export function ReportsCenterView() {
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => void load()} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-teal-500" title="Refresh"><RefreshCw className="w-4 h-4" /></button>
-          <button onClick={exportCsv} className="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><Download className="w-4 h-4" /> CSV</button>
-          <button onClick={() => window.print()} className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white flex items-center gap-1.5"><Printer className="w-4 h-4" /> Print</button>
+          {!isReportTab && (
+            <>
+              <button onClick={exportCsv} className="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><Download className="w-4 h-4" /> CSV</button>
+              <button onClick={() => window.print()} className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white flex items-center gap-1.5"><Printer className="w-4 h-4" /> Print</button>
+            </>
+          )}
         </div>
       </div>
 
-      {/* Date range */}
+      {/* Date range (hidden for the self-contained operational report tabs) */}
+      {!isReportTab && (
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 flex flex-wrap items-center gap-2">
         <CalendarRange className="w-4 h-4 text-slate-400" />
         {presets.map((p) => (
@@ -148,6 +163,7 @@ export function ReportsCenterView() {
           </div>
         )}
       </div>
+      )}
 
       {err && <div className="text-xs font-medium px-3 py-2 rounded-lg bg-red-50 dark:bg-red-500/10 text-red-600">{err}</div>}
 
@@ -222,6 +238,8 @@ export function ReportsCenterView() {
               </Card>
             </div>
           )}
+          {tab === 'tour-report' && <OperationalReport kind="tour" />}
+          {tab === 'transfer-report' && <OperationalReport kind="transfer" />}
         </>
       )}
     </div>

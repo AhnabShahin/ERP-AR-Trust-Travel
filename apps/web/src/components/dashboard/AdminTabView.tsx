@@ -9,17 +9,28 @@
 import React, { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { ADMIN_VIEWS, DEFAULT_TAB, isKnownTab } from '../../config/adminRoutes';
+import { isTabAllowed } from '../../config/tabAccess';
+import { useApp } from '../../context/AppContext';
 
 export default function AdminTabView() {
   const params = useParams();
   const router = useRouter();
+  const { currentRole, roleConfig } = useApp();
   const raw = params?.tab;
-  const tab = Array.isArray(raw) ? raw[0] : raw;
+  // No [tab] segment (the /dashboard index) → the role-adaptive default tab.
+  const tab = (Array.isArray(raw) ? raw[0] : raw) || DEFAULT_TAB;
+
+  // Guard: unknown tabs AND tabs the current role may not open both fall back
+  // to the role's dashboard, so typing a URL can't bypass the menu permissions.
+  // DEFAULT_TAB ('dashboard') is always allowed, so the index never blanks out.
+  const allowed = isKnownTab(tab) && isTabAllowed(currentRole, roleConfig, tab);
 
   useEffect(() => {
-    if (tab && !isKnownTab(tab)) router.replace('/dashboard');
-  }, [tab, router]);
+    if (!allowed) router.replace('/dashboard');
+  }, [allowed, router]);
 
-  const View = isKnownTab(tab) ? ADMIN_VIEWS[tab] : ADMIN_VIEWS[DEFAULT_TAB];
+  if (!allowed) return null;
+
+  const View = ADMIN_VIEWS[tab] ?? ADMIN_VIEWS[DEFAULT_TAB];
   return <View />;
 }

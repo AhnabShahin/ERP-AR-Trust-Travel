@@ -11,6 +11,18 @@ export interface AuditMeta {
   updatedAt?: string;
 }
 
+/** A row in the system audit log (served by /api/audit-logs). */
+export interface SystemAuditLog {
+  id: string;
+  timestamp: string;
+  actor: string;
+  role: string;
+  action: string;
+  category: 'FINANCE' | 'SECURITY' | 'DISPATCH' | 'POS' | 'SYSTEM';
+  details: string;
+  status: 'SUCCESS' | 'WARNING' | 'ALERT';
+}
+
 // Open currency code: well-known codes kept as literals for autocomplete, but
 // any code from the Currency CRUD is valid. Base currency is always QAR.
 export type Currency = 'QAR' | 'USD' | 'EUR' | 'GBP' | (string & {});
@@ -169,6 +181,10 @@ export interface Booking {
   startedAt?: string;
   completedAt?: string;
   invoiceId?: string;
+  // Which underlying table this unified row came from. The Unified Bookings
+  // stream is a merge of tour_bookings + transfer_bookings (the standalone
+  // `bookings` table is retired), so writes route back to the right resource.
+  origin?: 'tour' | 'transfer';
 }
 
 // ---- Tour Booking (dedicated table, NOT the unified Booking) ------------
@@ -199,10 +215,16 @@ export interface TourBooking extends Partial<AuditMeta> {
   hotelId?: string;
   hotelName: string;
   totalPax: number;
+  serviceKind?: TourServiceKind; // Tour Service | Tour Package | Custom
+  packageId?: string; // catalogue tour_packages item it was created from
+  packageName?: string;
   tourTypeId?: string;
   tourType: string; // ServiceCategory name (serviceType = "Tour Service")
   duration?: number; // hours as a decimal, e.g. 2.5 = 2 h 30 m
   amount: number;
+  serviceAmount?: number; // base tour-service price (before add-ons)
+  addonsAmount?: number; // sum of booked tour-service add-ons
+  totalAmount?: number; // serviceAmount + addonsAmount
   currency: string; // plain code, e.g. "QAR" | "BDT" (no FK)
   payments?: TourPaymentLine[];
   discount?: number;
@@ -213,9 +235,33 @@ export interface TourBooking extends Partial<AuditMeta> {
   srcName?: string; // display name of the chosen source
   status: TourBookingStatus;
   notes?: string;
+  // ---- Operational / unified-booking layer (absorbed from Booking) ----------
+  pnr?: string;
+  passengerPhone?: string;
+  passengerEmail?: string;
+  nationality?: string;
+  flightNumber?: string;
+  paymentMethod?: string;
+  qrStatus?: string;
+  qrCodeUrl?: string;
+  voucherSent?: boolean;
+  vehicleId?: string;
+  vehicleName?: string;
+  vehiclePlate?: string;
+  guideId?: string;
+  guideName?: string;
+  source?: string;
+  leadType?: string;
+  deskId?: string;
+  deskCode?: string;
+  invoiceId?: string;
   createdAt?: string;
   updatedAt?: string;
 }
+
+/** Whether a tour booking is a catalogue package, a tour service, or free-form. */
+export type TourServiceKind = 'Tour Service' | 'Tour Package' | 'Custom';
+export type TransferServiceKind = 'Transfer Service' | 'Custom';
 
 // ---- Transfer Booking (dedicated table — pick-up & drop-off) ------------
 
@@ -233,6 +279,8 @@ export interface TransferBooking extends Partial<AuditMeta> {
   refNo?: string; // reference number
   startAt: string; // pickup date-time (ISO)
   endAt?: string; // auto-stamped on Completed; read-only in UI
+  pickupLocation?: string;
+  dropoffLocation?: string;
   status: TransferBookingStatus;
   transferTypeId?: string; // ServiceCategory, serviceType = "Transfer Service"
   transferType?: string;
@@ -252,11 +300,76 @@ export interface TransferBooking extends Partial<AuditMeta> {
   bookingSource?: string; // "airport" | "hotel" | "online-platform" (transfer partner)
   srcId?: string;
   srcName?: string;
-  amount?: number;
+  amount?: number; // base transfer fare
+  addonsAmount?: number; // sum of booked add-ons
+  totalAmount?: number; // amount + addonsAmount (reconciled for Completed)
   currency?: string; // plain code
   payments?: TourPaymentLine[];
   discount?: number;
   notes?: string;
+  serviceKind?: TransferServiceKind; // Transfer Service | Custom
+  // ---- Operational / unified-booking layer (absorbed from Booking) ----------
+  pnr?: string;
+  passengerEmail?: string;
+  nationality?: string;
+  paymentMethod?: string;
+  qrStatus?: string;
+  qrCodeUrl?: string;
+  voucherSent?: boolean;
+  guideId?: string;
+  guideName?: string;
+  vehiclePlate?: string;
+  source?: string;
+  leadType?: string;
+  deskId?: string;
+  deskCode?: string;
+  invoiceId?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/** Catalogue add-on offered against a vehicle service (fleet vehicle). */
+export interface VehicleServiceAddon extends Partial<AuditMeta> {
+  id: string;
+  vehicleServiceId: string;
+  name: string;
+  description?: string;
+  amount?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/** A booked add-on line belonging to a transfer booking. */
+export interface TransferAddonBooking extends Partial<AuditMeta> {
+  id: string;
+  transferBookingId: string;
+  vehicleServiceAddonId?: string;
+  name: string;
+  description?: string;
+  amount?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/** Catalogue add-on offered against a tour service (TourPackage). */
+export interface TourServiceAddon extends Partial<AuditMeta> {
+  id: string;
+  tourPackageId: string;
+  name: string;
+  description?: string;
+  amount?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/** A booked add-on line belonging to a tour booking. */
+export interface TourServiceAddonBooking extends Partial<AuditMeta> {
+  id: string;
+  tourBookingId: string;
+  tourServiceAddonId?: string;
+  name: string;
+  description?: string;
+  amount?: number;
   createdAt?: string;
   updatedAt?: string;
 }

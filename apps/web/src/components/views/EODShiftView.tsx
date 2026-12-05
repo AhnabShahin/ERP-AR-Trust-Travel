@@ -772,7 +772,7 @@ export const EODShiftView: React.FC = () => {
 
       {/* 6. X-Report Printable Modal */}
       {printingReport && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs select-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
           <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
             <div className="text-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-black text-base text-slate-900 dark:text-white">AR TRUST TRAVEL & TOURS</h3>

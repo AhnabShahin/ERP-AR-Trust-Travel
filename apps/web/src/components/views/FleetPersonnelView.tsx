@@ -32,7 +32,6 @@ import {
   Globe,
   Star,
   Image as ImageIcon,
-  RefreshCw,
   Download,
   UserCheck,
 } from 'lucide-react';
@@ -41,6 +40,7 @@ import { Driver, FleetVehicle, TourGuide } from '../../types';
 import { mercedesVClass } from '../../assets/cars';
 import { MoneyInput } from '../common/MoneyInput';
 import { ImageUploadField } from '../common/ImageUploadField';
+import { VehicleServiceAddonsManager } from './VehicleServiceAddonsManager';
 import { imgSrc } from '../../../lib/uploads';
 
 export const FleetPersonnelView: React.FC = () => {
@@ -54,7 +54,6 @@ export const FleetPersonnelView: React.FC = () => {
     addFleetVehicle,
     updateFleetVehicle,
     deleteFleetVehicle,
-    syncWebsiteFleet,
     tourGuides,
     bookings,
     currentRole,
@@ -248,21 +247,6 @@ export const FleetPersonnelView: React.FC = () => {
     setShowVehicleModal(true);
   };
 
-  const handleSyncWebsiteFleet = () => {
-    const res = syncWebsiteFleet();
-    if (res.success) {
-      setFeedbackSuccess(
-        language === 'ar'
-          ? `تم استيراد ومزامنة ${res.count} مركبة بنجاح مع أسطول الموقع والعمليات الميدانية!`
-          : `Successfully imported & synchronized ${res.count} fleet vehicles with public website catalog & field operations!`
-      );
-      setTimeout(() => setFeedbackSuccess(null), 4500);
-    } else {
-      setFeedbackError(res.error || 'Failed to sync with website fleet.');
-      setTimeout(() => setFeedbackError(null), 4000);
-    }
-  };
-
   const handleOpenEditVehicleModal = (v: FleetVehicle) => {
     if (!canManageFleet) {
       setFeedbackError('Access Denied: Modifying fleet vehicles is restricted to Operations Manager & Super Admin.');
@@ -423,7 +407,7 @@ export const FleetPersonnelView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 pb-8 select-none">
+    <div className="space-y-5 pb-8">
       {/* 1. Top Banner & Primary Action */}
       <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col gap-4 shadow-xs">
         {/* Top line: title (left) + sub-tab navigation (right) */}
@@ -487,17 +471,6 @@ export const FleetPersonnelView: React.FC = () => {
 
         {/* Lower line: action buttons, left-aligned */}
         <div className="flex flex-wrap items-center gap-3">
-          {/* 1-Click Sync & Import Website Fleet Catalog */}
-          <button
-            onClick={handleSyncWebsiteFleet}
-            className="whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:brightness-110 text-white text-xs font-bold transition shadow-sm active:scale-95 cursor-pointer"
-            title="Import and synchronize all 12 vehicles & field operations with website catalog"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>
-              {language === 'ar' ? 'مزامنة أسطول الموقع (12 مركبة)' : 'Sync Website Fleet (12 Models)'}
-            </span>
-          </button>
 
           {/* Primary Action Button (Contextual for Drivers vs Vehicles) */}
           <button
@@ -975,16 +948,6 @@ export const FleetPersonnelView: React.FC = () => {
                 </button>
               </div>
 
-              {/* Sync with Website Fleet Button */}
-              <button
-                type="button"
-                onClick={handleSyncWebsiteFleet}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold transition cursor-pointer shrink-0"
-                title="Import & synchronize all 12 vehicles with website catalog"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                <span>Sync with Website ({fleetVehicles.length})</span>
-              </button>
             </div>
           </div>
 
@@ -1741,6 +1704,11 @@ export const FleetPersonnelView: React.FC = () => {
                 </button>
               </div>
             </form>
+            {editingVehicle && (
+              <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+                <VehicleServiceAddonsManager vehicleId={editingVehicle.id} />
+              </div>
+            )}
           </div>
         </div>
       )}
