@@ -57,7 +57,6 @@ import {
   getSyncedHolidayPackages,
   getSyncedFleet,
 } from '../../data/websiteData';
-import { mercedesVClass } from '../../assets/cars';
 
 // Hero slide TEXT structure (count + i18n defaults). The background images are
 // dashboard-driven (CMS keys home.hero.slideN.image), read at render below.
@@ -620,7 +619,7 @@ export default function HomePage() {
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                       loading="lazy"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = mercedesVClass;
+                        (e.target as HTMLImageElement).src = imgSrc('/media/mercedes-v-class.jpg');
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

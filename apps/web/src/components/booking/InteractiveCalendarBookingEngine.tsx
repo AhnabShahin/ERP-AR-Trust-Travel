@@ -82,7 +82,7 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
 
   // Load the catalogue add-ons for the currently-selected experience. Tours
   // read tour_service_addons; fleet items read vehicle_service_addons.
-  const isFleetItem = (selectedTour.type || 'tour') === 'fleet';
+  const isFleetItem = (selectedTour?.type || 'tour') === 'fleet';
   useEffect(() => {
     let cancelled = false;
     setSelectedAddonIds([]);
@@ -164,6 +164,26 @@ export const InteractiveCalendarBookingEngine: React.FC<InteractiveCalendarBooki
       setVisibleMonth((m) => m + 1);
     }
   };
+
+  // Empty / still-loading catalogue guard — when no experience resolves
+  // (e.g. the packages & fleet tables are empty in production), render a safe
+  // placeholder instead of crashing on `selectedTour.*` below. All hooks above
+  // run unconditionally, so this early return keeps hook order stable.
+  if (!selectedTour) {
+    return (
+      <div className={`rounded-3xl border border-[#C0AB6F]/30 bg-[#09232C] text-slate-100 shadow-2xl overflow-hidden ${className}`}>
+        <div className="p-10 sm:p-16 text-center space-y-3">
+          <div className="mx-auto w-12 h-12 rounded-full bg-[#0D3A48] border border-[#C0AB6F]/30 flex items-center justify-center">
+            <Compass className="w-6 h-6 text-[#C0AB6F]" />
+          </div>
+          <h3 className="text-lg font-black text-white">Booking engine is getting ready</h3>
+          <p className="text-xs text-slate-400 max-w-sm mx-auto">
+            No tours or vehicles are available to book right now. Please check back shortly or contact our concierge on WhatsApp.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // Pricing calculations
   const adultPrice = selectedTour.priceQAR;

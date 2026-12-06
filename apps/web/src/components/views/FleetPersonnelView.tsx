@@ -37,7 +37,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Driver, FleetVehicle, TourGuide } from '../../types';
-import { mercedesVClass } from '../../assets/cars';
 import { MoneyInput } from '../common/MoneyInput';
 import { ImageUploadField } from '../common/ImageUploadField';
 import { VehicleServiceAddonsManager } from './VehicleServiceAddonsManager';
@@ -970,7 +969,7 @@ export const FleetPersonnelView: React.FC = () => {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           loading="lazy"
                           onError={(e) => {
-                            (e.target as HTMLImageElement).src = mercedesVClass;
+                            (e.target as HTMLImageElement).src = imgSrc('/media/mercedes-v-class.jpg');
                           }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

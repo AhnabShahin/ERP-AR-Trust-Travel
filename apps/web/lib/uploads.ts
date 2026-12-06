@@ -23,7 +23,9 @@ const VARIANT_MAX_EDGE: Record<UploadVariant, number> = {
 export function imgSrc(ref?: string | null): string {
   if (!ref) return '';
   // Host-less API refs get the API origin; absolute URLs / data URIs pass through.
-  if (ref.startsWith('/api/uploads/')) return `${BASE_URL}${ref}`;
+  //  - /api/uploads/… : user-uploaded images (dashboard)
+  //  - /media/…       : built-in website media shipped with & served by the API
+  if (ref.startsWith('/api/uploads/') || ref.startsWith('/media/')) return `${BASE_URL}${ref}`;
   return ref;
 }
 

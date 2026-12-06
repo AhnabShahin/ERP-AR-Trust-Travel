@@ -1,18 +1,4 @@
 import { FleetVehicle, TourPackage } from '../types';
-import {
-  mercedesVClass,
-  toyotaLandCruiser,
-  kiaK5,
-  bestuneB70,
-  hyundaiStaria,
-  kiaCarnival,
-  toyotaVeloz,
-  mitsubishiXpander,
-  toyotaCoaster,
-  luxuryCoachBus,
-  kiaCarens,
-  changanSedan,
-} from '../assets/cars';
 
 export type { FleetVehicle };
 

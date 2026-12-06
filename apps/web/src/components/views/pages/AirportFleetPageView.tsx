@@ -16,8 +16,7 @@ import { imgSrc } from '../../../../lib/uploads';
 import { useApp } from '../../../context/AppContext';
 import { useWebsiteLanguage } from '../../../context/WebsiteLanguageContext';
 import { useWebsiteCurrency } from '../../../context/WebsiteCurrencyContext';
-import vipAirportTransitHeroImage from '../../../assets/vip-airport-transit-hero.jpg';
-import { mercedesVClass } from '../../../assets/cars';
+const vipAirportTransitHeroImage = imgSrc('/media/vip-airport-transit-hero.jpg');
 
 interface AirportFleetPageViewProps {
   onSelectBooking: (vehicleIdOrTitle: string) => void;
@@ -155,7 +154,7 @@ export const AirportFleetPageView: React.FC<AirportFleetPageViewProps> = ({
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                     loading="lazy"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = mercedesVClass;
+                      (e.target as HTMLImageElement).src = imgSrc('/media/mercedes-v-class.jpg');
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

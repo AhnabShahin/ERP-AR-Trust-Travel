@@ -18,8 +18,10 @@ import {
 import { useWebsiteLanguage } from '../../../context/WebsiteLanguageContext';
 import { SERVICES_CATALOG, getServiceBySlug, ServiceItem } from '../../../data/servicesData';
 import { SingleServicePageView } from './SingleServicePageView';
-import exploreQatarHeroImage from '../../../assets/explore-qatar-hero.jpg';
+import { imgSrc } from '../../../../lib/uploads';
 import { useWebsiteCurrency } from '../../../context/WebsiteCurrencyContext';
+
+const exploreQatarHeroImage = imgSrc('/media/explore-qatar-hero.jpg');
 
 interface ServicesPageViewProps {
   onSelectBooking: (serviceTitleOrId: string) => void;

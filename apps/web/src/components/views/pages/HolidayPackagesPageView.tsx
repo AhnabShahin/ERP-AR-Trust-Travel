@@ -16,7 +16,7 @@ import { imgSrc } from '../../../../lib/uploads';
 import { useApp } from '../../../context/AppContext';
 import { useWebsiteLanguage } from '../../../context/WebsiteLanguageContext';
 import { useWebsiteCurrency } from '../../../context/WebsiteCurrencyContext';
-import holidayPackagesHeroImage from '../../../assets/holiday-packages-hero.jpg';
+const holidayPackagesHeroImage = imgSrc('/media/holiday-packages-hero.jpg');
 
 interface HolidayPackagesPageViewProps {
   onSelectBooking: (packageIdOrTitle: string) => void;

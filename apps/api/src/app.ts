@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express from 'express';
+import path from 'node:path';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/error.js';
 import { authRouter } from './modules/auth/auth.routes.js';
@@ -25,6 +26,15 @@ export function createApp() {
 
   // Health check for uptime monitors / Hostinger.
   app.get('/health', (_req, res) => res.json({ ok: true, data: 'healthy' }));
+
+  // Built-in website media (vehicle/package/hero images) — shipped with the API
+  // and served statically at /media/<file>. Data/seed image refs are stored
+  // host-less ("/media/<file>") and resolved to the API origin by the web
+  // `imgSrc` helper at render time. (User-uploaded images live under /api/uploads.)
+  const MEDIA_DIR = process.env.MEDIA_DIR
+    ? path.resolve(process.env.MEDIA_DIR)
+    : path.resolve(process.cwd(), 'media');
+  app.use('/media', express.static(MEDIA_DIR, { maxAge: '365d', immutable: true }));
 
   // Real-time change stream (clients subscribe here; see lib/events.ts).
   app.use('/api/events', eventsRouter);
